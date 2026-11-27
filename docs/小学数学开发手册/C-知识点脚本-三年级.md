@@ -39,7 +39,7 @@
 | 1 | 列竖式 | 一位数和被乘数的个位对齐。 | 高亮 calc | — |
 | 2（repeat `{n}`） | 乘{sel(i == 1, '个', sel(i == 2, '十', sel(i == 3, '百', '千')))}位 | {k} 乘 {digit(a, i - 1)}{sel(i > 1, '，再加上进上来的数', '')}，这一位写 {digit(p, i - 1)}。 | ‖ calc.show → {i} | choose 答案 {digit(p, i - 1)}（min 0，max 9）“这一位写几？”；提示：满几十就向前一位进几。 |
 | 3（when `{len(p) > n}`） | 最高位 | 最后进上来的 {floor(p / pow(10, n))} 直接写在最前面。 | calc.show → {n + 1} | — |
-| 4 | 得数 | 所以 {a} × {k} = {p}。 | ‖ res.text → `'{a} × {k} = {p}'` | choose 答案 {p}（min 10，max 9000） |
+| 4 | 得数 | 所以 {a} × {k} = {p}。 | 高亮 calc ＋ res.text → `'{a} × {k} = {p}'` | — |
 
 - 说明：column-calc 一位乘数时，每一步就是乘一位并写出这一位（含进位小字）；`calc.show` 超过总步数时显示全部（已有行为），所以第 3 步写 `{n + 1}` 在没有多出的最高位时也安全——但它带 `when`，只在积比被乘数多一位时出现。
 - 要点：从个位乘起，用一位数依次去乘每一位；哪一位上乘得的积满几十，就向前一位进几；中间有 0 时，0 乘任何数得 0，但要加上进位
@@ -86,15 +86,15 @@
 - 元信息：summary：从高位除起，每次“商、乘、减、落”；tags [笔算除法, 竖式, 除数是一位数]；cover “72÷3”；related [div-oral, div-column-zero, remainder-column]；recommended
 - 舞台：800 × 450；params `a: 72`、`d: 3`；derived `q: floor(a / d)`、`r: a % d`；presets：`72 ÷ 3`、`84 ÷ 4`、`95 ÷ 4`、`156 ÷ 3`、`438 ÷ 6`
 - 零件：
-  - `calc` = column-calc，a `{a}`，b `{d}`，op ÷，show 0，at [240, 220]
-  - `pile` = base-ten，hundreds `{digit(a, 2)}`，tens `{digit(a, 1)}`，ones `{digit(a, 0)}`，columns true，at [470, 40]
+  - `calc` = column-calc，a `{a}`，b `{d}`，op ÷，show 0，at [220, 220]
+  - `pile` = base-ten，style block，hundreds `{digit(a, 2)}`，tens `{digit(a, 1)}`，ones `{digit(a, 0)}`，columns true，unit 8，at [390, 40]
   - `res` = text，`'{a} ÷ {d} = [{q}](blank)'`，size 34，at [560, 400]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 写竖式 | 除数写在左边，被除数写在里面，从最高位除起。 | 高亮 calc | — |
 | 2（repeat `{len(q)}`） | 第 {i} 次除 | 前面剩下的和这一位合起来除以 {d}，商 {digit(q, len(q) - i)}，再乘、减、落。 | calc.show → {i * 4 - 4} ‖ calc.show → {i * 4 - 3}；calc.show → {i * 4 - 2}；calc.show → {i * 4 - 1}；calc.show → {i * 4} | choose 答案 {digit(q, len(q) - i)}（min 0，max 9）“这一位商几？”；提示：想 {d} 的乘法口诀，几乘 {d} 最接近又不超过。 |
-| 3 | 得数 | 所以 {a} ÷ {d} = {q}，余数是 {a % d}。 | 高亮 calc ‖ res.text → `'{a} ÷ {d} = {q}'` | choose 答案 {q}（min 1，max 200） |
+| 3 | 得数 | 所以 {a} ÷ {d} = {q}，余数是 {a % d}。 | 高亮 calc ＋ res.text → `'{a} ÷ {d} = {q}'` | — |
 
 - 说明：余数为 0 时读作“余数是 0”，表示正好除尽。
 - 说明：第 2 步每份四小步（商、乘、减、落），提问在“商”之前，答对后放商、乘、减、落。被除数最高位比除数小时（如 156 ÷ 3），column-calc 会先跳过这一位，小步编号以零件导出的 `columnCalcPlan` 为准——写配置时对每个 preset 用它核对 `show` 的值，只调数值，不改结构。
@@ -386,7 +386,7 @@
 |---|---|---|---|---|
 | 1 | 写竖式 | {a} 除以 {d}，从最高位除起。 | 高亮 calc | — |
 | 2（repeat `{len(q)}`） | 第 {i} 位商 | 这一位商 {digit(q, len(q) - i)}{sel(digit(q, len(q) - i) == 0, '，不够商 1 就商 0 占位', '')}。 | calc.show → {i * 4 - 3} ‖ calc.show → {i * 4 + 2} | choose 答案 {digit(q, len(q) - i)}（min 0，max 9）“这一位商几？”；提示：不够商 1 的时候商 0。 |
-| 3 | 得数 | 所以 {a} ÷ {d} = {q}。 | ‖ res.text → `'{a} ÷ {d} = {q}'` | choose 答案 {q}（min 10，max 300） |
+| 3 | 得数 | 所以 {a} ÷ {d} = {q}。 | 高亮 calc ＋ res.text → `'{a} ÷ {d} = {q}'` | — |
 
 - 说明：商 0 时 column-calc 省略“乘、减”两小步（X2 规定），小步编号随之变化——写配置时用 `columnCalcPlan` 核对每个 preset 的 `show` 值，以它为准。
 - 要点：除到哪一位不够商 1，就在那一位上商 0；商的末尾有 0 也不能漏写

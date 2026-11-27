@@ -2,6 +2,15 @@
 
 ## 已完成
 
+- 2026-11-27：完成“3.2 批次（乘除与竖式）收尾与发布”。
+  - 范围覆盖《小学数学知识点开发文档》第 3 节中 3.2 批次的 15 个知识点：二年级 `times-table-2-5`、`times-table-6-9`、`times-table-map`、`remainder-column`，三年级 `mult-column-1`、`div-column-1`、`div-column-zero`，四年级 `mult-3x2`、`div-2digit`、`div-adjust`、`mult-laws`、`decimal-add-sub`，五年级 `decimal-times-int`、`decimal-div-decimal`、`quotient-round-repeating`。
+  - 走查方式：全部 15 个知识点通过 `pnpm check:lessons` Playwright 自动走查，并在 1280（电脑）、820（iPad）、390（手机）三种宽度下截图核对“看一看 / 跟着做 / 自己做”（含“自己做”最小/最大参数边界与预设切换），补充核查深色黑板主题可读性、右下角 50×50 菜单避让与提问前遮盖情况。
+  - 修复问题：
+    - `columncalc` 零件修复：小数除数移位前补齐小数位并淡化所有前导 0（如 `0.6`、`0.85`）；支持显式 `decimals` 截断位数（`quotient-round-repeating` 除到第 4 位小数）；加大减法退位点与借位小字间距；支持 `{a % 10 == 0}` 传入 `trimZeros: 1`；整数商（如 `12.6 ÷ 0.18 = 70`）不渲染多余商小数点，并补充对应单元测试（40 项全过）。
+    - 知识点与脚本修复：`decimal-times-int` 缩小格子并右移提示避免格字重叠；`decimal-div-decimal` 左移竖式拉开右侧横式间距；`mult-3x2` 第 4 步将 `calc.show: 99` 后移至 `ask` 之后避免提前露答案；`mult-column-1`、`div-column-1`、`div-column-zero`、`div-2digit` 末步“得数”移除多余提问与 `try`，并同步对应年级 C 脚本开发手册。
+  - 全部 15 个知识点状态由 `reviewed` 更新为 `published`，同步更新《小学数学知识点开发文档》（2.4 节与第 3 节 ✅）、`packages/content/lessons/README.md` 及《教学平台方案》0.3 节。
+  - 质量检查：`pnpm content:check`、`pnpm lint`、`pnpm test`、`pnpm build` 全量通过。
+
 - 2026-11-20：完成“3.1 批次收尾与发布”。
   - 范围覆盖《小学数学知识点开发文档》第 3 节中 3.1 批次的 37 个知识点及“随时”批次的 23 个知识点，共计 60 个知识点。
   - 逐个执行 Playwright 自动课程走查（`check:lessons`）与静态几何/交互自校，在 1280（电脑）、820（iPad）、390（手机）三种宽度下走通“看一看 / 跟着做 / 自己做”（自己做覆盖最小/最大参数边界探索）。
@@ -17,5 +26,5 @@
 
 ## 待办
 
-- 等待维护人 review 本次 `dev/phase3-publish-batch-3-1` 分支并合入 `develop`。
+- 等待维护人 review `dev/phase3-publish-batch-3-2` 并合入 `develop`。
 

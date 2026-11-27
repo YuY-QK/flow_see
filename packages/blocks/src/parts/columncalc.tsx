@@ -37,6 +37,7 @@ import {
   type Props,
   type Subitem,
 } from '../base';
+import { sceneStyle } from '../style';
 import { BlankBox } from './mark';
 
 export const COLUMN_CALC_OPS = ['×', '+', '−', '÷'] as const;
@@ -324,7 +325,7 @@ export function columnCalcPlan(p: Props): ColumnCalcPlan {
     dbDec = Math.max(0, Math.floor(Number(p.decimals[1])));
   }
   const isDecimal = daDec > 0 || dbDec > 0;
-  const trimZeros = op === '×' && p.trimZeros === true;
+  const trimZeros = op === '×' && (p.trimZeros === true || p.trimZeros === 1);
 
   // ───────────── 加法 ─────────────
   if (op === '+') {
@@ -1187,7 +1188,8 @@ export function columnCalcPlan(p: Props): ColumnCalcPlan {
     const sim = allDigits.map((x) => ({ ...x }));
     let cur: number;
     let k = 0;
-    const maxFracLimit = daDec > 6 ? daDec : 6;
+    const hasExplicitDaDec = Array.isArray(p.decimals) && p.decimals.length >= 2 && daDec > 0;
+    const maxFracLimit = hasExplicitDaDec ? daDec : daDec > 6 ? daDec : 6;
     if (sim.length === 1 && sim[0].digit < effB) {
       cur = sim[0].digit;
       k = 1;
@@ -1390,7 +1392,10 @@ export function columnCalcPlan(p: Props): ColumnCalcPlan {
   }
 
   const daDigits = finalDigits.map((x) => x.digit).reverse();
-  const dbDigits = digitsOf(rawB);
+  const dbDigits = shift > 0 ? digitsOf(effB) : digitsOf(rawB);
+  if (shift > 0) {
+    while (dbDigits.length <= shift) dbDigits.push(0);
+  }
   const result = Math.round((rawA / rawB) * 1e8) / 1e8;
 
   return {
@@ -1460,6 +1465,16 @@ export interface Layout {
   shiftArrowDividend?: { from: [number, number]; to: [number, number] };
 }
 
+function getSiteAdjustGap(): number {
+  try {
+    const gap = sceneStyle().parts['column-calc']?.adjustGap;
+    if (typeof gap === 'number') return gap;
+  } catch {
+    // sceneStyle 未注入时的保底
+  }
+  return 0.15;
+}
+
 export function layoutOf(p: Props, plan: ColumnCalcPlan): Layout {
   const size = num(p.size, 44);
   const [cx, cy] = pt(p.at);
@@ -1482,7 +1497,8 @@ export function layoutOf(p: Props, plan: ColumnCalcPlan): Layout {
     const xDivisor = (dCol: number) => xDiv0 - dCol * cw;
 
     const hasTrial = plan.steps.some((s) => s.trial);
-    const spaceAboveQ = hasTrial ? size * 0.75 : rh * 0.4;
+    const adjustGap = typeof p.adjustGap === 'number' ? p.adjustGap : getSiteAdjustGap();
+    const spaceAboveQ = hasTrial ? (1.3 + adjustGap) * size + rh * 0.2 : rh * 0.4;
     const spaceQToBar = rh * 0.55;
     const spaceBarToA = rh * 0.55;
 
@@ -1492,7 +1508,7 @@ export function layoutOf(p: Props, plan: ColumnCalcPlan): Layout {
 
     const top = cy - totalH / 2;
     const yQ = top + spaceAboveQ;
-    const yTrialAdj = yQ - size * 0.65;
+    const yTrialAdj = yQ - (0.9 + adjustGap) * size;
     const yBar = yQ + spaceQToBar;
     const yA = yBar + spaceBarToA;
 
@@ -1558,7 +1574,7 @@ export function layoutOf(p: Props, plan: ColumnCalcPlan): Layout {
     }
 
     if (plan.isDivShift && plan.shiftAmount) {
-      xDotShiftOldDivisor = (xDivisor(1) + xDivisor(0)) / 2;
+      xDotShiftOldDivisor = (xDivisor(plan.shiftAmount) + xDivisor(plan.shiftAmount - 1)) / 2;
       xDotShiftNewDivisor = xDivisor(0) + cw * 0.45;
       xDotShiftOldDividend = (x(plan.unitsCol! + plan.shiftAmount) + x(plan.unitsCol! + plan.shiftAmount - 1)) / 2;
       xDotShiftNewDividend = (x(plan.unitsCol!) + x(plan.unitsCol! - 1)) / 2;
@@ -1606,7 +1622,7 @@ export function layoutOf(p: Props, plan: ColumnCalcPlan): Layout {
     };
   }
 
-  const carryH = size * 0.6;
+  const carryH = size * 0.72;
   const nRows = plan.rows;
   const hasRes = plan.hasAdd || plan.op === '−';
   const total =
@@ -1619,7 +1635,7 @@ export function layoutOf(p: Props, plan: ColumnCalcPlan): Layout {
   const top = cy - total / 2;
   const yCarry = top + carryH / 2;
   const yA = top + carryH + rh / 2;
-  const yDot = yA - size * 0.56;
+  const yDot = yA - size * 0.52;
   const yB = yA + rh;
   const line1 = yB + rh / 2 + size * 0.15;
   const yRows = Array.from({ length: nRows }, (_, j) => line1 + size * 0.15 + rh * (j + 0.5));
@@ -1693,6 +1709,7 @@ export const columnCalcPart: PartDef = {
     'focus',
     'blank',
     'trial',
+    'adjustGap',
     'decimals',
     'trimZeros',
   ],
@@ -1995,8 +2012,9 @@ export const columnCalcPart: PartDef = {
             const x = L.xDivisor!(col);
             const isDimLeadingZero =
               plan.isDivShift &&
-              col === 1 &&
               d === 0 &&
+              col > 0 &&
+              plan.b.slice(col).every((digit) => digit === 0) &&
               piece(show, 1) >= 1;
             return isBlank ? (
               <BlankBox
@@ -2153,9 +2171,8 @@ export const columnCalcPart: PartDef = {
           {/* 商的小数点 */}
           {L.xDotQ !== undefined && (() => {
             const dotRound = plan.divRounds?.find((r) => r.hasDot);
-            const dotStep = dotRound
-              ? plan.steps.find((s) => s.round === dotRound.round && s.divType === 'quotient')
-              : undefined;
+            if (!dotRound) return null;
+            const dotStep = plan.steps.find((s) => s.round === dotRound.round && s.divType === 'quotient');
             const dotIdx = dotStep ? plan.steps.indexOf(dotStep) : 0;
             const opac = piece(show, dotIdx + 1);
             if (opac <= 0) return null;

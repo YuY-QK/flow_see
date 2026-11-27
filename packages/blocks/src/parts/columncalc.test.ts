@@ -855,6 +855,72 @@ describe('竖式除法（长除法，任务卡 X2）', () => {
     const boxAfterAdj = columnCalcPart.bbox({ ...trialProps, show: 3 });
     expect(boxAfterAdj.y).toBeLessThan(boxBeforeAdj.y);
   });
+
+  it('调商与试商间隙与包围盒：调商数字与试商（含斜线）包围盒不相交，间隙至少 0.15 * size，bbox 完整包住调商数字且只在有 trial 时才向上扩', () => {
+    const size = 44;
+    const trialProps = {
+      at: [400, 200],
+      a: 384,
+      b: 48,
+      op: '÷',
+      size,
+      trial: { place: 0, value: 7 },
+    };
+    const plan = columnCalcPlan(trialProps);
+    const L = layoutOf(trialProps, plan);
+
+    // 试商（字号 size，中心 yQ）的垂直区间及斜线（高度 0.35 * size，中心 yQ）
+    const trialTop = L.yQ! - size / 2;
+    const trialBottom = L.yQ! + size / 2;
+    const slashTop = L.yQ! - size * 0.35;
+    const slashBottom = L.yQ! + size * 0.35;
+    expect(slashTop).toBeGreaterThanOrEqual(trialTop);
+    expect(slashBottom).toBeLessThanOrEqual(trialBottom);
+
+    // 调商数字（字号 0.8 * size，中心 yTrialAdj）的垂直区间
+    const adjTop = L.yTrialAdj! - (size * 0.8) / 2;
+    const adjBottom = L.yTrialAdj! + (size * 0.8) / 2;
+
+    // 1. 两者包围盒不相交：调商数字的底边严格在试商顶边之上
+    expect(adjBottom).toBeLessThan(trialTop);
+    const hasIntersection = Math.max(adjTop, trialTop) <= Math.min(adjBottom, trialBottom);
+    expect(hasIntersection).toBe(false);
+
+    // 2. 空隙至少 0.15 * size
+    const clearGap = trialTop - adjBottom;
+    expect(clearGap).toBeGreaterThanOrEqual(0.15 * size - 1e-6);
+
+    // 3. bbox 包住调商数字
+    const boxAdj = columnCalcPart.bbox({ ...trialProps, show: 3 });
+    expect(boxAdj.y).toBeLessThanOrEqual(adjTop);
+    expect(boxAdj.y + boxAdj.h).toBeGreaterThanOrEqual(adjBottom);
+
+    const boxDone = columnCalcPart.bbox({ ...trialProps, show: 99 });
+    expect(boxDone.y).toBeLessThanOrEqual(adjTop);
+    expect(boxDone.y + boxDone.h).toBeGreaterThanOrEqual(adjBottom);
+
+    // 4. 只在有 trial 且调商步骤生效时才向上扩
+    const noTrialProps = { at: [400, 200], a: 384, b: 48, op: '÷', size };
+    const planNoTrial = columnCalcPlan(noTrialProps);
+    const LNoTrial = layoutOf(noTrialProps, planNoTrial);
+    const boxNoTrial = columnCalcPart.bbox({ ...noTrialProps, show: 99 });
+    expect(boxNoTrial.y).toBe(LNoTrial.yQ! - LNoTrial.rh / 2);
+    expect(boxNoTrial.y).toBeGreaterThan(boxDone.y);
+
+    // trial 存在但在调商步骤之前（show = 1 或 2）时，不向上扩
+    const boxStep1 = columnCalcPart.bbox({ ...trialProps, show: 1 });
+    const boxStep2 = columnCalcPart.bbox({ ...trialProps, show: 2 });
+    expect(boxStep1.y).toBe(L.yQ! - L.rh / 2);
+    expect(boxStep2.y).toBe(L.yQ! - L.rh / 2);
+    expect(boxStep2.y).toBeGreaterThan(boxAdj.y);
+
+    // 5. 验证可配的 adjustGap 参数覆盖
+    const customProps = { ...trialProps, adjustGap: 0.25 };
+    const LCustom = layoutOf(customProps, columnCalcPlan(customProps));
+    const customAdjBottom = LCustom.yTrialAdj! + (size * 0.8) / 2;
+    const customTrialTop = LCustom.yQ! - size / 2;
+    expect(customTrialTop - customAdjBottom).toBeCloseTo(0.25 * size, 5);
+  });
 });
 
 describe('竖式小数、多位数乘法、简写与 blank（任务卡 X3）', () => {
@@ -1073,6 +1139,12 @@ describe('竖式小数、多位数乘法、简写与 blank（任务卡 X3）', (
     );
     expect(zeroResFinal).toBeDefined();
     expect(zeroResFinal!.props.children).toBe('0');
+
+    // 模板表达式 '{a % 10 == 0}' 求值为数字 1，同样触发简写
+    const planNum = columnCalcPlan({ ...props, trimZeros: 1 });
+    expect(planNum.trimZeros).toBe(true);
+    expect(planNum.trimmedZerosCount).toBe(1);
+    expect(planNum.steps).toHaveLength(plan.steps.length);
   });
 
   it('22.4 ÷ 4：商的小数点与被除数小数点对齐，在商的小步出现', () => {
@@ -1157,6 +1229,53 @@ describe('竖式小数、多位数乘法、简写与 blank（任务卡 X3）', (
       .map((e) => String(e.props.children));
     expect(qTexts).toContain('4');
     expect(qTexts).toContain('2');
+
+    // 除数 0.6 完整渲染两位数字 '0' 与 '6'，且移位后前导 0 变 dim 色
+    expect(plan.b).toEqual([6, 0]);
+    const bTexts0 = renderPart({ ...props, show: 0 })
+      .filter((e) => e.type === 'text' && Math.abs(Number(e.props.y) - L.yA) < 1 && Number(e.props.x) < L.xBracket!)
+      .sort((a, b) => Number(a.props.x) - Number(b.props.x))
+      .map((e) => String(e.props.children));
+    expect(bTexts0).toEqual(['0', '6']);
+
+    const elsDivDim = elsDone.filter(
+      (e) => e.type === 'text' && Math.abs(Number(e.props.y) - L.yA) < 1 && Number(e.props.x) < L.xBracket! && e.props.fill === getTheme('cute').dim,
+    );
+    expect(elsDivDim.map((e) => e.props.children)).toEqual(['0']);
+  });
+
+  it('7.65 ÷ 0.85（两位小数除数）：完整渲染 0.85 且小数点位于 0 与 8 之间', () => {
+    const props = { at: [400, 200], a: 7.65, b: 0.85, op: '÷', size: 44 };
+    const plan = columnCalcPlan(props);
+    const L = layoutOf(props, plan);
+    expect(plan.b).toEqual([5, 8, 0]);
+    expect(plan.shiftAmount).toBe(2);
+    expect(L.xDotShiftOldDivisor).toBeCloseTo((L.xDivisor!(2) + L.xDivisor!(1)) / 2);
+  });
+
+  it('12.6 ÷ 0.18（商为整数 70）：商行不渲染多余的小数点', () => {
+    const props = { at: [400, 200], a: 12.6, b: 0.18, op: '÷', size: 44 };
+    const plan = columnCalcPlan(props);
+    const L = layoutOf(props, plan);
+    expect(plan.result).toBe(70);
+    expect(plan.divRounds?.some((r) => r.hasDot)).toBe(false);
+    const els = renderPart({ ...props, show: 99 });
+    const dotQ = els.filter(
+      (e) => e.type === 'circle' && Math.abs(Number(e.props.cy) - (L.yQ! + 44 * 0.35)) < 1,
+    );
+    expect(dotQ).toHaveLength(0);
+  });
+
+  it('1 ÷ 3（decimals: [4, 0]）：循环小数显式限制到第 4 位小数为止', () => {
+    const props = { at: [280, 225], a: 1, b: 3, op: '÷', decimals: [4, 0], size: 22 };
+    const plan = columnCalcPlan(props);
+    expect(plan.divRounds).toHaveLength(5); // 个位 0 + 四位小数
+    const els = renderPart({ ...props, show: 99 });
+    const L = layoutOf(props, plan);
+    const qTexts = els
+      .filter((e) => e.type === 'text' && Math.abs(Number(e.props.y) - L.yQ!) < 1)
+      .map((e) => String(e.props.children));
+    expect(qTexts).toEqual(['0', '3', '3', '3', '3']);
   });
 
   it('所有 op 都支持 blank 挖空虚线框', () => {
