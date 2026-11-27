@@ -1139,6 +1139,12 @@ describe('竖式小数、多位数乘法、简写与 blank（任务卡 X3）', (
     );
     expect(zeroResFinal).toBeDefined();
     expect(zeroResFinal!.props.children).toBe('0');
+
+    // 模板表达式 '{a % 10 == 0}' 求值为数字 1，同样触发简写
+    const planNum = columnCalcPlan({ ...props, trimZeros: 1 });
+    expect(planNum.trimZeros).toBe(true);
+    expect(planNum.trimmedZerosCount).toBe(1);
+    expect(planNum.steps).toHaveLength(plan.steps.length);
   });
 
   it('22.4 ÷ 4：商的小数点与被除数小数点对齐，在商的小步出现', () => {
@@ -1223,6 +1229,53 @@ describe('竖式小数、多位数乘法、简写与 blank（任务卡 X3）', (
       .map((e) => String(e.props.children));
     expect(qTexts).toContain('4');
     expect(qTexts).toContain('2');
+
+    // 除数 0.6 完整渲染两位数字 '0' 与 '6'，且移位后前导 0 变 dim 色
+    expect(plan.b).toEqual([6, 0]);
+    const bTexts0 = renderPart({ ...props, show: 0 })
+      .filter((e) => e.type === 'text' && Math.abs(Number(e.props.y) - L.yA) < 1 && Number(e.props.x) < L.xBracket!)
+      .sort((a, b) => Number(a.props.x) - Number(b.props.x))
+      .map((e) => String(e.props.children));
+    expect(bTexts0).toEqual(['0', '6']);
+
+    const elsDivDim = elsDone.filter(
+      (e) => e.type === 'text' && Math.abs(Number(e.props.y) - L.yA) < 1 && Number(e.props.x) < L.xBracket! && e.props.fill === getTheme('cute').dim,
+    );
+    expect(elsDivDim.map((e) => e.props.children)).toEqual(['0']);
+  });
+
+  it('7.65 ÷ 0.85（两位小数除数）：完整渲染 0.85 且小数点位于 0 与 8 之间', () => {
+    const props = { at: [400, 200], a: 7.65, b: 0.85, op: '÷', size: 44 };
+    const plan = columnCalcPlan(props);
+    const L = layoutOf(props, plan);
+    expect(plan.b).toEqual([5, 8, 0]);
+    expect(plan.shiftAmount).toBe(2);
+    expect(L.xDotShiftOldDivisor).toBeCloseTo((L.xDivisor!(2) + L.xDivisor!(1)) / 2);
+  });
+
+  it('12.6 ÷ 0.18（商为整数 70）：商行不渲染多余的小数点', () => {
+    const props = { at: [400, 200], a: 12.6, b: 0.18, op: '÷', size: 44 };
+    const plan = columnCalcPlan(props);
+    const L = layoutOf(props, plan);
+    expect(plan.result).toBe(70);
+    expect(plan.divRounds?.some((r) => r.hasDot)).toBe(false);
+    const els = renderPart({ ...props, show: 99 });
+    const dotQ = els.filter(
+      (e) => e.type === 'circle' && Math.abs(Number(e.props.cy) - (L.yQ! + 44 * 0.35)) < 1,
+    );
+    expect(dotQ).toHaveLength(0);
+  });
+
+  it('1 ÷ 3（decimals: [4, 0]）：循环小数显式限制到第 4 位小数为止', () => {
+    const props = { at: [280, 225], a: 1, b: 3, op: '÷', decimals: [4, 0], size: 22 };
+    const plan = columnCalcPlan(props);
+    expect(plan.divRounds).toHaveLength(5); // 个位 0 + 四位小数
+    const els = renderPart({ ...props, show: 99 });
+    const L = layoutOf(props, plan);
+    const qTexts = els
+      .filter((e) => e.type === 'text' && Math.abs(Number(e.props.y) - L.yQ!) < 1)
+      .map((e) => String(e.props.children));
+    expect(qTexts).toEqual(['0', '3', '3', '3', '3']);
   });
 
   it('所有 op 都支持 blank 挖空虚线框', () => {

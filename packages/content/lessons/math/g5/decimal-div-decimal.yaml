@@ -2,7 +2,7 @@
 id: decimal-div-decimal
 title: 除数是小数的除法
 summary: 被除数和除数同时扩大相同的倍数，商不变，把除数变成整数
-status: reviewed
+status: published
 reviewedAt: '2026-11-20'
 duration: 2分钟
 tags: [除数是小数, 商不变的规律, 小数除法]
@@ -39,23 +39,23 @@ objects:
     type: text
     text: '被除数和除数同时乘 {sel(d * 10 == floor(d * 10), "10", "100")}，商不变'
     size: 26
-    at: [560, 80]
+    at: [580, 80]
   - id: e1
     type: text
     text: '{a} ÷ {d}'
     size: 32
-    at: [560, 150]
+    at: [580, 150]
   - id: e2a
     type: text
     text: '= {a * 10} ÷ {d * 10}'
     size: 32
-    at: [560, 200]
+    at: [580, 200]
     hidden: true
   - id: e2b
     type: text
     text: '= {a * 100} ÷ {d * 100}'
     size: 32
-    at: [560, 200]
+    at: [580, 200]
     hidden: true
   - id: calc
     type: column-calc
@@ -63,7 +63,7 @@ objects:
     b: '{d}'
     op: ÷
     show: 0
-    at: [260, 250]
+    at: [220, 250]
   - id: res
     type: text
     text: '{a} ÷ {d} = [{a / d}](blank)'

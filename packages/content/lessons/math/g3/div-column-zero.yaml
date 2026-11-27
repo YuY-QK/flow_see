@@ -2,7 +2,7 @@
 id: div-column-zero
 title: 商中间或末尾有 0 的除法
 summary: 哪一位不够商 1，就商 0 占位
-status: reviewed
+status: published
 reviewedAt: '2026-11-20'
 duration: 2分钟
 tags: [除法, 商中间有0, 商末尾有0, 竖式]
@@ -61,14 +61,8 @@ steps:
   - title: 得数
     say: '所以 {a} ÷ {d} = {q}。'
     do:
-      - ask: true
-      - set: { target: res, text: '{a} ÷ {d} = {q}' }
-    try:
-      task: '{a} ÷ {d} 等于几？'
-      choose:
-        answer: '{q}'
-        min: 10
-        max: 300
+      - highlight: calc
+      - set: { target: res, text: '{a} ÷ {d} = {q}', together: true }
 
 keyPoints:
   - 除到哪一位不够商 1，就在那一位上商 0

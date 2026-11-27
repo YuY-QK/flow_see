@@ -12,8 +12,8 @@
 - 元信息：summary：先按整数乘，再看因数有几位小数，就从积的右边数出几位点上小数点；tags [小数乘整数, 小数乘法, 竖式]；cover “0.8×3”；related [decimal-point-move, decimal-times-decimal]
 - 舞台：800 × 420；params `a: 0.8`、`k: 3`；presets `0.8 × 3`、`2.35 × 4`、`0.25 × 6`
 - 零件：
-  - `g` = grid，rows 1，cols 10，cell 40，filled `{a * 10}`，at [60, 70]，opacity `{a * 10 == floor(a * 10)}`（只在一位小数的那组显示）
-  - `think` = text，`'先看成整数乘，再点小数点'`，size 26，at [560, 80]
+  - `g` = grid，rows 1，cols 10，cell 32，filled `{a * 10}`，at [40, 70]，opacity `{a * 10 == floor(a * 10)}`（只在一位小数的那组显示）
+  - `think` = text，`'先看成整数乘，再点小数点'`，size 24，at [580, 86]
   - `calc` = column-calc，a `{a}`，b `{k}`，op ×，show 0，at [300, 250]
   - `res` = text，`'{a} × {k} = [{a * k}](blank)'`，size 34，at [600, 360]
 
@@ -85,11 +85,11 @@
 - 元信息：summary：被除数和除数同时扩大相同的倍数，商不变，把除数变成整数；tags [除数是小数, 商不变的规律, 小数除法]；cover “2.52÷0.6”；related [decimal-div-int, decimal-point-move]；recommended
 - 舞台：800 × 450；params `a: 2.52`、`d: 0.6`；presets `2.52 ÷ 0.6`、`7.65 ÷ 0.85`、`12.6 ÷ 0.18`
 - 零件：
-  - `rule` = text，`'被除数和除数同时乘 10，商不变'`，size 26，at [560, 80]
-  - `e1` = text，`'{a} ÷ {d}'`，size 32，at [560, 150]
-  - `e2a` = text，`'= {a * 10} ÷ {d * 10}'`，size 32，at [560, 200]，hidden（除数是一位小数时用）
-  - `e2b` = text，`'= {a * 100} ÷ {d * 100}'`，size 32，at [560, 200]，hidden（除数是两位小数时用）
-  - `calc` = column-calc，a `{a}`，b `{d}`，op ÷，show 0，at [260, 250]
+  - `rule` = text，`'被除数和除数同时乘 10，商不变'`，size 26，at [580, 80]
+  - `e1` = text，`'{a} ÷ {d}'`，size 32，at [580, 150]
+  - `e2a` = text，`'= {a * 10} ÷ {d * 10}'`，size 32，at [580, 200]，hidden（除数是一位小数时用）
+  - `e2b` = text，`'= {a * 100} ÷ {d * 100}'`，size 32，at [580, 200]，hidden（除数是两位小数时用）
+  - `calc` = column-calc，a `{a}`，b `{d}`，op ÷，show 0，at [220, 250]
   - `res` = text，`'{a} ÷ {d} = [{a / d}](blank)'`，size 34，at [600, 400]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |

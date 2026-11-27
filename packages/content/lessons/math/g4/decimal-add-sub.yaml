@@ -2,7 +2,7 @@
 id: decimal-add-sub
 title: 小数加减法
 summary: 小数点对齐就是相同数位对齐；位数不够补 0；整数运算定律对小数同样适用
-status: reviewed
+status: published
 reviewedAt: '2026-11-20'
 duration: 2分钟
 tags: [小数加法, 小数减法, 竖式, 小数点对齐]

@@ -2,7 +2,7 @@
 id: mult-3x2
 title: 三位数乘两位数的笔算
 summary: 先用个位乘，再用十位乘，积对齐十位，最后相加；末尾有 0 的先不管 0
-status: reviewed
+status: published
 reviewedAt: '2026-11-20'
 duration: 2分钟
 tags: [三位数乘两位数, 笔算乘法, 竖式, 末尾有0]
@@ -63,9 +63,10 @@ steps:
   - title: 相加
     say: '两次的积相加{sel(a % 10 == 0, "，再把 0 补在末尾", "")}。'
     do:
-      - set: { target: calc, show: 99 }
+      - highlight: calc
       - ask: true
-      - set: { target: res, text: '{a} × {b} = {a * b}' }
+      - set: { target: calc, show: 99 }
+      - set: { target: res, text: '{a} × {b} = {a * b}', together: true }
     try:
       task: '{a} × {b} 等于多少？'
       choose: { answer: '{a * b}', min: 100, max: 30000, show: [calc] }

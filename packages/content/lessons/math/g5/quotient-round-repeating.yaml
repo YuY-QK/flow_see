@@ -2,7 +2,7 @@
 id: quotient-round-repeating
 title: 商的近似数与循环小数
 summary: 有的除法除不尽，余数重复出现，商的数字也重复出现
-status: reviewed
+status: published
 reviewedAt: '2026-11-20'
 duration: 2分钟
 tags: [循环小数, 商的近似数, 除不尽]

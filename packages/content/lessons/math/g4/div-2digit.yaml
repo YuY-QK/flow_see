@@ -2,7 +2,7 @@
 id: div-2digit
 title: 除数是两位数的笔算（试商）
 summary: 把除数看作接近的整十数来试商
-status: reviewed
+status: published
 reviewedAt: '2026-11-20'
 duration: 2分钟
 tags: [除数是两位数, 试商, 笔算除法, 四舍五入]
@@ -74,15 +74,8 @@ steps:
   - title: 得数
     say: '所以 {a} ÷ {d} = {q}，余数是 {r}。'
     do:
-      - ask: true
-      - set: { target: res, text: '{a} ÷ {d} = {q} …… {r}' }
-    try:
-      task: 得数是多少？
-      choose:
-        answer: '{q}'
-        min: 1
-        max: 99
-        show: [calc]
+      - highlight: calc
+      - set: { target: res, text: '{a} ÷ {d} = {q} …… {r}', together: true }
 
 keyPoints:
   - 除数是两位数的除法，先看被除数的前两位，前两位不够除再看前三位。

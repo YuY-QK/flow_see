@@ -2,7 +2,7 @@
 id: decimal-times-int
 title: 小数乘整数
 summary: 先按整数乘，再看因数有几位小数，就从积的右边数出几位点上小数点
-status: reviewed
+status: published
 reviewedAt: '2026-11-20'
 duration: 2分钟
 tags: [小数乘整数, 小数乘法, 竖式]
@@ -29,15 +29,15 @@ objects:
     type: grid
     rows: 1
     cols: 10
-    cell: 40
+    cell: 32
     filled: '{a * 10}'
-    at: [60, 70]
+    at: [40, 70]
     opacity: '{a * 10 == floor(a * 10)}'
   - id: think
     type: text
     text: 先看成整数乘，再点小数点
-    size: 26
-    at: [560, 80]
+    size: 24
+    at: [580, 86]
   - id: calc
     type: column-calc
     a: '{a}'

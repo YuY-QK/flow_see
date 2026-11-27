@@ -2,7 +2,7 @@
 id: mult-laws
 title: 乘法交换律、结合律
 summary: 点阵转一转，行列互换个数不变；三个数相乘先乘哪两个积不变
-status: reviewed
+status: published
 reviewedAt: '2026-11-20'
 duration: 2分钟
 tags: [乘法交换律, 乘法结合律, 运算定律, 凑整]

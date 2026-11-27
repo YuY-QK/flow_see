@@ -2,7 +2,7 @@
 id: div-column-1
 title: 笔算除法：从高位除起
 summary: 从高位除起，每次“商、乘、减、落”
-status: reviewed
+status: published
 reviewedAt: '2026-11-20'
 duration: 2分钟
 tags: [笔算除法, 竖式, 除数是一位数]
@@ -77,14 +77,7 @@ steps:
     say: '所以 {a} ÷ {d} = {q}，余数是 {a % d}。'
     do:
       - highlight: calc
-      - ask: true
-      - set: { target: res, text: '{a} ÷ {d} = {q}' }
-    try:
-      task: '{a} ÷ {d} 等于几？'
-      choose:
-        answer: '{q}'
-        min: 1
-        max: 200
+      - set: { target: res, text: '{a} ÷ {d} = {q}', together: true }
 
 keyPoints:
   - 除数是一位数的除法，从被除数的最高位除起

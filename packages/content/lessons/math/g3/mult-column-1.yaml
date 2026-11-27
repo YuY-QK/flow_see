@@ -2,7 +2,7 @@
 id: mult-column-1
 title: 笔算乘法（多位数乘一位数）
 summary: 用一位数依次乘各位，满几十就向前一位进几
-status: reviewed
+status: published
 reviewedAt: '2026-11-20'
 duration: 2分钟
 tags: [笔算乘法, 竖式, 进位, 多位数乘一位数]
@@ -73,14 +73,8 @@ steps:
   - title: 得数
     say: '所以 {a} × {k} = {p}。'
     do:
-      - ask: true
-      - set: { target: res, text: '{a} × {k} = {p}' }
-    try:
-      task: '{a} × {k} 等于几？'
-      choose:
-        answer: '{p}'
-        min: 10
-        max: 9000
+      - highlight: calc
+      - set: { target: res, text: '{a} × {k} = {p}', together: true }
 
 keyPoints:
   - 从个位乘起，用一位数依次去乘每一位

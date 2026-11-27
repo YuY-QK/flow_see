@@ -2,7 +2,7 @@
 id: div-adjust
 title: 调商
 summary: 乘积比被除数大，商大了改小；余数比除数大，商小了改大
-status: reviewed
+status: published
 reviewedAt: '2026-11-20'
 duration: 2分钟
 tags: [调商, 试商, 除数是两位数]
