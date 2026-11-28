@@ -395,4 +395,35 @@ describe('solid 立体图形零件（任务卡 B24）', () => {
       expect(item.box.y + item.box.h).toBeLessThanOrEqual(layout.bbox.y + layout.bbox.h);
     }
   });
+
+  it('15. 圆柱连续展开 (unfold 0.5) 与圆锥装水 (water 0.5)', () => {
+    const cylHalf = solidLayout({
+      kind: 'cylinder',
+      r: 2,
+      h: 3,
+      unit: 40,
+      unfold: 0.5,
+      at: [400, 350],
+    });
+    expect(cylHalf.cylinder?.unfoldStrips).toBeDefined();
+    expect(cylHalf.cylinder!.unfoldStrips!.length).toBeGreaterThanOrEqual(8);
+    expect(cylHalf.cylinder!.topCircle!.ry).toBeGreaterThan(cylHalf.cylinder!.ry);
+    expect(cylHalf.cylinder!.topCircle!.ry).toBeLessThan(cylHalf.cylinder!.topCircle!.r);
+    expect(cylHalf.bbox.w).toBeGreaterThan(cylHalf.cylinder!.rx * 2);
+
+    const coneWater = solidLayout({
+      kind: 'cone',
+      r: 2,
+      h: 4,
+      unit: 40,
+      water: 0.5,
+      at: [300, 350],
+    });
+    expect(coneWater.waterHeight).toBe(80);
+    expect(coneWater.cone?.waterSurface).toBeDefined();
+    expect(coneWater.cone!.waterSurface!.rx).toBeCloseTo(40);
+    expect(coneWater.cone!.waterSurface!.center[1]).toBeCloseTo(
+      coneWater.cone!.bottomCenter[1] - 80,
+    );
+  });
 });

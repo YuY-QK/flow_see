@@ -240,4 +240,30 @@ describe('B25 小正方体组合（cube-stack）', () => {
     const els = flatten(node);
     expect(els.some((e) => e.type === 'path' || e.type === cubeStackPart.Render)).toBe(true);
   });
+
+  it('view 1.5 和 2.5 时 3D 旋转过渡视角渲染多边形面与有效包围盒', () => {
+    const cubes: CubeCoord[] = [
+      [0, 0, 0],
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+    ];
+    for (const v of [1.5, 2.5]) {
+      const layout = cubeStackLayout({ cubes, view: v, unit: 40, at: [200, 300] });
+      expect(layout.cubes[0].projectedCorners).toHaveLength(8);
+      expect(layout.box.w).toBeGreaterThan(40);
+      expect(layout.box.h).toBeGreaterThan(40);
+
+      const Render = cubeStackPart.Render as unknown as (a: {
+        p: unknown;
+        ctx: unknown;
+      }) => ReactNode;
+      const node = Render({
+        p: { cubes, view: v, unit: 40, at: [200, 300] },
+        ctx: { theme },
+      });
+      const els = flatten(node);
+      expect(els.some((e) => e.type === 'polygon')).toBe(true);
+    }
+  });
 });

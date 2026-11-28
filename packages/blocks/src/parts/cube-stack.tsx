@@ -34,6 +34,8 @@ export interface PlacedCube {
   fallOffset: number;
   isFalling: boolean;
   box: Box;
+  projectedCorners?: [number, number, number][];
+  centerDepth?: number;
 }
 
 export interface CubeStackLabels {
@@ -323,6 +325,20 @@ export function cubeStackLayout(p: Props): CubeStackLayoutResult {
     if (y > maxY) maxY = y;
   }
 
+  const isOrbit = viewVal > 1 && viewVal !== 2 && viewVal < 3;
+  const az = (cam.azimuth * Math.PI) / 180;
+  const el = (cam.elevation * Math.PI) / 180;
+  const shiftX = (maxY + 1) * unit * Math.sin(az);
+  const projectOrbit = (px: number, py: number, pz: number): [number, number, number] => {
+    const x1 = px * Math.cos(az) - py * Math.sin(az);
+    const y1 = px * Math.sin(az) + py * Math.cos(az);
+    const z1 = pz;
+    const x2 = x1 + shiftX;
+    const y2 = z1 * Math.cos(el) + y1 * Math.sin(el);
+    const d2 = y1 * Math.cos(el) - z1 * Math.sin(el);
+    return [at[0] + x2, at[1] - y2, d2];
+  };
+
   const placedCubes: PlacedCube[] = rawCubes.map((coord, idx) => {
     const index = idx + 1; // 1-based index
     const [x, y, z] = coord;
@@ -342,6 +358,9 @@ export function cubeStackLayout(p: Props): CubeStackLayoutResult {
     const effectiveZ = z * unit + fallOffset;
 
     let cubeBox: Box;
+    let projectedCorners: [number, number, number][] | undefined;
+    let centerDepth: number | undefined;
+
     if (viewVal <= 1) {
       const sx = at[0] + x * unit + y * oblDx;
       const sy = at[1] - effectiveZ + y * oblDy;
@@ -356,17 +375,36 @@ export function cubeStackLayout(p: Props): CubeStackLayoutResult {
       const sx = at[0] + col * unit;
       const sy = at[1] - effectiveZ;
       cubeBox = { x: sx, y: sy - unit, w: unit, h: unit };
-    } else if (viewVal === 3) {
+    } else if (viewVal >= 3) {
       // top view: front (y=0) at bottom
       const row = maxY - y;
       const sx = at[0] + x * unit;
       const sy = at[1] - (row + 1) * unit;
       cubeBox = { x: sx, y: sy, w: unit, h: unit };
     } else {
-      // 连续插值视角保底
-      const sx = at[0] + x * unit + y * oblDx;
-      const sy = at[1] - effectiveZ + y * oblDy;
-      cubeBox = { x: sx, y: sy - unit, w: unit, h: unit };
+      // 1 < view < 3 且非 2：统一 3D 正交旋转投影（方位角 + 俯仰角）
+      const x0 = x * unit;
+      const x1 = (x + 1) * unit;
+      const y0 = y * unit;
+      const y1 = (y + 1) * unit;
+      const z0 = effectiveZ;
+      const z1 = effectiveZ + unit;
+      projectedCorners = [
+        projectOrbit(x0, y0, z0), // 0: 000
+        projectOrbit(x1, y0, z0), // 1: 100
+        projectOrbit(x1, y1, z0), // 2: 110
+        projectOrbit(x0, y1, z0), // 3: 010
+        projectOrbit(x0, y0, z1), // 4: 001
+        projectOrbit(x1, y0, z1), // 5: 101
+        projectOrbit(x1, y1, z1), // 6: 111
+        projectOrbit(x0, y1, z1), // 7: 011
+      ];
+      centerDepth = projectOrbit((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)[2];
+      const minX = Math.min(...projectedCorners.map((c) => c[0]));
+      const maxX = Math.max(...projectedCorners.map((c) => c[0]));
+      const minY = Math.min(...projectedCorners.map((c) => c[1]));
+      const maxYVal = Math.max(...projectedCorners.map((c) => c[1]));
+      cubeBox = { x: minX, y: minY, w: maxX - minX, h: maxYVal - minY };
     }
 
     return {
@@ -379,6 +417,7 @@ export function cubeStackLayout(p: Props): CubeStackLayoutResult {
       fallOffset,
       isFalling,
       box: cubeBox,
+      ...(isOrbit ? { projectedCorners, centerDepth } : {}),
     };
   });
 
@@ -581,7 +620,59 @@ export const cubeStackPart: PartDef = {
       );
     }
 
-    // 2. iso 或过渡视角：画家算法按顺序画小正方体的可见面
+    // 2. 1 < view < 3 连续 3D 旋转过渡视角（front -> left -> top）
+    if (view > 1 && view < 3) {
+      const az = (camera.azimuth * Math.PI) / 180;
+      const el = (camera.elevation * Math.PI) / 180;
+      // 指向摄像机的单位向量
+      const vx = -Math.sin(az) * Math.cos(el);
+      const vy = -Math.cos(az) * Math.cos(el);
+      const vz = Math.sin(el);
+
+      const faceDefs: { indices: [number, number, number, number]; normal: [number, number, number]; fill: string }[] = [
+        { indices: [0, 1, 5, 4], normal: [0, -1, 0], fill: frontFill }, // front (-Y)
+        { indices: [3, 2, 6, 7], normal: [0, 1, 0], fill: frontFill }, // back (+Y)
+        { indices: [0, 3, 7, 4], normal: [-1, 0, 0], fill: rightFill }, // left (-X)
+        { indices: [1, 2, 6, 5], normal: [1, 0, 0], fill: rightFill }, // right (+X)
+        { indices: [4, 5, 6, 7], normal: [0, 0, 1], fill: topFill }, // top (+Z)
+        { indices: [0, 1, 2, 3], normal: [0, 0, -1], fill: topFill }, // bottom (-Z)
+      ];
+      const visibleFaceDefs = faceDefs.filter(
+        (f) => f.normal[0] * vx + f.normal[1] * vy + f.normal[2] * vz > 1e-4,
+      );
+
+      const sortedOrbit = [...layout.cubes]
+        .slice(0, Math.ceil(layout.count))
+        .sort((a, b) => (b.centerDepth ?? 0) - (a.centerDepth ?? 0));
+
+      return (
+        <g>
+          {sortedOrbit.map((cube) => {
+            const pts = cube.projectedCorners;
+            if (!pts) return null;
+            return (
+              <g key={cube.index}>
+                {visibleFaceDefs.map((f, fi) => {
+                  const dStr = f.indices.map((idx) => `${pts[idx][0]},${pts[idx][1]}`).join(' ');
+                  return (
+                    <polygon
+                      key={fi}
+                      points={dStr}
+                      fill={f.fill}
+                      stroke={strokeColor}
+                      strokeWidth={borderW}
+                      strokeLinejoin="round"
+                    />
+                  );
+                })}
+              </g>
+            );
+          })}
+        </g>
+      );
+    }
+
+    // 3. iso 或 iso->front 过渡视角：画家算法按顺序画小正方体的可见面
     const sortedDrawn = [...drawnCubes].sort((a, b) => {
       if (b.y !== a.y) return b.y - a.y;
       if (a.effectiveZ !== b.effectiveZ) return a.effectiveZ - b.effectiveZ;
