@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: proportion-solve
+title: 用正、反比例解决问题
+summary: 先判断两种量是比值一定还是积一定，再列比例式
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [正比例应用, 反比例应用, 解比例]
+cover: { step: 2, text: '列比例' }
+related: [direct-proportion, inverse-proportion]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  t1: 3
+  t2: 5
+  v: 60
+  p1: 20
+  d1: 6
+  p2: 30
+
+derived:
+  s1: v * t1
+  s2: v * t2
+  d2: p1 * d1 / p2
+
+presets:
+  - { label: '3 时 180 千米 / 20 页', params: { t1: 3, t2: 5, v: 60, p1: 20, d1: 6, p2: 30 } }
+  - { label: '4 时 240 千米 / 15 页', params: { t1: 4, t2: 7, v: 60, p1: 15, d1: 8, p2: 24 } }
+  - { label: '2 时 140 千米 / 12 页', params: { t1: 2, t2: 5, v: 70, p1: 12, d1: 10, p2: 20 } }
+
+objects:
+  - id: q1
+    type: text
+    text: '{t1} 小时行 {s1} 千米，照这样 {t2} 小时行多少千米？'
+    size: 24
+    at: [420, 68]
+  - id: tbl1
+    type: table
+    rows:
+      - [时间/时, '{t1}', '{t2}']
+      - [路程/千米, '{s1}', '?']
+    headerCol: true
+    colWidth: 88
+    rowHeight: 38
+    size: 20
+    at: [40, 102]
+  - id: j1
+    type: text
+    text: 路程 ÷ 时间 = 速度（一定）→ 正比例
+    size: 20
+    at: [550, 120]
+    hidden: true
+  - id: e1
+    type: text
+    text: '{s1} : {t1} = x : {t2}　x = [{s2}](blank)'
+    size: 26
+    at: [550, 162]
+    hidden: true
+  - id: q2
+    type: text
+    text: 每天看 {p1} 页，{d1} 天看完；每天看 {p2} 页，几天看完？
+    size: 24
+    at: [420, 232]
+    hidden: true
+  - id: tbl2
+    type: table
+    rows:
+      - [每天页数, '{p1}', '{p2}']
+      - [天数, '{d1}', '?']
+    headerCol: true
+    colWidth: 88
+    rowHeight: 38
+    size: 20
+    at: [40, 268]
+    hidden: true
+  - id: j2
+    type: text
+    text: 每天页数 × 天数 = 总页数（一定）→ 反比例
+    size: 20
+    at: [550, 286]
+    hidden: true
+  - id: e2
+    type: text
+    text: '{p2} × x = {p1} × {d1}　x = [{d2}](blank)'
+    size: 26
+    at: [550, 328]
+    hidden: true
+
+steps:
+  - title: 判断关系
+    say: 速度不变，路程和时间的比值一定，成正比例。
+    do:
+      - highlight: q1
+      - show: j1
+  - title: 列比例
+    say: '{s1} : {t1} = x : {t2}，x = {s2}。'
+    do:
+      - show: e1
+      - ask: true
+      - set: { target: e1, text: '{s1} : {t1} = x : {t2}　x = {s2}' }
+      - set:
+          target: tbl1
+          rows:
+            - [时间/时, '{t1}', '{t2}']
+            - [路程/千米, '{s1}', '{s2}']
+          together: true
+    try:
+      task: '{t2} 小时行多少千米？'
+      choose:
+        answer: '{s2}'
+        options: ['{s2}', '{v * (t2 - 1)}', '{v * (t2 + 1)}']
+        show: [tbl1, j1]
+      hints:
+        - 先求 1 小时行 {v} 千米，再乘 {t2}。
+  - title: 反比例
+    say: 总页数不变，每天的页数和天数的积一定，成反比例。
+    do:
+      - show: [q2, tbl2, j2]
+      - highlight: q2
+  - title: 列等式
+    say: '{p2} × x = {p1} × {d1}，x = {d2}。'
+    do:
+      - show: e2
+      - ask: true
+      - set: { target: e2, text: '{p2} × x = {p1} × {d1}　x = {d2}' }
+      - set:
+          target: tbl2
+          rows:
+            - [每天页数, '{p1}', '{p2}']
+            - [天数, '{d1}', '{d2}']
+          together: true
+    try:
+      task: 几天看完？
+      choose:
+        answer: '{d2}'
+        options: ['{d2}', '{d2 + 2}', '{d2 + 4}']
+        show: [tbl2, j2]
+      hints:
+        - 总页数是 {p1} × {d1} = {p1 * d1}，再除以 {p2}。
+
+keyPoints:
+  - 用比例解决问题，先找出两种相关联的量，判断它们成正比例（比值一定）还是反比例（积一定）
+  - 再根据比值一定或积一定列出比例式或等式求解

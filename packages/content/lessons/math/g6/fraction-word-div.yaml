@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: fraction-word-div
+title: 已知一个数的几分之几是多少，求这个数
+summary: 单位“1”不知道时，用除法（或列方程）：已知量 ÷ 对应分率
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [分数除法应用, 单位1, 线段图, 方程]
+cover: { step: 3, text: '24÷3/5' }
+related: [fraction-word-mult, fraction-divide]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  r: 24
+  n: 3
+  d: 5
+
+derived:
+  onePart: r / n
+  w: onePart * d
+
+presets:
+  - { label: '3/5 是 24', params: { r: 24, n: 3, d: 5 } }
+  - { label: '3/4 是 27', params: { r: 27, n: 3, d: 4 } }
+  - { label: '5/6 是 40', params: { r: 40, n: 5, d: 6 } }
+
+objects:
+  - id: t
+    type: tape-diagram
+    lens: [['{d}']]
+    ticks: ['{d}']
+    rowLabels: [全书]
+    braces:
+      - { row: 1, from: 1, to: 1, label: '?', side: top }
+    unit: 80
+    at: [140, 115]
+  - id: part
+    type: tape-diagram
+    lens: [['{n}']]
+    segColors: [[orange]]
+    ticks: ['{n}']
+    rowLabels: [已看]
+    braces:
+      - { row: 1, from: 1, to: 1, label: '{r} 页', side: bottom }
+    unit: 80
+    at: [140, 155]
+  - id: one
+    type: text
+    text: '1 份：{r} ÷ {n} = [{onePart}](blank)（页）'
+    size: 28
+    at: [400, 260]
+  - id: eq
+    type: text
+    text: '{r} ÷ [{n}/{d}](frac) = [{w}](blank)（页）'
+    size: 32
+    at: [400, 330]
+    hidden: true
+
+steps:
+  - title: 读题
+    say: 看了 {r} 页，正好是全书的 {n}/{d}，全书多少页？
+    do:
+      - highlight: t
+      - highlight: { target: part, together: true }
+  - title: 单位“1”未知
+    say: 全书是单位“1”，这回它是要求的。
+    do:
+      - highlight: t.brace.1
+  - title: 先求 1 份
+    say: '{n} 份是 {r} 页，1 份是 {r} ÷ {n} = {onePart} 页。'
+    do:
+      - ask: true
+      - set: { target: one, text: '1 份：{r} ÷ {n} = {onePart}（页）' }
+    try:
+      task: 1 份是多少页？
+      choose:
+        answer: '{onePart}'
+        min: 1
+        max: 20
+        show: [part]
+      hints:
+        - '{n} 份一共 {r} 页，用 {r} ÷ {n}。'
+  - title: 再求全书
+    say: 全书 {d} 份，{onePart} × {d} = {w} 页；合起来就是 {r} ÷ {n}/{d}。
+    do:
+      - show: eq
+      - ask: true
+      - set: { target: eq, text: '{r} ÷ [{n}/{d}](frac) = {w}（页）' }
+    try:
+      task: 全书一共多少页？
+      choose:
+        answer: '{w}'
+        min: 10
+        max: 80
+        show: [t]
+      hints:
+        - 1 份是 {onePart} 页，全书有 {d} 份。
+
+keyPoints:
+  - 已知一个数的几分之几是多少，求这个数，用除法：已知量 ÷ 对应的分率
+  - 也可以设单位“1”为 x，列方程 x × 分率 = 已知量

@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: percent-apply
+title: 百分数的简单应用
+summary: 求百分率 = 部分 ÷ 总数 × 100%；求一个数的百分之几是多少，用乘法
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [百分率, 发芽率, 出勤率, 百分数应用]
+cover: { step: 2, text: '发芽率92%' }
+related: [percent-meaning, fraction-word-mult]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  n: 92
+
+explore:
+  - { param: n, control: slider, label: 发芽几粒, min: 60, max: 99 }
+
+objects:
+  - id: seeds
+    type: grid
+    rows: 10
+    cols: 10
+    cell: 18
+    filled: 0
+    color: green
+    at: [70, 45]
+  - id: rate
+    type: text
+    text: '发芽率 = {n} ÷ 100 × 100% = [{n}%](blank)'
+    size: 26
+    at: [525, 135]
+  - id: tp
+    type: tape-diagram
+    lens: [[10]]
+    ticks: [10]
+    rowLabels: [全班]
+    braces:
+      - { row: 1, from: 1, to: 1, label: 40 人, side: top }
+    unit: 50
+    at: [150, 315]
+    hidden: true
+  - id: q
+    type: text
+    text: '40 × 95% = [38](blank)（人）'
+    size: 28
+    at: [400, 400]
+    hidden: true
+
+steps:
+  - title: 种子发芽
+    say: 100 粒种子，发芽了 {n} 粒。
+    do:
+      - set: { target: seeds, filled: '{n}', duration: 2s }
+  - title: 发芽率
+    say: 发芽率 = 发芽的粒数 ÷ 种子总数 × 100% = {n}%。
+    do:
+      - ask: true
+      - set: { target: rate, text: '发芽率 = {n} ÷ 100 × 100% = {n}%' }
+    try:
+      task: 发芽率是多少？
+      choose:
+        answer: '{n}%'
+        options: ['{n}%', '{100 - n}%', '{n / 10}%']
+        show: [seeds]
+      hints:
+        - 发芽率 = 发芽粒数 ÷ 总粒数 × 100%。
+  - title: 出勤
+    say: 全班 40 人，出勤率 95%，来了多少人？
+    do:
+      - show: [tp, q]
+      - highlight: tp
+  - title: 求百分之几是多少
+    say: 求 40 的 95% 是多少，用乘法：40 × 95% = 38。
+    do:
+      - ask: true
+      - set: { target: q, text: '40 × 95% = 38（人）' }
+    try:
+      task: 来了多少人？
+      choose:
+        answer: 38
+        options: [36, 38, 40]
+        show: [tp]
+      hints:
+        - 出勤人数 = 总人数 × 出勤率，40 × 0.95。
+
+keyPoints:
+  - 百分率 = 部分数量 ÷ 总数量 × 100%，如发芽率、出勤率
+  - 求一个数的百分之几是多少，用乘法计算
