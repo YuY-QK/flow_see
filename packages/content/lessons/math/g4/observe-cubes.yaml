@@ -1,11 +1,10 @@
-# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
-# 小正方体组合的三视图：从前面、左面、上面看，看到的形状可能不同。
-# 样板知识点（status: draft，任务卡 B25）
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
 id: observe-cubes
 title: 小正方体组合的三视图
 summary: 从前面、左面、上面看，看到的形状可能不同
-status: draft
-duration: 1.5分钟
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
 tags: [观察物体, 三视图, 小正方体, 前面, 上面, 左面]
 cover: { step: 1, text: 三视图 }
 related: [observe-directions, observe-reconstruct]
@@ -40,8 +39,8 @@ objects:
       - [0, 0, 1]
     view: iso
     project: false
-    unit: 50
-    at: [140, 330]
+    unit: 52
+    at: [140, 320]
     opacity: '{k == 1}'
   - id: st2
     type: cube-stack
@@ -53,8 +52,8 @@ objects:
       - [2, 1, 0]
     view: iso
     project: false
-    unit: 50
-    at: [140, 330]
+    unit: 52
+    at: [140, 320]
     opacity: '{k == 2}'
   - id: vf1
     type: cube-stack
@@ -65,9 +64,20 @@ objects:
       - [0, 1, 0]
       - [0, 0, 1]
     view: front
-    unit: 30
-    at: [520, 160]
-    opacity: '{k == 1}'
+    unit: 32
+    at: [460, 210]
+    hidden: true
+  - id: vt1
+    type: cube-stack
+    cubes:
+      - [0, 0, 0]
+      - [1, 0, 0]
+      - [2, 0, 0]
+      - [0, 1, 0]
+      - [0, 0, 1]
+    view: top
+    unit: 32
+    at: [590, 210]
     hidden: true
   - id: vl1
     type: cube-stack
@@ -78,9 +88,8 @@ objects:
       - [0, 1, 0]
       - [0, 0, 1]
     view: left
-    unit: 30
-    at: [720, 160]
-    opacity: '{k == 1}'
+    unit: 32
+    at: [715, 210]
     hidden: true
   - id: vf2
     type: cube-stack
@@ -91,9 +100,20 @@ objects:
       - [1, 0, 1]
       - [2, 1, 0]
     view: front
-    unit: 30
-    at: [520, 160]
-    opacity: '{k == 2}'
+    unit: 32
+    at: [460, 210]
+    hidden: true
+  - id: vt2
+    type: cube-stack
+    cubes:
+      - [0, 0, 0]
+      - [1, 0, 0]
+      - [1, 1, 0]
+      - [1, 0, 1]
+      - [2, 1, 0]
+    view: top
+    unit: 32
+    at: [590, 210]
     hidden: true
   - id: vl2
     type: cube-stack
@@ -104,28 +124,82 @@ objects:
       - [1, 0, 1]
       - [2, 1, 0]
     view: left
-    unit: 30
-    at: [720, 160]
-    opacity: '{k == 2}'
+    unit: 32
+    at: [715, 210]
     hidden: true
 
 steps:
   - title: 搭积木
     say: 用小正方体搭了一个组合。
+    when: '{k == 1}'
     do:
-      - highlight: [st1, st2]
+      - highlight: st1
+  - title: 搭积木
+    say: 用小正方体搭了一个组合。
+    when: '{k == 2}'
+    do:
+      - highlight: st2
   - title: 从前面看
     say: 从前面看，看到的是这样。
+    when: '{k == 1}'
     do:
       - set: { target: st1, view: front, duration: 1.5s }
-      - set: { target: st2, view: front, duration: 1.5s, together: true }
-      - show: [vf1, vf2]
+      - show: vf1
+  - title: 从前面看
+    say: 从前面看，看到的是这样。
+    when: '{k == 2}'
+    do:
+      - set: { target: st2, view: front, duration: 1.5s }
+      - show: vf2
   - title: 从左面看
     say: 从左面看，看到的是这样。
+    when: '{k == 1}'
     do:
       - set: { target: st1, view: left, duration: 1.5s }
-      - set: { target: st2, view: left, duration: 1.5s, together: true }
-      - show: [vl1, vl2]
+      - show: vl1
+  - title: 从左面看
+    say: 从左面看，看到的是这样。
+    when: '{k == 2}'
+    do:
+      - set: { target: st2, view: left, duration: 1.5s }
+      - show: vl2
+  - title: 从上面看
+    say: 从上面看，看到的是中间这一个。
+    when: '{k == 1}'
+    do:
+      - set: { target: st1, view: iso, duration: 1s }
+      - show: { target: vt1, together: true }
+      - ask: true
+      - set: { target: st1, view: top, duration: 1.5s }
+      - highlight: vt1
+    try:
+      task: 哪一个是从上面看到的？
+      tap:
+        answer: vt1
+        among: [vf1, vl1, vt1]
+      hints:
+        - 从上往下看，看到的是顶上的面。
+  - title: 从上面看
+    say: 从上面看，看到的是中间这一个。
+    when: '{k == 2}'
+    do:
+      - set: { target: st2, view: iso, duration: 1s }
+      - show: { target: vt2, together: true }
+      - ask: true
+      - set: { target: st2, view: top, duration: 1.5s }
+      - highlight: vt2
+    try:
+      task: 哪一个是从上面看到的？
+      tap:
+        answer: vt2
+        among: [vf2, vl2, vt2]
+      hints:
+        - 从上往下看，看到的是顶上的面。
+  - title: 回到立体
+    say: 同一个物体，从不同方向看，形状可能不一样。
+    do:
+      - set: { target: st1, view: iso, duration: 1s }
+      - set: { target: st2, view: iso, duration: 1s, together: true }
 
 keyPoints:
   - 从不同方向观察物体，看到的形状可能不同

@@ -291,16 +291,16 @@
 - 元信息：summary：从前面、左面、上面看，看到的形状可能不同；tags [观察物体, 三视图, 小正方体, 前面, 上面, 左面]；cover “三视图”；related [observe-directions, observe-reconstruct]；recommended
 - 舞台：800 × 450；params `k: 1`；presets：`{k: 1}` cubes [[0,0,0],[1,0,0],[2,0,0],[0,1,0],[0,0,1]]、`{k: 2}` cubes [[0,0,0],[1,0,0],[1,1,0],[1,0,1],[2,1,0]]
 - 零件：
-  - `st1` = cube-stack，cubes（k = 1 那组），view iso，project false，unit 50，at [140, 330]，opacity `{k == 1}`
+  - `st1` = cube-stack，cubes（k = 1 那组），view iso，project false，unit 52，at [140, 320]，opacity `{k == 1}`
   - `st2` = cube-stack，cubes（k = 2 那组），同上，opacity `{k == 2}`
-  - 三个视图（用零件画，每组一套，按 opacity 只显示当前组）：`vf1`、`vl1`、`vt1` = cube-stack，cubes 同 st1，view 分别 front / left / top，unit 30，at [520 / 720 / 620, 160]，opacity `{k == 1}`，hidden；`vf2`、`vl2`、`vt2` 同理（cubes 同 st2，opacity `{k == 2}`）。前视图在左 [520]、俯视图在中间 [620]、左视图在右 [720]，提问时顺序不按“前、左、上”排
+  - 三个视图（用零件画，每组一套，按 `when` 控制显示当前组）：`vf1`、`vt1`、`vl1` = cube-stack，cubes 同 st1，view 分别 front / top / left，unit 32，at [460 / 590 / 715, 210]，hidden；`vf2`、`vt2`、`vl2` 同理（cubes 同 st2）。前视图在左 [460]、俯视图在中间 [590]、左视图在右 [715]，提问时顺序不按“前、左、上”排
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 搭积木 | 用小正方体搭了一个组合。 | 高亮 st1 ＋ 高亮 st2 | — |
-| 2 | 从前面看 | 从前面看，看到的是这样。 | st1.view → front ＋ st2.view → front（1.5s）；显示 vf1 ＋ 显示 vf2 | — |
-| 3 | 从左面看 | 从左面看，看到的是这样。 | st1.view → left ＋ st2.view → left（1.5s）；显示 vl1 ＋ 显示 vl2 | — |
-| 4 | 从上面看 | 从上面看，看到的是中间这一个。 | st1.view → iso ＋ st2.view → iso；显示 vt1 ＋ 显示 vt2 ‖ st1.view → top ＋ st2.view → top（1.5s） | tap 答案 vt{k}（可点 vf{k}、vl{k}、vt{k}）“哪一个是从上面看到的？”；提示：从上往下看，看到的是顶上的面。 |
+| 1（when `{k == 1}` / `{k == 2}`） | 搭积木 | 用小正方体搭了一个组合。 | 高亮 st1 / st2 | — |
+| 2（when `{k == 1}` / `{k == 2}`） | 从前面看 | 从前面看，看到的是这样。 | st{k}.view → front（1.5s）；显示 vf{k} | — |
+| 3（when `{k == 1}` / `{k == 2}`） | 从左面看 | 从左面看，看到的是这样。 | st{k}.view → left（1.5s）；显示 vl{k} | — |
+| 4（when `{k == 1}` / `{k == 2}`） | 从上面看 | 从上面看，看到的是中间这一个。 | st{k}.view → iso ＋ 显示 vt{k} ‖ st{k}.view → top（1.5s）；高亮 vt{k} | tap 答案 vt{k}（可点 vf{k}、vl{k}、vt{k}）“哪一个是从上面看到的？”；提示：从上往下看，看到的是顶上的面。 |
 | 5 | 回到立体 | 同一个物体，从不同方向看，形状可能不一样。 | st1.view → iso ＋ st2.view → iso | — |
 
 - 说明：提问时三个视图都已显示，立体图回到斜着看的样子；答对后镜头转到正上方验证。
@@ -625,9 +625,9 @@
 - 元信息：summary：根据从前面、上面看到的图，搭一搭，想最少、最多用几个；tags [观察物体, 三视图, 搭积木, 最少最多]；cover “搭一搭”；related [observe-cubes]
 - 舞台：800 × 450；无参数（从上面看是一排 3 个，从前面看是“左边 2 层、右边 1 层”）
 - 零件：
-  - `vf` = cube-stack，cubes [[0,0,0],[1,0,0],[2,0,0],[0,0,1]]，view front，unit 30，at [560, 120]；`vt` = 同 cubes，view top，at [700, 120]；两个 label（从前面看、从上面看）在下方
-  - `build` = cube-stack，cubes [[0,0,0],[1,0,0],[2,0,0],[0,0,1]]，view iso，count 0，unit 50，at [120, 330]
-  - `q` = text，`'最少用 [4](blank) 个'`，size 30，at [600, 330]
+  - `vf` = cube-stack，cubes [[0,0,0],[1,0,0],[2,0,0],[0,0,1]]，view front，unit 36，at [460, 150]；`vt` = 同 cubes，view top，unit 36，at [630, 150]；两个 label（从前面看、从上面看）在 [514 / 684, 180]
+  - `build` = cube-stack，cubes [[0,0,0],[1,0,0],[2,0,0],[0,0,1]]，view iso，count 0，unit 52，at [140, 330]
+  - `q` = text，`'最少用 [4](blank) 个'`，size 30，at [600, 320]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
