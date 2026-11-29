@@ -1,8 +1,9 @@
-# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
 id: data-collect-1
 title: 简单数据的收集与整理
 summary: 一票画一笔，整理成统计表
-status: draft
+status: published
+reviewedAt: '2026-11-29'
 duration: 1分钟
 tags: [数据收集, 统计表, 投票, 正字]
 cover: { text: 正正 }
@@ -31,7 +32,7 @@ objects:
     layout: row
     size: 64
     gap: 66
-    at: [190, 40]
+    at: [303, 55]
   - id: rec
     type: table
     rows:
@@ -41,7 +42,7 @@ objects:
     tally: true
     tallyShow: 0
     colWidth: 130
-    at: [60, 150]
+    at: [140, 145]
   - id: cnt
     type: table
     rows:
@@ -49,7 +50,7 @@ objects:
     header: false
     headerCol: true
     colWidth: 130
-    at: [60, 250]
+    at: [140, 260]
 
 steps:
   - title: 投票
@@ -65,10 +66,14 @@ steps:
           duration: 4s
           ease: linear
   - title: 数一数
-    say: 苹果有几票？一个“正”是 5 票。
+    say: '苹果有 {a} 票。'
     do:
       - highlight: rec.cell.2.2
       - ask: true
+      - set:
+          target: cnt
+          rows:
+            - [票数, '{a}', '[{b}](blank)', '[{c}](blank)']
     try:
       task: 苹果有几票？
       choose:
@@ -77,7 +82,7 @@ steps:
         max: 10
         show: [rec.cell.2.2]
       hints:
-        - 一个“正”是 5 票。
+        - 一笔代表 1 票，一个“正”是 5 票。
   - title: 填好统计表
     say: 填好票数，就能看出哪种最多。
     do:

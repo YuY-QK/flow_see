@@ -235,15 +235,15 @@
 - 元信息：summary：一个图标代表几个，排齐了比多少；tags [象形统计图, 统计, 数据整理]；cover “🍎×5”；related [classify-count, bar-chart]
 - 舞台：800 × 420；params `a: 6`、`b: 4`、`c: 8`；presets `{6,4,8}`、`{5,3,9}`、`{7,2,6}`（三组都满足 c > b）；derived `most: a > b && a > c ? 1 : (b > c ? 2 : 3)`
 - 零件：
-  - `pic` = chart，kind picto，categories [苹果, 香蕉, 草莓]，values [`{a}`, `{b}`, `{c}`]，icon [apple, banana, strawberry]，unit 1，width 360，height 300，show 0，at [80, 360]
-  - `pic2` = chart，同上，unit 2，show 0，at [480, 360]，hidden
-  - `q` = text，`'草莓比香蕉多 [{c - b}](blank) 个'`，size 30，at [600, 70]
+  - `pic` = chart，kind picto，categories [苹果, 香蕉, 草莓]，values [`{a}`, `{b}`, `{c}`]，icon [apple, banana, strawberry]，unit 1，width 330，height 260，show 0，at [60, 375]
+  - `pic2` = chart，同上，unit 2，show 0，at [430, 375]，hidden
+  - `q` = text，`'草莓比香蕉多 [{c - b}](blank) 个'`，size 28，at [595, 55]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 排一排 | 每个图标代表 1 个，一种排一列。 | pic.show → 1（2s） | — |
 | 2 | 底下对齐 | 底下对齐，最高的一列最多。 | 高亮 pic.col.{most} | — |
-| 3 | 多几个 | 草莓比香蕉多 {c - b} 个（两列差几个图标）。 | 高亮 pic.col.3 ＋ 高亮 pic.col.2 ‖ q.text → `'草莓比香蕉多 {c - b} 个'` | choose 答案 {c - b}（min 1，max 9）“草莓比香蕉多几个？” |
+| 3 | 多几个 | 草莓比香蕉多 {c - b} 个。 | 高亮 pic.col.3 ＋ 高亮 pic.col.2 ‖ q.text → `'草莓比香蕉多 {c - b} 个'` | choose 答案 {c - b}（min 1，max 9）“草莓比香蕉多几个？” |
 | 4 | 一个代表 2 | 一个图标也可以代表 2 个，半个就是 1 个。 | 显示 pic2；pic2.show → 1 | — |
 
 - 要点：用图标表示数量，一种排一列、底下对齐，就能比出多少；一个图标可以代表 1 个，也可以代表几个
@@ -485,9 +485,9 @@
 - 元信息：summary：调查、记录、整理成统计表，再回答问题；tags [调查, 统计表, 记录, 数据整理]；cover “调查”；related [data-collect-1, bar-chart]
 - 舞台：800 × 420；params `a: 9`、`b: 6`、`c: 12`、`d: 5`（跳绳、踢毽、跑步、拍球）；presets `{9,6,12,5}`、`{11,4,7,8}`
 - 零件：
-  - `rec` = table，rows `[[运动, 跳绳, 踢毽, 跑步, 拍球], [记录, '{a}', '{b}', '{c}', '{d}']]`，headerCol true，tally true，tallyShow 0，colWidth 120，at [40, 60]
-  - `cnt` = table，rows `[[人数, '[{a}](blank)', '[{b}](blank)', '[{c}](blank)', '[{d}](blank)']]`，header false，headerCol true，colWidth 120，at [40, 170]
-  - `q` = text，`'最喜欢 [跑步](blank) 的人最多'`，size 30，at [400, 330]
+  - `rec` = table，rows `[[运动, 跳绳, 踢毽, 跑步, 拍球], [记录, '{a}', '{b}', '{c}', '{d}']]`，headerCol true，tally true，tallyShow 0，colWidth 120，at [100, 60]
+  - `cnt` = table，rows `[[人数, '[{a}](blank)', '[{b}](blank)', '[{c}](blank)', '[{d}](blank)']]`，header false，headerCol true，colWidth 120，at [100, 172]
+  - `q` = text，`"最喜欢 [{sel(c >= a && c >= b && c >= d, '跑步', sel(a >= b && a >= d, '跳绳', sel(b >= d, '踢毽', '拍球'))) }](blank) 的人最多"`，size 30，at [400, 310]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|

@@ -68,7 +68,7 @@ units:
     term: 1
     domain: stats
     lessons:
-      - { id: pictograph, title: 象形统计 }
+      - pictograph
   # ───── 下册 ─────
   - id: numbers-10000
     title: 万以内数的认识
@@ -122,4 +122,4 @@ units:
     term: 2
     domain: stats
     lessons:
-      - { id: survey-table, title: 简单的数据调查与整理 }
+      - survey-table

@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: survey-table
+title: 简单的数据调查与整理
+summary: 调查、记录、整理成统计表，再回答问题
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [调查, 统计表, 记录, 数据整理]
+cover: { text: 调查 }
+related: [data-collect-1, bar-chart]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  a: 9
+  b: 6
+  c: 12
+  d: 5
+
+presets:
+  - { label: '9, 6, 12, 5', params: { a: 9, b: 6, c: 12, d: 5 } }
+  - { label: '11, 4, 7, 8', params: { a: 11, b: 4, c: 7, d: 8 } }
+
+objects:
+  - id: rec
+    type: table
+    rows:
+      - [运动, 跳绳, 踢毽, 跑步, 拍球]
+      - [记录, '{a}', '{b}', '{c}', '{d}']
+    headerCol: true
+    tally: true
+    tallyShow: 0
+    colWidth: 120
+    at: [100, 60]
+  - id: cnt
+    type: table
+    rows:
+      - [人数, '[{a}](blank)', '[{b}](blank)', '[{c}](blank)', '[{d}](blank)']
+    header: false
+    headerCol: true
+    colWidth: 120
+    at: [100, 172]
+  - id: q
+    type: text
+    text: "最喜欢 [{sel(c >= a && c >= b && c >= d, '跑步', sel(a >= b && a >= d, '跳绳', sel(b >= d, '踢毽', '拍球'))) }](blank) 的人最多"
+    size: 30
+    at: [400, 310]
+
+steps:
+  - title: 调查
+    say: 调查全班同学最喜欢的运动。
+    do:
+      - highlight: rec
+  - title: 记录
+    say: 一人选一样，用画“正”字记录。
+    do:
+      - set:
+          target: rec
+          tallyShow: '{a + b + c + d}'
+          duration: 4s
+          ease: linear
+  - title: 整理
+    say: 数一数，填进统计表。
+    do:
+      - set:
+          target: cnt
+          rows:
+            - [人数, '{a}', '{b}', '{c}', '{d}']
+  - title: 回答问题
+    say: "喜欢{sel(c >= a && c >= b && c >= d, '跑步', sel(a >= b && a >= d, '跳绳', sel(b >= d, '踢毽', '拍球')))}的人最多。"
+    do:
+      - ask: true
+      - set:
+          target: q
+          text: "最喜欢 {sel(c >= a && c >= b && c >= d, '跑步', sel(a >= b && a >= d, '跳绳', sel(b >= d, '踢毽', '拍球')))} 的人最多"
+    try:
+      task: 喜欢哪种运动的人最多？
+      choose:
+        answer: "{sel(c >= a && c >= b && c >= d, '跑步', sel(a >= b && a >= d, '跳绳', sel(b >= d, '踢毽', '拍球')))}"
+        options: [跳绳, 踢毽, 跑步, 拍球]
+      hints:
+        - 比一比统计表里哪一栏的人数最大。
+
+keyPoints:
+  - 调查时先确定调查什么、怎样记录
+  - 把记录整理成统计表
+  - 从统计表里能看出最多、最少、相差多少

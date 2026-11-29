@@ -57,7 +57,7 @@ units:
     domain: stats
     lessons:
       - classify-single
-      - { id: classify-count, title: 分类后数一数 }
+      - classify-count
   # ───── 下册 ─────
   - id: numbers-100
     title: 100 以内数的认识
@@ -105,4 +105,4 @@ units:
     domain: stats
     lessons:
       - classify-multi
-      - { id: data-collect-1, title: 简单数据的收集与整理 }
+      - data-collect-1

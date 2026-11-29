@@ -564,15 +564,15 @@
 - 元信息：summary：一票画一笔，整理成统计表；tags [数据收集, 统计表, 投票, 正字]；cover “正正”；related [classify-single, survey-table]
 - 舞台：800 × 420；params `a: 7`、`b: 4`、`c: 5`；presets `{7,4,5}`、`{3,8,6}`、`{6,5,9}`
 - 零件：
-  - `fruits` = item-set，items [apple, banana, strawberry]（asset），row，size 64，gap 66，at [190, 40]
-  - `rec` = table，rows `[[水果, 苹果, 香蕉, 草莓], [记录, '{a}', '{b}', '{c}']]`，headerCol true，tally true，tallyShow 0，colWidth 130，at [60, 150]
-  - `cnt` = table，rows `[[票数, '[{a}](blank)', '[{b}](blank)', '[{c}](blank)']]`，header false，headerCol true，colWidth 130，at [60, 250]
+  - `fruits` = item-set，items [apple, banana, strawberry]（asset），row，size 64，gap 66，at [303, 55]
+  - `rec` = table，rows `[[水果, 苹果, 香蕉, 草莓], [记录, '{a}', '{b}', '{c}']]`，headerCol true，tally true，tallyShow 0，colWidth 130，at [140, 145]
+  - `cnt` = table，rows `[[票数, '[{a}](blank)', '[{b}](blank)', '[{c}](blank)']]`，header false，headerCol true，colWidth 130，at [140, 260]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 投票 | 大家最喜欢哪种水果？每人投一票。 | 高亮 fruits | — |
 | 2 | 画正字 | 一票画一笔，五笔是一个“正”。 | rec.tallyShow → {a + b + c}（4s，linear） | — |
-| 3 | 数一数 | 苹果有 {a} 票。 | 高亮 rec.cell.2.2 ‖ cnt.rows → `[[票数, '{a}', '[{b}](blank)', '[{c}](blank)']]` | choose 答案 {a}（min 1，max 10）“苹果有几票？”；提示：一个“正”是 5 票。 |
+| 3 | 数一数 | 苹果有 {a} 票。 | 高亮 rec.cell.2.2 ‖ cnt.rows → `[[票数, '{a}', '[{b}](blank)', '[{c}](blank)']]` | choose 答案 {a}（min 1，max 10）“苹果有几票？”；提示：一笔代表 1 票，一个“正”是 5 票。 |
 | 4 | 填好统计表 | 填好票数，就能看出哪种最多。 | cnt.rows → `[[票数, '{a}', '{b}', '{c}']]`；高亮 cnt | — |
 
 - 要点：收集数据可以用画“正”字的方法记录；整理成统计表，一眼就能看出多少
