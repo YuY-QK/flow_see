@@ -12,53 +12,66 @@ related: [year-month-day]
 template: scene
 stage: { width: 800, height: 420 }
 
+params:
+  s: 28
+  e: 3
+derived:
+  n1: 32 - s
+  total: 32 - s + e
+
+presets:
+  - { label: '5 月 28 日到 6 月 3 日', params: { s: 28, e: 3 } }
+  - { label: '5 月 25 日到 6 月 2 日', params: { s: 25, e: 2 } }
+  - { label: '5 月 30 日到 6 月 5 日', params: { s: 30, e: 5 } }
+  - { label: '5 月 27 日到 6 月 4 日', params: { s: 27, e: 4 } }
+
 objects:
   - id: may
     type: calendar
     year: 2026
     month: 5
-    marks: [[5, 28], [5, 29], [5, 30], [5, 31]]
+    marks: [[5, '{s}'], [5, 31]]
     cell: 40
     at: [60, 40]
   - id: jun
     type: calendar
     year: 2026
     month: 6
-    marks: [[6, 1], [6, 2], [6, 3]]
+    marks: [[6, 1], [6, '{e}']]
     cell: 40
     at: [440, 40]
   - id: eq
     type: text
-    text: '4 + 3 = [7](blank)（天）'
+    text: '{n1} + {e} = [{total}](blank)（天）'
     size: 34
     at: [400, 380]
 
 steps:
   - title: 去夏令营
-    say: 从 5 月 28 日到 6 月 3 日，一共几天？
+    say: '从 5 月 {s} 日到 6 月 {e} 日，一共几天？'
     do:
-      - highlight: may.day.28
-      - highlight: jun.day.3
+      - highlight: 'may.day.{s}'
+      - highlight: 'jun.day.{e}'
   - title: 5 月的几天
-    say: 5 月有 31 天，28 日到 31 日是 4 天。
+    say: '5 月有 31 天，{s} 日到 31 日是 {n1} 天。'
     do:
       - highlight: may
   - title: 6 月的几天
-    say: 6 月里 1、2、3 日，3 天。
+    say: '6 月里 1 日到 {e} 日，{e} 天。'
     do:
       - highlight: jun
   - title: 合起来
-    say: 首尾都算，一共 7 天。
+    say: '首尾都算，一共 {total} 天。'
     do:
       - ask: true
-      - set: { target: eq, text: '4 + 3 = 7（天）' }
+      - set: { target: eq, text: '{n1} + {e} = {total}（天）' }
     try:
       task: 一共几天？
       choose:
-        answer: 7
-        options: [6, 7, 8]
+        answer: '{total}'
+        options: ['{total - 1}', '{total}', '{total + 1}']
       hints:
-        - 28 日和 3 日都要算。
+        - '{s} 日和 {e} 日都要算。'
 
 keyPoints:
   - 计算经过的天数，要知道每个月有几天

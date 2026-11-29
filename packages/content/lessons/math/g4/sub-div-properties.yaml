@@ -12,22 +12,36 @@ related: [simplify-calc, add-laws]
 template: scene
 stage: { width: 800, height: 420 }
 
+params:
+  a: 480
+  b: 76
+  c: 24
+derived:
+  bc: b + c
+  r: a - b - c
+
+presets:
+  - { label: '480 − 76 − 24', params: { a: 480, b: 76, c: 24 } }
+  - { label: '650 − 58 − 42', params: { a: 650, b: 58, c: 42 } }
+  - { label: '900 − 135 − 65', params: { a: 900, b: 135, c: 65 } }
+  - { label: '320 − 47 − 53', params: { a: 320, b: 47, c: 53 } }
+
 objects:
   - id: t
     type: tape-diagram
     lens:
-      - [5, 2, 3]
+      - ['{r / a * 10}', '{b / a * 10}', '{c / a * 10}']
     segLabels:
-      - ['', '76', '24']
+      - ['', '{b}', '{c}']
     segColors:
       - [blue, orange, green]
     braces:
-      - { row: 1, from: 1, to: 3, label: '480', side: top }
-    unit: 50
+      - { row: 1, from: 1, to: 3, label: '{a}', side: top }
+    unit: 40
     at: [150, 115]
   - id: f1
     type: text
-    text: '480 − 76 − 24 = 480 − (76 + 24) = [380](blank)'
+    text: '{a} − {b} − {c} = {a} − ({b} + {c}) = [{r}](blank)'
     size: 28
     at: [400, 225]
   - id: law1
@@ -53,24 +67,24 @@ objects:
 
 steps:
   - title: 用掉两次
-    say: 480 元，先用 76 元，再用 24 元。
+    say: '{a} 元，先用 {b} 元，再用 {c} 元。'
     do:
       - highlight: t
   - title: 合起来去掉
-    say: 两次一共用了 76 + 24 = 100 元，一次去掉。
+    say: '两次一共用了 {b} + {c} = {bc} 元，一次去掉。'
     do:
       - set:
           target: t
           braces:
-            - { row: 1, from: 1, to: 3, label: '480', side: top }
-            - { row: 1, from: 2, to: 3, label: '100', side: bottom }
+            - { row: 1, from: 1, to: 3, label: '{a}', side: top }
+            - { row: 1, from: 2, to: 3, label: '{bc}', side: bottom }
       - ask: true
-      - set: { target: f1, text: '480 − 76 − 24 = 480 − (76 + 24) = 380' }
+      - set: { target: f1, text: '{a} − {b} − {c} = {a} − ({b} + {c}) = {r}' }
     try:
-      task: 480 − 76 − 24 等于多少？
+      task: '{a} − {b} − {c} 等于多少？'
       choose:
-        answer: 380
-        options: [380, 404, 428]
+        answer: '{r}'
+        options: ['{r}', '{a - b}', '{a - c}']
   - title: 减法的性质
     say: 一个数连续减去两个数，等于减去这两个数的和。
     do:
