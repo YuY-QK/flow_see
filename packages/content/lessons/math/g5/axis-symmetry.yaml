@@ -13,6 +13,16 @@ recommended: true
 template: scene
 stage: { width: 800, height: 450 }
 
+params:
+  k: 4
+  m: 2
+
+presets:
+  - { label: 'A 离对称轴 4 格', params: { k: 4, m: 2 } }
+  - { label: 'A 离对称轴 3 格', params: { k: 3, m: 1 } }
+  - { label: 'A 离对称轴 5 格', params: { k: 5, m: 2 } }
+  - { label: 'A 离对称轴 2 格', params: { k: 2, m: 1 } }
+
 objects:
   - id: grid
     type: coordinate-grid
@@ -30,11 +40,11 @@ objects:
     width: 3
   - id: left
     type: polygon
-    points: [[200, 120], [360, 120], [360, 320], [280, 320], [200, 240]]
+    points: [['{360 - 40 * k}', 120], [360, 120], [360, 320], ['{360 - 40 * m}', 320], ['{360 - 40 * k}', 240]]
     color: blue
   - id: right
     type: polygon
-    points: [[200, 120], [360, 120], [360, 320], [280, 320], [200, 240]]
+    points: [['{360 - 40 * k}', 120], [360, 120], [360, 320], ['{360 - 40 * m}', 320], ['{360 - 40 * k}', 240]]
     color: orange
     opacity: 0.7
     hidden: true
@@ -43,11 +53,11 @@ objects:
     shape: circle
     radius: 7
     color: accent
-    at: [200, 120]
+    at: ['{360 - 40 * k}', 120]
   - id: Al
     type: label
     text: A
-    at: [180, 102]
+    at: ['{340 - 40 * k}', 102]
 
 steps:
   - title: 左半边
@@ -64,18 +74,18 @@ steps:
           axis: [[360, 40], [360, 400]]
           duration: 1.2s
   - title: 对应点
-    say: 点 A 离对称轴 4 格，对应点也离 4 格。
+    say: '点 A 离对称轴 {k} 格，对应点也离 {k} 格。'
     do:
       - highlight: A
       - ask: true
-      - highlight: grid.pt.11.2
+      - highlight: 'grid.pt.{7 + k}.2'
     try:
       task: 点出 A 的对应点。
       tap:
-        answer: grid.pt.11.2
+        answer: 'grid.pt.{7 + k}.2'
         among: ['grid.pt.*']
       hints:
-        - A 离红线 4 格，对应点在右边也离红线 4 格。
+        - 'A 离红线 {k} 格，对应点在右边也离红线 {k} 格。'
   - title: 轴对称图形
     say: 对折后两边完全重合的图形，叫轴对称图形。
     do:
