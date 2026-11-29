@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: rotation-intro
+title: 旋转的认识
+summary: 旋转要说清旋转中心、方向和角度
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [旋转, 顺时针, 逆时针, 旋转中心]
+cover: { text: '↻90°' }
+related: [rotation-90, translation]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+objects:
+  - id: clk
+    type: clock
+    time: 0
+    radius: 110
+    at: [180, 210]
+  - id: flag
+    type: polygon
+    points: [[500, 280], [500, 120], [580, 150], [500, 180]]
+    color: red
+  - id: o
+    type: shape
+    shape: circle
+    radius: 6
+    color: ink
+    at: [500, 280]
+  - id: oLabel
+    type: label
+    text: O
+    size: 22
+    color: ink
+    at: [480, 298]
+  - id: turn
+    type: arc
+    radius: 60
+    start: 0
+    end: 90
+    width: 4
+    color: accent
+    at: [500, 280]
+    hidden: true
+  - id: turnBack
+    type: arc
+    radius: 75
+    start: 90
+    end: 0
+    width: 4
+    color: green
+    at: [500, 280]
+    hidden: true
+
+steps:
+  - title: 指针在转
+    say: 钟面上的分针绕着中心转，这是旋转。
+    do:
+      - set: { target: clk, time: 15, duration: 2s, ease: linear }
+  - title: 三要素
+    say: 说旋转要说清：绕哪一点、往哪个方向、转多少度。
+    do:
+      - highlight: clk
+  - title: 转小旗
+    say: 小旗绕 O 点顺时针旋转 90°。
+    do:
+      - show: turn
+      - rotate: { target: flag, by: 90, around: [500, 280], duration: 1.2s }
+  - title: 方向
+    say: 和钟表指针转动方向相同的叫顺时针，相反的叫逆时针。
+    do:
+      - ask: true
+      - hide: turn
+      - show: { target: turnBack, together: true }
+      - rotate: { target: flag, by: -90, around: [500, 280], duration: 1.2s }
+    try:
+      task: 小旗转回来，是顺时针还是逆时针？
+      choose:
+        answer: 逆时针
+        options: [顺时针, 逆时针]
+      hints:
+        - 看钟表指针转的方向是顺时针，反过来呢？
+
+keyPoints:
+  - 旋转要说清旋转中心、旋转方向和旋转角度
+  - 和时针转动方向相同的是顺时针，相反的是逆时针

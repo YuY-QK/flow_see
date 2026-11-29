@@ -1,10 +1,10 @@
-# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
 # 平行四边形的面积：沿高剪下一个三角形，平移到另一边，拼成长方形：面积 = 底 × 高。
-# 样板知识点（status: draft，任务卡 T4）
 id: parallelogram-area
 title: 平行四边形的面积
 summary: 沿高剪下一个三角形，平移到另一边，拼成长方形：面积 = 底 × 高
-status: draft
+status: published
+reviewedAt: '2026-11-29'
 duration: 2分钟
 tags: [平行四边形面积, 割补, 转化, 底乘高]
 cover: { step: 5, text: S=ah }
@@ -17,7 +17,7 @@ stage: { width: 800, height: 450 }
 params:
   b: 6 # 底
   h: 4 # 高
-  s: 2 # 上边相对下边右移几格；1 = 40 像素
+  s: 2 # 上边相对下边右移几格；1 = 32 像素
 
 explore:
   - { param: b, control: slider, label: 底, min: 4, max: 8 }
@@ -27,46 +27,53 @@ explore:
 presets:
   - { label: 6 × 4, params: { b: 6, h: 4, s: 2 } }
   - { label: 5 × 3, params: { b: 5, h: 3, s: 1 } }
-  - { label: 7 × 4, params: { b: 7, h: 4, s: 2 } }
+  - { label: 8 × 5, params: { b: 8, h: 5, s: 3 } }
 
 objects:
   - id: body
     type: polygon
     points:
-      - ['{100 + s * 40}', 300]
-      - ['{100 + b * 40}', 300]
-      - ['{100 + b * 40 + s * 40}', '{300 - h * 40}']
-      - ['{100 + s * 40}', '{300 - h * 40}']
+      - ['{60 + s * 32}', 300]
+      - ['{60 + b * 32}', 300]
+      - ['{60 + b * 32 + s * 32}', '{300 - h * 32}']
+      - ['{60 + s * 32}', '{300 - h * 32}']
     color: blue
   - id: piece
     type: polygon
     points:
-      - [100, 300]
-      - ['{100 + s * 40}', 300]
-      - ['{100 + s * 40}', '{300 - h * 40}']
+      - [60, 300]
+      - ['{60 + s * 32}', 300]
+      - ['{60 + s * 32}', '{300 - h * 32}']
     color: orange
   - id: cut
     type: line
-    from: ['{100 + s * 40}', 300]
-    to: ['{100 + s * 40}', '{300 - h * 40}']
+    from: ['{60 + s * 32}', 300]
+    to: ['{60 + s * 32}', '{300 - h * 32}']
     dashed: true
     color: red
   - id: labels
     type: text
     text: '底 {b}　高 {h}'
     size: 26
-    at: ['{100 + b * 20}', 340]
+    at: ['{60 + b * 16 + s * 16}', 345]
+  - id: eqLabel
+    type: text
+    text: 面积 = 底 × 高
+    size: 28
+    at: [610, 120]
+    hidden: true
   - id: eq
     type: text
-    text: '面积 = 底 × 高 = {b} × {h} = [{b * h}](blank)'
-    size: 30
-    at: [560, 120]
+    text: '{b} × {h} = [{b * h}](blank)'
+    size: 32
+    at: [610, 175]
+    hidden: true
   - id: wrong
     type: text
     text: 不是邻边相乘
-    size: 24
+    size: 26
     color: red
-    at: [560, 380]
+    at: [610, 320]
     hidden: true
 
 steps:
@@ -84,12 +91,12 @@ steps:
     say: 把它平移到右边。
     do:
       - ask: true
-      - move: { target: piece, by: ['{b * 40}', -20], duration: 1s }
+      - move: { target: piece, by: ['{b * 32}', -20], duration: 1s }
     try:
       task: 把三角形平移到右边，拼成长方形。
       place:
         target: piece
-        to: ['{100 + b * 40 + s * 20}', '{300 - h * 20}']
+        to: ['{60 + b * 32 + s * 16}', '{300 - h * 16}']
         showGoal: true
       hints:
         - 向右平移，斜边对斜边。
@@ -101,12 +108,15 @@ steps:
   - title: 面积公式
     say: 平行四边形的面积 = 底 × 高。
     do:
+      - show: [eqLabel, eq]
       - highlight: eq
       - ask: true
-      - set: { target: eq, text: '面积 = 底 × 高 = {b} × {h} = {b * h}', duration: 0.5s }
+      - set: { target: eq, text: '{b} × {h} = {b * h}', duration: 0.5s }
     try:
       task: 平行四边形的面积是多少？
       choose: { answer: '{b * h}', min: 8, max: 40 }
+      hints:
+        - '用底 {b} 乘高 {h}。'
   - title: 别用邻边
     say: 拉歪的框架邻边没变，高变小了，面积也变小，不能用邻边相乘。
     do:

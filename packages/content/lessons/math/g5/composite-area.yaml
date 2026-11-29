@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: composite-area
+title: 组合图形的面积
+summary: 把组合图形分成或补成学过的图形
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [组合图形, 分割, 添补, 面积]
+cover: { text: L形 }
+related: [parallelogram-area, rect-area]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: L
+    type: polygon
+    points: [[100, 380], [340, 380], [340, 260], [250, 260], [250, 200], [100, 200]]
+    color: blue
+    sideLabels: ['8', '4', '3', '2', '5', '6']
+  - id: cutV
+    type: line
+    from: [250, 260]
+    to: [250, 380]
+    dashed: true
+    color: red
+    hidden: true
+  - id: cutH
+    type: line
+    from: [100, 260]
+    to: [250, 260]
+    dashed: true
+    color: green
+    hidden: true
+  - id: fill
+    type: polygon
+    points: [[250, 260], [340, 260], [340, 200], [250, 200]]
+    dashed: true
+    fill: false
+    color: orange
+    hidden: true
+  - id: m1
+    type: text
+    text: 竖切：5 × 6 + 3 × 4
+    size: 26
+    at: [570, 120]
+    hidden: true
+  - id: m2
+    type: text
+    text: 横切：8 × 4 + 5 × 2
+    size: 26
+    at: [570, 180]
+    hidden: true
+  - id: m3
+    type: text
+    text: '添补：8 × 6 − 3 × 2 = [42](blank)'
+    size: 26
+    at: [570, 240]
+    hidden: true
+
+steps:
+  - title: 不是学过的图形
+    say: 这个图形的面积怎么求？
+    do:
+      - highlight: L
+  - title: 竖着分
+    say: 竖着分成两个长方形：5 × 6 + 3 × 4 = 42。
+    do:
+      - show: [cutV, m1]
+  - title: 横着分
+    say: 横着分也行：8 × 4 + 5 × 2 = 42。
+    do:
+      - hide: cutV
+      - show: [cutH, m2]
+  - title: 补一补
+    say: 补成一个大长方形，再减去补上的部分。
+    do:
+      - hide: cutH
+      - show: [fill, m3]
+      - ask: true
+      - set: { target: m3, text: '添补：8 × 6 − 3 × 2 = 42', duration: 0.4s }
+      - set: { target: m1, text: '竖切：5 × 6 + 3 × 4 = 42', together: true }
+      - set: { target: m2, text: '横切：8 × 4 + 5 × 2 = 42', together: true }
+    try:
+      task: 面积是多少？
+      choose:
+        answer: 42
+        options: [36, 42, 48]
+      hints:
+        - 大长方形 8 × 6，减去 3 × 2。
+  - title: 选简单的
+    say: 三种方法结果一样，选最简单的。
+    do:
+      - highlight: [m1, m2, m3]
+
+keyPoints:
+  - 求组合图形的面积，可以把它分割成几个学过的图形，也可以补成一个学过的图形再减去补上的部分
+  - 分割或添补时，要选择已知条件最简单、好算的方法

@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: triangle-area
+title: 三角形的面积
+summary: 两个完全一样的三角形能拼成平行四边形，三角形面积 = 底 × 高 ÷ 2
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [三角形面积, 转化, 底乘高除以2]
+cover: { text: S=ah÷2 }
+related: [parallelogram-area, trapezoid-area]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  b: 6
+  h: 4
+  s: 2
+
+explore:
+  - { param: b, control: slider, label: 底, min: 4, max: 8 }
+  - { param: h, control: slider, label: 高, min: 2, max: 5 }
+  - { param: s, control: slider, label: 顶点偏移, min: 1, max: 3 }
+
+presets:
+  - { label: '6 × 4', params: { b: 6, h: 4, s: 2 } }
+  - { label: '5 × 3', params: { b: 5, h: 3, s: 1 } }
+  - { label: '8 × 5', params: { b: 8, h: 5, s: 3 } }
+
+objects:
+  - id: t1
+    type: polygon
+    points:
+      - [60, 310]
+      - ['{60 + b * 32}', 310]
+      - ['{60 + s * 32}', '{310 - h * 32}']
+    color: blue
+    heights:
+      - { from: 3, to: 1 }
+  - id: t2
+    type: polygon
+    points:
+      - [60, 310]
+      - ['{60 + b * 32}', 310]
+      - ['{60 + s * 32}', '{310 - h * 32}']
+    color: orange
+    opacity: 0.8
+  - id: labels
+    type: text
+    text: '底 {b}　高 {h}'
+    size: 26
+    at: ['{60 + b * 16 + s * 16}', 350]
+  - id: eqLabel
+    type: text
+    text: 面积 = 底 × 高 ÷ 2
+    size: 28
+    at: [610, 120]
+    hidden: true
+  - id: eq
+    type: text
+    text: '{b} × {h} ÷ 2 = [{b * h / 2}](blank)'
+    size: 32
+    at: [610, 175]
+    hidden: true
+
+steps:
+  - title: 两个一样的三角形
+    say: 拿两个完全一样的三角形。
+    do:
+      - highlight: t1
+      - highlight: { target: t2, together: true }
+  - title: 转一转
+    say: 把第二个绕右上的边中点转半圈。
+    do:
+      - ask: true
+      - move: { target: t2, by: ['{s * 32}', 0], duration: 1s }
+      - rotate: { target: t2, by: 180, together: true, duration: 1s }
+    try:
+      task: 把橙色三角形转一转，拼成平行四边形。
+      place:
+        target: t2
+        to: ['{60 + b * 16 + s * 32}', '{310 - h * 16}']
+        rotate: 180
+        showGoal: true
+      hints:
+        - 点击橙色三角形，拖旋转把手转 180°，再移进虚线框。
+  - title: 拼成平行四边形
+    say: 两个三角形拼成一个平行四边形，底和高都没变。
+    do:
+      - highlight: [t1, t2]
+  - title: 面积公式
+    say: 三角形面积是平行四边形的一半：底 × 高 ÷ 2。
+    do:
+      - show: [eqLabel, eq]
+      - highlight: eq
+      - ask: true
+      - set: { target: eq, text: '{b} × {h} ÷ 2 = {b * h / 2}', duration: 0.5s }
+    try:
+      task: 三角形的面积是多少？
+      choose: { answer: '{b * h / 2}', min: 4, max: 20 }
+      hints:
+        - '先算底 {b} × 高 {h}，再除以 2。'
+
+keyPoints:
+  - 三角形的面积 = 底 × 高 ÷ 2，用字母表示 S = ah ÷ 2
+  - 两个完全一样的三角形能拼成一个平行四边形

@@ -40,16 +40,16 @@ units:
     term: 1
     domain: geometry
     lessons:
-      - { id: coordinate-pairs, title: 用数对表示位置 }
+      - coordinate-pairs
   - id: circle            # 已有
     title: 圆
     term: 1
     domain: geometry
     lessons:
-      - { id: circle-parts, title: 圆的认识（圆心、半径、直径） }
-      - { id: circle-circumference, title: 圆的周长与圆周率 }
+      - circle-parts
+      - circle-circumference
       - circle-area
-      - { id: sector-intro, title: 扇形的初步认识 }
+      - sector-intro
       - ring-area
   - id: pie-chart
     title: 扇形统计图

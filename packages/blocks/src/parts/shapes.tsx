@@ -15,11 +15,36 @@ import { sceneStyle } from '../style';
 
 export const SHAPE_KINDS = ['rect', 'circle', 'triangle', 'sector'] as const;
 
+/** 计算扇形 SVG 路径：未传 from 时从正上方起顺时针；传了 from（度，0 向右、逆时针为正）时从 from 起逆时针 */
+export function sectorPath(
+  x: number,
+  y: number,
+  r: number,
+  angleDeg: number,
+  fromDeg?: number,
+): string {
+  const deg = Math.max(1, Math.min(359.9, angleDeg));
+  const a = (deg * Math.PI) / 180;
+  const large = deg > 180 ? 1 : 0;
+  if (fromDeg === undefined) {
+    const x2 = x + Math.sin(a) * r;
+    const y2 = y - Math.cos(a) * r;
+    return `M${x},${y} L${x},${y - r} A${r},${r} 0 ${large} 1 ${x2},${y2} Z`;
+  }
+  const rad1 = (fromDeg * Math.PI) / 180;
+  const rad2 = ((fromDeg + deg) * Math.PI) / 180;
+  const x1 = x + Math.cos(rad1) * r;
+  const y1 = y - Math.sin(rad1) * r;
+  const x2 = x + Math.cos(rad2) * r;
+  const y2 = y - Math.sin(rad2) * r;
+  return `M${x},${y} L${x1},${y1} A${r},${r} 0 ${large} 0 ${x2},${y2} Z`;
+}
+
 export const shapePart: PartDef = {
   type: 'shape',
   name: '几何图形',
   anchor: 'center',
-  props: ['shape', 'width', 'height', 'radius', 'angle', 'fill', 'stroke'],
+  props: ['shape', 'width', 'height', 'radius', 'angle', 'from', 'fill', 'stroke'],
   bbox(p) {
     const [x, y] = pt(p.at);
     const k = str(p.shape, 'rect');
@@ -56,15 +81,8 @@ export const shapePart: PartDef = {
           />
         );
       case 'sector': {
-        const a = (Math.max(1, Math.min(359.9, num(p.angle, 0))) * Math.PI) / 180;
-        const x2 = x + Math.sin(a) * r;
-        const y2 = y - Math.cos(a) * r;
-        return (
-          <path
-            d={`M${x},${y} L${x},${y - r} A${r},${r} 0 ${a > Math.PI ? 1 : 0} 1 ${x2},${y2} Z`}
-            {...style}
-          />
-        );
+        const fromDeg = typeof p.from === 'number' && Number.isFinite(p.from) ? p.from : undefined;
+        return <path d={sectorPath(x, y, r, num(p.angle, 0), fromDeg)} {...style} />;
       }
       default:
         return <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={4} {...style} />;
