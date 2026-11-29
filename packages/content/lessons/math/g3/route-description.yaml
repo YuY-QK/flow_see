@@ -27,9 +27,9 @@ derived:
 
 presets:
   - { label: '路线一', params: { a: 4, b: 4, c: 6, v: 1 } }
-  - { label: '路线二', params: { a: 3, b: 5, c: 5, v: -1 } }
+  - { label: '路线二', params: { a: 4, b: 5, c: 5, v: -1 } }
   - { label: '路线三', params: { a: 5, b: 3, c: 4, v: 1 } }
-  - { label: '路线四', params: { a: 2, b: 4, c: 7, v: -1 } }
+  - { label: '路线四', params: { a: 5, b: 4, c: 5, v: -1 } }
 
 objects:
   - id: grid
