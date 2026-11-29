@@ -306,9 +306,9 @@
 - 元信息：summary：事情的发生有一定、可能、不可能三种情况；tags [可能性, 一定, 可能, 不可能, 摸球]；cover “摸球”；related [possibility-size, fair-game]；recommended
 - 舞台：800 × 450；无参数
 - 零件：
-  - `b1` = chance，kind bag，items [{ color: red, count: 4 }]，results [red, red, red]，draw 0，at [150, 220]；`n1` = label，`4 个红球`，at [150, 100]
-  - `b2` = chance，kind bag，items [{ color: red, count: 2 }, { color: yellow, count: 2 }]，results [red, yellow, yellow]，draw 0，at [400, 220]；`n2` = label，`2 红 2 黄`，at [400, 100]
-  - `b3` = chance，kind bag，items [{ color: yellow, count: 4 }]，results [yellow, yellow, yellow]，draw 0，at [650, 220]；`n3` = label，`4 个黄球`，at [650, 100]
+  - `b1` = chance，kind bag，items [{ color: red, count: 4 }]，results [red, red, red]，draw 0，at [105, 225]；`n1` = label，`4 个红球`，at [105, 100]
+  - `b2` = chance，kind bag，items [{ color: red, count: 2 }, { color: yellow, count: 2 }]，results [red, yellow, yellow]，draw 0，at [355, 225]；`n2` = label，`2 红 2 黄`，at [355, 100]
+  - `b3` = chance，kind bag，items [{ color: yellow, count: 4 }]，results [yellow, yellow, yellow]，draw 0，at [605, 225]；`n3` = label，`4 个黄球`，at [605, 100]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -324,13 +324,13 @@
 - 元信息：summary：哪种颜色多，摸到它的可能性就大；tags [可能性大小, 转盘, 统计]；cover “转盘”；related [possibility-certain, fair-game]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `sp` = chance，kind spinner，items [{ color: red, count: 5 }, { color: yellow, count: 1 }]，results [red, red, yellow, red, red, red, red, yellow, red, red, red, red, red, red, yellow, red, red, red, red, red]（20 次：红 17、黄 3），draw 0，tally true，at [220, 220]
-  - `ch` = chart，kind bar，categories [红, 黄]，values [0, 0]，colors [red, yellow]，unit 2，max 20，showValues true，width 220，height 240，at [480, 380]
+  - `sp` = chance，kind spinner，items [{ color: red, count: 5 }, { color: yellow, count: 1 }]，results [red, red, yellow, red, red, red, red, yellow, red, red, red, red, red, red, yellow, red, red, red, red, red]（20 次：红 17、黄 3），draw 0，tally true，at [170, 225]
+  - `ch` = chart，kind bar，categories [红, 黄]，values [0, 0]，colors [red, yellow]，unit 5，max 20，showValues true，width 240，height 240，at [490, 380]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 转盘 | 红色占 5 份，黄色占 1 份。 | 高亮 sp | — |
-| 2 | 猜一猜 | 指针停在哪种颜色的可能性大？ | ‖ — | choose 答案 红色（选项 红色 黄色 一样大）“停在哪种颜色的可能性大？”；提示：看哪种颜色占的地方大。 |
+| 2 | 猜一猜 | 指针停在红色的可能性大。 | ‖ — | choose 答案 红色（选项 红色 黄色 一样大）“停在哪种颜色的可能性大？”；提示：看哪种颜色占的地方大。 |
 | 3 | 转 20 次 | 转 20 次，记下结果。 | sp.draw → 20（6s）＋ ch.values → [17, 3]（6s） | — |
 | 4 | 结果 | 停在红色的次数多，但每一次停在哪里是不确定的。 | 高亮 ch | — |
 
@@ -341,9 +341,9 @@
 - 元信息：summary：双方获胜的可能性相等，游戏才公平；tags [公平, 游戏规则, 可能性]；cover “公平吗”；related [possibility-size]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `sp1` = chance，kind spinner，items [{ color: red, count: 3 }, { color: yellow, count: 1 }]，at [220, 220]
-  - `sp2` = chance，kind spinner，items [{ color: red, count: 2 }, { color: yellow, count: 2 }]，at [580, 220]，hidden
-  - `rule` = text，`'停在红色小明赢，停在黄色小红赢'`，size 26，at [400, 50]
+  - `sp1` = chance，kind spinner，items [{ color: red, count: 3 }, { color: yellow, count: 1 }]，at [220, 240]
+  - `sp2` = chance，kind spinner，items [{ color: red, count: 2 }, { color: yellow, count: 2 }]，at [580, 240]，hidden
+  - `rule` = text，`'停在红色小明赢，停在黄色小红赢'`，size 26，at [400, 60]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -699,14 +699,14 @@
 - 元信息：summary：两条折线放在一起，比较两组数据的变化；tags [复式折线统计图, 折线统计图, 图例]；cover “两条折线”；related [line-chart-single, bar-chart]
 - 舞台：800 × 450；无参数（甲、乙两城 1–6 月降水量）
 - 零件：
-  - `ch` = chart，kind line2，categories [1月, 2月, 3月, 4月, 5月, 6月]，values [20, 35, 50, 80, 120, 160]，values2 [60, 70, 85, 90, 100, 110]，names [甲城, 乙城]，unit 20，max 180，legend true，axisNames [月份, 降水量/毫米]，width 480，height 300，show 0，at [100, 380]
-  - `q` = text，`'5 月甲城比乙城多 [20](blank) 毫米'`，size 26，at [640, 120]
+  - `ch` = chart，kind line2，categories [1月, 2月, 3月, 4月, 5月, 6月]，values [20, 35, 50, 80, 120, 160]，values2 [60, 70, 85, 90, 100, 110]，names [甲城, 乙城]，unit 20，max 180，legend true，axisNames [月份, 降水量/毫米]，width 410，height 290，show 0，at [85, 380]
+  - `qLabel` = text，`'5 月甲城比乙城多'`，size 24，at [655, 130]；`q` = text，`'[20](blank) 毫米'`，size 28，at [655, 175]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 两条折线 | 甲城、乙城的降水量画在一张图上，用图例区分。 | ch.show → 1（3s） | — |
 | 2 | 比变化 | 甲城增加得快，乙城增加得慢。 | 高亮 ch | — |
 | 3 | 交叉 | 4 月到 5 月之间两条线相交，之后甲城超过乙城。 | 高亮 ch.pt.1.5 ＋ 高亮 ch.pt.2.5 | — |
-| 4 | 比一比 | 5 月甲城 120 毫米，乙城 100 毫米，甲城多 20 毫米。 | ‖ q.text → `'5 月甲城比乙城多 20 毫米'` | choose 答案 20（min 5，max 60）“5 月甲城比乙城多多少毫米？” |
+| 4 | 比一比 | 5 月甲城 120、乙城 100，甲城多 20 毫米。 | ‖ q.text → `'20 毫米'` | choose 答案 20（min 5，max 60）“5 月甲城比乙城多多少毫米？” |
 
 - 要点：复式折线统计图能同时表示两组数据的变化情况，便于比较；用图例区分不同的折线

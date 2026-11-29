@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: possibility-size
+title: 可能性的大小
+summary: 哪种颜色多，摸到它的可能性就大
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [可能性大小, 转盘, 统计]
+cover: { text: 转盘 }
+related: [possibility-certain, fair-game]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params: {}
+
+objects:
+  - id: sp
+    type: chance
+    kind: spinner
+    items:
+      - { color: red, count: 5 }
+      - { color: yellow, count: 1 }
+    results: [red, red, yellow, red, red, red, red, yellow, red, red, red, red, red, red, yellow, red, red, red, red, red]
+    draw: 0
+    tally: true
+    at: [170, 225]
+  - id: ch
+    type: chart
+    kind: bar
+    categories: [红, 黄]
+    values: [0, 0]
+    colors: [red, yellow]
+    unit: 5
+    max: 20
+    showValues: true
+    width: 240
+    height: 240
+    at: [490, 380]
+
+steps:
+  - title: 转盘
+    say: 红色占 5 份，黄色占 1 份。
+    do:
+      - highlight: sp
+  - title: 猜一猜
+    say: 指针停在红色的可能性大。
+    do:
+      - ask: true
+    try:
+      task: 停在哪种颜色的可能性大？
+      choose:
+        answer: 红色
+        options: [红色, 黄色, 一样大]
+      hints:
+        - 看哪种颜色占的地方大。
+  - title: 转 20 次
+    say: 转 20 次，记下结果。
+    do:
+      - set: { target: sp, draw: 20, duration: 6s, ease: linear }
+      - set: { target: ch, values: [17, 3], duration: 6s, ease: linear, together: true }
+  - title: 结果
+    say: 停在红色的次数多，但每一次停在哪里是不确定的。
+    do:
+      - highlight: ch
+
+keyPoints:
+  - 可能性有大有小
+  - 数量越多，摸到或转到的可能性越大
+  - 每一次的结果都是不确定的

@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: average-apply
+title: 平均数的特点
+summary: 平均数不一定等于某个数据，容易受特别大或特别小的数影响
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [平均数, 平均数的特点, 极端值]
+cover: { text: 平均线 }
+related: [average-meaning, bar-chart]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params: {}
+
+objects:
+  - id: ch
+    type: chart
+    kind: bar
+    categories: [小明, 小红, 小刚, 小丽, 小华]
+    values: [92, 85, 96, 88, 89]
+    unit: 50
+    max: 250
+    average: true
+    showValues: true
+    width: 390
+    height: 280
+    at: [70, 380]
+  - id: note1
+    type: text
+    text: 平均数 90 不等于
+    size: 24
+    at: [655, 95]
+    hidden: true
+  - id: note2
+    type: text
+    text: 任何一个人的成绩
+    size: 24
+    at: [655, 130]
+    hidden: true
+  - id: q
+    type: text
+    text: '平均数变成 [112](blank)'
+    size: 28
+    at: [655, 220]
+    hidden: true
+
+steps:
+  - title: 平均线
+    say: 五个人跳绳，平均每人 90 个。
+    do:
+      - highlight: ch
+  - title: 不是某个人的
+    say: 平均数是 90，可是没有人正好跳 90 个。
+    do:
+      - show: [note1, note2]
+  - title: 来了一个高手
+    say: 如果小刚跳了 206 个，平均数会怎样？
+    do:
+      - show: q
+      - set:
+          target: ch
+          average: false
+          values: [92, 85, 206, 88, 89]
+          duration: 1.5s
+      - ask: true
+      - set:
+          target: ch
+          average: true
+      - set:
+          target: q
+          text: 平均数变成 112
+          together: true
+    try:
+      task: 现在平均数是多少？
+      choose:
+        answer: 112
+        options: [90, 100, 112]
+      hints:
+        - (92 + 85 + 206 + 88 + 89) ÷ 5。
+  - title: 容易受影响
+    say: 一个特别大的数，就把平均数拉高了，大部分人都在平均线下面。
+    do:
+      - highlight: ch
+
+keyPoints:
+  - 平均数反映一组数据的总体水平，不一定等于其中某个数据
+  - 平均数容易受特别大或特别小的数据影响

@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: inverse-proportion
+title: 反比例
+summary: 两种量相对应的两个数的积一定，就成反比例；图像是一条曲线
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [反比例, 积一定, 反比例图像]
+cover: { text: xy=k }
+related: [direct-proportion, proportion-solve]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params: {}
+
+objects:
+  - id: rect
+    type: grid
+    rows: 2
+    cols: 12
+    cell: 20
+    filled: 24
+    at: [60, 60]
+  - id: tbl
+    type: table
+    rows:
+      - [长, 12, 8, 6, 4, 3, 2]
+      - [宽, 2, 3, 4, 6, 8, 12]
+    headerCol: true
+    colWidth: 56
+    size: 20
+    at: [360, 35]
+  - id: ch
+    type: chart
+    kind: xy
+    xs: [2, 3, 4, 6, 8, 12]
+    values: [12, 8, 6, 4, 3, 2]
+    unit: 2
+    max: 14
+    axisNames: [长, 宽]
+    line: true
+    width: 300
+    height: 210
+    show: 0
+    at: [420, 412]
+  - id: prod
+    type: text
+    text: 长 × 宽 = 24（一定）
+    size: 26
+    at: [200, 300]
+    hidden: true
+
+steps:
+  - title: 面积不变
+    say: 用 24 个小方格拼长方形，面积都是 24。
+    do:
+      - highlight: rect
+  - title: 长变宽也变
+    say: 长变短，宽就变长。
+    do:
+      - set: { target: rect, rows: 3, cols: 8, duration: 0.6s }
+      - set: { target: rect, rows: 4, cols: 6, duration: 0.6s }
+      - set: { target: rect, rows: 6, cols: 4, duration: 0.6s }
+  - title: 积一定
+    say: 长 × 宽总是 24，积一定。
+    do:
+      - show: prod
+      - highlight: tbl
+  - title: 反比例
+    say: 两种量，积一定，就叫成反比例的量。
+    do:
+      - ask: true
+    try:
+      task: 长和宽成什么关系？
+      choose:
+        answer: 成反比例
+        options: [成正比例, 成反比例, 不成比例]
+      hints:
+        - 长和宽的乘积总是 24，是一定的。
+  - title: 图像
+    say: 描点连线，是一条曲线，不过原点。
+    do:
+      - set: { target: ch, show: 1, duration: 2s }
+
+keyPoints:
+  - 两种相关联的量，一种量变化，另一种量也随着变化，如果这两种量中相对应的两个数的积一定，这两种量就叫作成反比例的量
+  - 反比例的图像是一条曲线

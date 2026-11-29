@@ -69,8 +69,8 @@ units:
     term: 1
     domain: stats
     lessons:
-      - { id: average-apply, title: 平均数的特点 }
-      - { id: bar-chart, title: 条形统计图（单式、复式；一格代表多个） }
+      - average-apply
+      - bar-chart
   - id: operation-laws-2
     title: 减法和除法的运算性质
     term: 1
@@ -142,4 +142,4 @@ units:
     term: 2
     domain: stats
     lessons:
-      - { id: line-chart-single, title: 单式折线统计图 }
+      - line-chart-single

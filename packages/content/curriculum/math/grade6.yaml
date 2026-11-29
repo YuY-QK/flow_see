@@ -26,7 +26,7 @@ units:
     domain: number
     lessons:
       - { id: proportion-meaning, title: 比例的意义和基本性质 }
-      - { id: direct-proportion, title: 正比例 }
+      - direct-proportion
   - id: percent
     title: 百分数
     term: 1
@@ -56,7 +56,7 @@ units:
     term: 1
     domain: stats
     lessons:
-      - { id: pie-chart, title: 扇形统计图 }
+      - pie-chart
   # ───── 下册 ─────
   - id: negative-numbers
     title: 负数
@@ -70,7 +70,7 @@ units:
     term: 2
     domain: number
     lessons:
-      - { id: inverse-proportion, title: 反比例 }
+      - inverse-proportion
       - { id: map-scale, title: 比例尺 }
       - { id: proportion-solve, title: 用正、反比例解决问题 }
   - id: position-distance

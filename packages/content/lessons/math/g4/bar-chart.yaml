@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: bar-chart
+title: 条形统计图
+summary: 用直条长短表示数量多少，一格可以代表多个；复式条形图加图例
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [条形统计图, 复式条形统计图, 图例, 统计图]
+cover: { text: 条形图 }
+related: [pictograph, data-analysis-1, line-chart-single]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params: {}
+
+objects:
+  - id: tbl
+    type: table
+    rows:
+      - [项目, 跳绳, 踢毽, 跑步, 拍球]
+      - [人数, 24, 16, 30, 12]
+    colWidth: 68
+    size: 20
+    at: [440, 40]
+  - id: ch
+    type: chart
+    kind: bar
+    categories: [跳绳, 踢毽, 跑步, 拍球]
+    values: [24, 16, 30, 12]
+    unit: 5
+    max: 35
+    showValues: true
+    axisNames: [项目, 人数/人]
+    width: 340
+    height: 270
+    show: 0
+    at: [70, 380]
+  - id: ch2
+    type: chart
+    kind: bar2
+    categories: [跳绳, 踢毽, 跑步, 拍球]
+    values: [24, 16, 30, 12]
+    values2: [20, 22, 18, 15]
+    names: [男生, 女生]
+    unit: 5
+    max: 35
+    legend: true
+    showValues: true
+    axisNames: [项目, 人数/人]
+    width: 360
+    height: 270
+    show: 0
+    at: [70, 380]
+    hidden: true
+  - id: qLabel
+    type: text
+    text: 踢毽：女生比男生多
+    size: 24
+    at: [625, 190]
+    hidden: true
+  - id: q
+    type: text
+    text: '[6](blank) 人'
+    size: 28
+    at: [625, 235]
+    hidden: true
+
+steps:
+  - title: 从表到图
+    say: 把统计表画成条形统计图。
+    do:
+      - set: { target: ch, show: 1, duration: 2s }
+  - title: 一格代表 5
+    say: 纵轴一格代表 5 人，24 在 20 和 25 之间。
+    do:
+      - highlight: ch.bar.1
+  - title: 一眼看出
+    say: 直条越长，人数越多；喜欢跑步的最多。
+    do:
+      - highlight: ch.bar.3
+  - title: 复式条形图
+    say: 男生、女生分开画，就是复式条形统计图，用图例区分。
+    do:
+      - hide: [ch, tbl]
+      - show: ch2
+      - set: { target: ch2, show: 1, duration: 2s }
+  - title: 比一比
+    say: 喜欢踢毽的女生比男生多 6 人。
+    do:
+      - show: [qLabel, q]
+      - highlight: ch2.col.2
+      - ask: true
+      - set: { target: q, text: '6 人' }
+    try:
+      task: 喜欢踢毽的女生比男生多几人？
+      choose:
+        answer: 6
+        min: 1
+        max: 10
+        show: [ch2.col.2]
+      hints:
+        - 看“踢毽”那一组，女生 22 人，男生 16 人。
+
+keyPoints:
+  - 条形统计图用直条的长短表示数量的多少
+  - 一格可以表示 1 个单位，也可以表示多个单位
+  - 复式条形统计图用图例区分不同的组

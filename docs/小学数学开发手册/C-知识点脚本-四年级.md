@@ -311,15 +311,15 @@
 - 元信息：summary：平均数不一定等于某个数据，容易受特别大或特别小的数影响；tags [平均数, 平均数的特点, 极端值]；cover “平均线”；related [average-meaning, bar-chart]
 - 舞台：800 × 450；无参数（五个人的跳绳个数 92、85、96、88、89，平均 90）
 - 零件：
-  - `ch` = chart，kind bar，categories [小明, 小红, 小刚, 小丽, 小华]，values [92, 85, 96, 88, 89]，unit 10，max 200，average true，showValues true，width 460，height 300，at [100, 380]
-  - `note` = text，`'平均数 90 不等于任何一个人的成绩'`，size 26，at [600, 100]，hidden
-  - `q` = text，`'平均数变成 [112](blank)'`，size 30，at [600, 200]，hidden
+  - `ch` = chart，kind bar，categories [小明, 小红, 小刚, 小丽, 小华]，values [92, 85, 96, 88, 89]，unit 50，max 250，average true，showValues true，width 390，height 280，at [70, 380]
+  - `note1` = text，`'平均数 90 不等于'`，size 24，at [655, 95]，hidden；`note2` = text，`'任何一个人的成绩'`，size 24，at [655, 130]，hidden
+  - `q` = text，`'平均数变成 [112](blank)'`，size 28，at [655, 220]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 平均线 | 五个人跳绳，平均每人 90 个。 | 高亮 ch | — |
-| 2 | 不是某个人的 | 平均数是 90，可是没有人正好跳 90 个。 | 显示 note | — |
-| 3 | 来了一个高手 | 如果小刚跳了 206 个，平均数会怎样？ | 显示 q；ch.values → [92, 85, 206, 88, 89]（1.5s） ‖ q.text → `'平均数变成 112'` | choose 答案 112（选项 90 100 112）“现在平均数是多少？”；提示：(92 + 85 + 206 + 88 + 89) ÷ 5。 |
+| 2 | 不是某个人的 | 平均数是 90，可是没有人正好跳 90 个。 | 显示 note1、note2 | — |
+| 3 | 来了一个高手 | 如果小刚跳了 206 个，平均数会怎样？ | 显示 q；ch.average → false ＋ ch.values → [92, 85, 206, 88, 89]（1.5s） ‖ ch.average → true ＋ q.text → `'平均数变成 112'` | choose 答案 112（选项 90 100 112）“现在平均数是多少？”；提示：(92 + 85 + 206 + 88 + 89) ÷ 5。 |
 | 4 | 容易受影响 | 一个特别大的数，就把平均数拉高了，大部分人都在平均线下面。 | 高亮 ch | — |
 
 - 要点：平均数反映一组数据的总体水平，不一定等于其中某个数据；平均数容易受特别大或特别小的数据影响
@@ -329,18 +329,18 @@
 - 元信息：summary：用直条长短表示数量多少，一格可以代表多个；复式条形图加图例；tags [条形统计图, 复式条形统计图, 图例, 统计图]；cover “条形图”；related [pictograph, data-analysis-1, line-chart-single]；recommended
 - 舞台：800 × 450；无参数
 - 零件：
-  - `tbl` = table，rows [[项目, 跳绳, 踢毽, 跑步, 拍球], [人数, 24, 16, 30, 12]]，colWidth 90，size 20，at [460, 40]
-  - `ch` = chart，kind bar，categories [跳绳, 踢毽, 跑步, 拍球]，values [24, 16, 30, 12]，unit 5，max 35，showValues true，axisNames [项目, 人数/人]，width 420，height 280，show 0，at [80, 380]
-  - `ch2` = chart，kind bar2，categories 同上，values [24, 16, 30, 12]，values2 [20, 22, 18, 15]，names [男生, 女生]，unit 5，max 35，legend true，width 420，height 280，show 0，at [80, 380]，hidden
-  - `q` = text，`'喜欢踢毽的女生比男生多 [6](blank) 人'`，size 26，at [600, 300]，hidden
+  - `tbl` = table，rows [[项目, 跳绳, 踢毽, 跑步, 拍球], [人数, 24, 16, 30, 12]]，colWidth 68，size 20，at [440, 40]
+  - `ch` = chart，kind bar，categories [跳绳, 踢毽, 跑步, 拍球]，values [24, 16, 30, 12]，unit 5，max 35，showValues true，axisNames [项目, 人数/人]，width 340，height 270，show 0，at [70, 380]
+  - `ch2` = chart，kind bar2，categories 同上，values [24, 16, 30, 12]，values2 [20, 22, 18, 15]，names [男生, 女生]，unit 5，max 35，legend true，showValues true，axisNames [项目, 人数/人]，width 360，height 270，show 0，at [70, 380]，hidden
+  - `qLabel` = text，`'踢毽：女生比男生多'`，size 24，at [625, 190]，hidden；`q` = text，`'[6](blank) 人'`，size 28，at [625, 235]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 从表到图 | 把统计表画成条形统计图。 | ch.show → 1（2s） | — |
 | 2 | 一格代表 5 | 纵轴一格代表 5 人，24 在 20 和 25 之间。 | 高亮 ch.bar.1 | — |
 | 3 | 一眼看出 | 直条越长，人数越多；喜欢跑步的最多。 | 高亮 ch.bar.3 | — |
-| 4 | 复式条形图 | 男生、女生分开画，就是复式条形统计图，用图例区分。 | 隐藏 ch；显示 ch2；ch2.show → 1（2s） | — |
-| 5 | 比一比 | 喜欢踢毽的女生比男生多 6 人。 | 显示 q；高亮 ch2.col.2 ‖ q.text → `'喜欢踢毽的女生比男生多 6 人'` | choose 答案 6（min 1，max 10）“喜欢踢毽的女生比男生多几人？” |
+| 4 | 复式条形图 | 男生、女生分开画，就是复式条形统计图，用图例区分。 | 隐藏 ch、tbl；显示 ch2；ch2.show → 1（2s） | — |
+| 5 | 比一比 | 喜欢踢毽的女生比男生多 6 人。 | 显示 qLabel、q；高亮 ch2.col.2 ‖ q.text → `'6 人'` | choose 答案 6（min 1，max 10）“喜欢踢毽的女生比男生多几人？” |
 
 - 要点：条形统计图用直条的长短表示数量的多少；一格可以表示 1 个单位，也可以表示多个单位；复式条形统计图用图例区分不同的组
 
@@ -643,15 +643,15 @@
 - 元信息：summary：描点连线，折线升降表示数量的增减变化；tags [折线统计图, 统计图, 变化趋势]；cover “折线”；related [bar-chart, line-chart-double]；recommended
 - 舞台：800 × 450；无参数（某地 1–6 月平均气温：2、5、11、17、22、26 ℃）
 - 零件：
-  - `ch` = chart，kind line，categories [1月, 2月, 3月, 4月, 5月, 6月]，values [2, 5, 11, 17, 22, 26]，unit 5，max 30，showValues true，axisNames [月份, 气温/℃]，width 480，height 300，show 0，at [100, 380]
-  - `q` = text，`'[3 月到 4 月](blank) 上升得最快'`，size 26，at [640, 120]
+  - `ch` = chart，kind line，categories [1月, 2月, 3月, 4月, 5月, 6月]，values [2, 5, 11, 17, 22, 26]，unit 5，max 30，showValues true，axisNames [月份, 气温/℃]，width 400，height 290，show 0，at [80, 380]
+  - `qLabel` = text，`'上升得最快的是'`，size 24，at [645, 130]；`q` = text，`'[3 月到 4 月](blank)'`，size 26，at [645, 175]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 描点 | 按每个月的气温，在图上描点。 | ch.show → 0.5（2s） | — |
 | 2 | 连线 | 把点按顺序连起来，就是折线统计图。 | ch.show → 1（2s） | — |
 | 3 | 看变化 | 线往上走表示升高，越陡升得越快。 | 高亮 ch | — |
-| 4 | 找一找 | 3 月到 4 月、2 月到 3 月都升了 6 ℃，是升得最快的两段。 | ‖ 高亮 ch.pt.3 ＋ 高亮 ch.pt.4 | choose 答案 3 月到 4 月（选项 1 月到 2 月、3 月到 4 月、5 月到 6 月）“哪一段上升得快？” |
+| 4 | 找一找 | 3 月到 4 月和 2 到 3 月都升了 6 ℃，升得最快。 | ‖ 高亮 ch.pt.3 ＋ 高亮 ch.pt.4 ＋ q.text → 3 月到 4 月 | choose 答案 3 月到 4 月（选项 1 月到 2 月、3 月到 4 月、5 月到 6 月）“哪一段上升得快？” |
 | 5 | 和条形图比 | 条形图看多少，折线图还能看出变化趋势。 | 高亮 ch | — |
 
 - 要点：折线统计图用点表示数量多少，用折线的起伏表示数量的增减变化；线段越陡，变化越大

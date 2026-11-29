@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: pie-chart
+title: 扇形统计图
+summary: 用整个圆表示总数，用扇形表示各部分占总数的百分比
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [扇形统计图, 百分数, 统计图]
+cover: { text: 饼图 }
+related: [sector-intro, percent-meaning, bar-chart]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params: {}
+
+objects:
+  - id: tbl
+    type: table
+    rows:
+      - [跳绳, 跑步, 踢毽, 其他]
+      - [14, 10, 8, 8]
+    colWidth: 76
+    size: 20
+    at: [455, 45]
+  - id: ch
+    type: chart
+    kind: pie
+    categories: [跳绳, 跑步, 踢毽, 其他]
+    values: [14, 10, 8, 8]
+    blank: [slice.1]
+    width: 300
+    height: 300
+    show: 0
+    at: [80, 390]
+  - id: q
+    type: text
+    text: '跳绳：14 ÷ 40 = [35%](blank)'
+    size: 26
+    at: [605, 190]
+  - id: cmp
+    type: table
+    rows:
+      - [条形图, 看多少]
+      - [折线图, 看变化]
+      - [扇形图, 看部分与整体]
+    header: false
+    headerCol: true
+    size: 20
+    colWidth: [110, 165]
+    at: [465, 240]
+    hidden: true
+
+steps:
+  - title: 整个圆是全班
+    say: 整个圆表示全班 40 人。
+    do:
+      - set: { target: ch, show: 1, duration: 3s }
+  - title: 每一块
+    say: 每个扇形表示一部分人数占全班的百分之几。
+    do:
+      - highlight: ch.slice.1
+  - title: 跳绳占多少
+    say: 14 ÷ 40 = 35%。
+    do:
+      - highlight: ch.slice.1
+      - ask: true
+      - set: { target: ch, blank: [] }
+      - set: { target: q, text: '跳绳：14 ÷ 40 = 35%', together: true }
+    try:
+      task: 喜欢跳绳的占全班的百分之几？
+      choose:
+        answer: 35%
+        options: [14%, 35%, 40%]
+      hints:
+        - 用跳绳人数 14 除以全班人数 40。
+  - title: 三种统计图
+    say: 条形图看多少，折线图看变化，扇形图看部分和整体的关系。
+    do:
+      - show: cmp
+
+keyPoints:
+  - 扇形统计图用整个圆表示总数，用圆内各个扇形表示各部分占总数的百分比
+  - 能清楚地看出各部分与总数的关系
