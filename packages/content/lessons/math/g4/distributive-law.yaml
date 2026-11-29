@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: distributive-law
+title: 乘法分配律
+summary: 两块宽一样的长方形拼起来，a × c + b × c = (a + b) × c
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [乘法分配律, 运算定律, 面积模型]
+cover: { text: (a+b)×c }
+related: [mult-laws, simplify-calc]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  a: 6
+  b: 4
+  c: 5
+explore:
+  - { param: a, control: slider, label: 左边长, min: 2, max: 7 }
+  - { param: b, control: slider, label: 右边长, min: 2, max: 6 }
+  - { param: c, control: slider, label: 宽, min: 2, max: 6 }
+
+objects:
+  - id: g1
+    type: grid
+    rows: '{c}'
+    cols: '{a}'
+    cell: 26
+    filled: '{a * c}'
+    color: blue
+    at: [50, 70]
+  - id: g2
+    type: grid
+    rows: '{c}'
+    cols: '{b}'
+    cell: 26
+    filled: '{b * c}'
+    color: orange
+    at: ['{90 + a * 26}', 70]
+  - id: e1
+    type: text
+    text: '[{a}](blue) × {c} + [{b}](orange) × {c} = {a * c + b * c}'
+    size: 28
+    at: [615, 110]
+  - id: e2
+    type: text
+    text: '([{a}](blue) + [{b}](orange)) × {c} = [{(a + b) * c}](blank)'
+    size: 28
+    at: [615, 175]
+    hidden: true
+  - id: law
+    type: text
+    text: (a + b) × c = a × c + b × c
+    size: 28
+    color: accent
+    at: [400, 350]
+    hidden: true
+
+steps:
+  - title: 两块方格
+    say: '两块方格，宽都是 {c}，长分别是 {a} 和 {b}。'
+    do:
+      - highlight: g1
+      - highlight: g2
+  - title: 分开算
+    say: '分开算面积：{a} × {c} + {b} × {c} = {a * c + b * c}。'
+    do:
+      - highlight: e1
+  - title: 拼起来
+    say: 把两块拼成一块。
+    do:
+      - ask: true
+      - move: { target: g2, by: [-40, 0] }
+    try:
+      task: 把橙色方格拼到蓝色旁边。
+      place:
+        target: g2
+        to: ['{50 + a * 26 + b * 13}', '{70 + c * 13}']
+        showGoal: true
+      hints:
+        - 对齐，不留缝。
+  - title: 合起来算
+    say: '拼成长 {a + b}、宽 {c} 的长方形：({a} + {b}) × {c}。'
+    do:
+      - set: { target: e1, text: '[{a}](blue) × {c} + [{b}](orange) × {c} = [{a * c + b * c}](blank)' }
+      - show: e2
+      - ask: true
+      - set: { target: e1, text: '[{a}](blue) × {c} + [{b}](orange) × {c} = {a * c + b * c}' }
+      - set: { target: e2, text: '([{a}](blue) + [{b}](orange)) × {c} = {(a + b) * c}', together: true }
+    try:
+      task: '({a} + {b}) × {c} 等于多少？'
+      choose:
+        answer: '{(a + b) * c}'
+        min: 4
+        max: 100
+      hints:
+        - '先算 {a} + {b} = {a + b}，再乘 {c}。'
+  - title: 分配律
+    say: 两种算法结果一样，这叫乘法分配律。
+    do:
+      - show: law
+
+keyPoints:
+  - 两个数的和与一个数相乘，可以先把它们分别与这个数相乘，再相加
+  - (a + b) × c = a × c + b × c

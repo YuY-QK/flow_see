@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: triangle-classify
+title: 三角形的分类与稳定性
+summary: 三角形具有稳定性；按角分锐角、直角、钝角三角形，按边分等腰、等边三角形
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [三角形分类, 稳定性, 锐角三角形, 直角三角形, 钝角三角形, 等腰三角形]
+cover: { text: △分类 }
+related: [triangle-angle-sum, triangle-sides]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: tri
+    type: polygon
+    points: [[100, 240], [260, 240], [180, 110]]
+    fill: false
+    color: blue
+  - id: quad
+    type: polygon
+    points: [[320, 240], [480, 240], [480, 110], [320, 110]]
+    fill: false
+    color: orange
+  - id: items
+    type: item-set
+    items:
+      - { asset: tri-acute-a, tags: { angle: acute } }
+      - { asset: tri-acute-b, tags: { angle: acute } }
+      - { asset: tri-right-a, tags: { angle: right } }
+      - { asset: tri-right-b, tags: { angle: right } }
+      - { asset: tri-obtuse-a, tags: { angle: obtuse } }
+      - { asset: tri-obtuse-b, tags: { angle: obtuse } }
+    layout: row
+    size: 80
+    gap: 16
+    at: [110, 110]
+    hidden: true
+  - id: b1
+    type: shape
+    shape: rect
+    width: 220
+    height: 110
+    fill: false
+    color: blue
+    at: [140, 335]
+    hidden: true
+  - id: b2
+    type: shape
+    shape: rect
+    width: 220
+    height: 110
+    fill: false
+    color: orange
+    at: [400, 335]
+    hidden: true
+  - id: b3
+    type: shape
+    shape: rect
+    width: 220
+    height: 110
+    fill: false
+    color: green
+    at: [660, 335]
+    hidden: true
+  - id: bl1
+    type: label
+    text: 锐角三角形
+    at: [140, 255]
+    hidden: true
+  - id: bl2
+    type: label
+    text: 直角三角形
+    at: [400, 255]
+    hidden: true
+  - id: bl3
+    type: label
+    text: 钝角三角形
+    at: [660, 255]
+    hidden: true
+  - id: iso
+    type: polygon
+    points: [[180, 300], [320, 300], [250, 150]]
+    sideLabels: ['', '5', '5']
+    color: blue
+    hidden: true
+  - id: equi
+    type: polygon
+    points: [[480, 300], [620, 300], [550, 179]]
+    sideLabels: ['4', '4', '4']
+    color: green
+    hidden: true
+
+steps:
+  - title: 拉一拉
+    say: 三根木条钉成三角形，拉不动；四边形一拉就变形。
+    do:
+      - move: { target: tri, by: [6, 0], duration: 0.25s }
+      - move: { target: tri, by: [-6, 0], duration: 0.25s }
+      - set: { target: quad, points: [[320, 240], [480, 240], [520, 110], [360, 110]], duration: 1s }
+  - title: 稳定性
+    say: 三角形具有稳定性，自行车架、屋顶都用三角形。
+    do:
+      - highlight: tri
+  - title: 按边分
+    say: 按边分：两条边相等是等腰三角形，三条边都相等是等边三角形。
+    do:
+      - hide: [tri, quad]
+      - show: [iso, equi]
+  - title: 按角分
+    say: 按角分：三个角都是锐角、有一个直角、有一个钝角。
+    do:
+      - hide: [iso, equi]
+      - show: items
+      - show: { target: [b1, b2, b3, bl1, bl2, bl3], together: true }
+  - title: 分一分
+    say: 把三角形分到对应的类里。
+    do:
+      - ask: true
+      - move: { target: items.1, to: b1 }
+      - move: { target: items.2, to: b1 }
+      - move: { target: items.3, to: b2 }
+      - move: { target: items.4, to: b2 }
+      - move: { target: items.5, to: b3 }
+      - move: { target: items.6, to: b3 }
+    try:
+      task: 按角把三角形分一分。
+      sort:
+        from: items
+        by: angle
+        bins:
+          acute: b1
+          right: b2
+          obtuse: b3
+      hints:
+        - 看最大的那个角。
+
+keyPoints:
+  - 三角形具有稳定性
+  - 三角形按角分为锐角三角形、直角三角形、钝角三角形
+  - 两条边相等的是等腰三角形，三条边都相等的是等边三角形

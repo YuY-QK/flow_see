@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: parallel-perpendicular
+title: 平行与垂直
+summary: 同一平面内不相交的两条直线互相平行；相交成直角时互相垂直
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [平行, 垂直, 垂线, 距离]
+cover: { text: ∥ ⊥ }
+related: [line-ray-segment, parallelogram-trapezoid]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: l1
+    type: line
+    from: [200, 140]
+    to: [600, 140]
+    ends: [open, open]
+    extend: 0.84
+    width: 4
+  - id: l2
+    type: line
+    from: [200, 260]
+    to: [600, 230]
+    ends: [open, open]
+    extend: 0.84
+    width: 4
+    color: orange
+  - id: ang
+    type: angle
+    from: 0
+    size: 60
+    length: 160
+    arc: true
+    label: true
+    at: [360, 360]
+    hidden: true
+  - id: pt
+    type: shape
+    shape: circle
+    radius: 6
+    color: accent
+    at: [560, 60]
+    hidden: true
+  - id: perp
+    type: line
+    from: [560, 60]
+    to: [560, 140]
+    dashed: true
+    color: green
+    hidden: true
+  - id: slant
+    type: line
+    from: [560, 60]
+    to: [440, 140]
+    dashed: true
+    color: dim
+    hidden: true
+
+steps:
+  - title: 两条直线
+    say: 两条直线，延长后会相交吗？
+    do:
+      - highlight: l1
+      - highlight: l2
+  - title: 会相交
+    say: 稍微斜一点，延长后就会相交。
+    do:
+      - highlight: l2
+  - title: 平行
+    say: 摆正了，怎么延长都不相交，它们互相平行。
+    do:
+      - set: { target: l2, to: [600, 260] }
+  - title: 垂直
+    say: 两条直线相交成直角，就互相垂直。
+    do:
+      - hide: l2
+      - show: ang
+      - ask: true
+      - set: { target: ang, size: 90 }
+    try:
+      task: 把这个角转成直角，两条线就互相垂直。
+      turn:
+        target: ang
+        prop: size
+        answer: 90
+        tolerance: 0
+        step: 5
+      hints:
+        - 直角是 90°。
+  - title: 垂线段最短
+    say: 从直线外一点到直线，垂线段最短，它的长度叫点到直线的距离。
+    do:
+      - hide: ang
+      - show: pt
+      - show: slant
+      - show: perp
+      - highlight: perp
+
+keyPoints:
+  - 在同一平面内，不相交的两条直线叫作平行线
+  - 两条直线相交成直角，就说它们互相垂直
+  - 从直线外一点到这条直线所画的垂直线段最短，它的长度叫作点到直线的距离
