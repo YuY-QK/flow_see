@@ -10,7 +10,7 @@ units:
     domain: number
     lessons:
       - decimal-times-int
-      - { id: decimal-times-decimal, title: 小数乘小数 }
+      - decimal-times-decimal
       - product-round
   - id: decimal-div
     title: 小数除法
@@ -72,19 +72,19 @@ units:
     term: 2
     domain: number
     lessons:
-      - { id: proper-improper, title: 真分数、假分数、带分数与互化 }
-      - { id: fraction-basic-property, title: 分数的基本性质 }
-      - { id: gcf, title: 公因数与最大公因数 }
-      - { id: simplify-common-denominator, title: 约分与通分 }
+      - proper-improper
+      - fraction-basic-property
+      - gcf
+      - simplify-common-denominator
   - id: fraction-ops
     title: 分数运算
     term: 2
     domain: number
     lessons:
-      - { id: fraction-add-sub-diff, title: 异分母分数加减 }
-      - { id: fraction-times, title: 分数乘法 }
-      - { id: fraction-divide, title: 分数除法与倒数 }
-      - { id: fraction-mixed, title: 分数四则混合与简便运算 }
+      - fraction-add-sub-diff
+      - fraction-times
+      - fraction-divide
+      - fraction-mixed
   - id: cuboid
     title: 长方体和正方体
     term: 2

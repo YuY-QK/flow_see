@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: gcf
+title: 公因数与最大公因数
+summary: 两个数公有的因数是公因数，最大的是最大公因数
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [公因数, 最大公因数]
+cover: { text: '(12,18)=6' }
+related: [lcm, simplify-common-denominator]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: c1
+    type: shape
+    shape: circle
+    radius: 145
+    fill: false
+    color: blue
+    at: [305, 225]
+  - id: c2
+    type: shape
+    shape: circle
+    radius: 145
+    fill: false
+    color: orange
+    at: [495, 225]
+  - id: l1
+    type: label
+    text: 12 的因数
+    size: 24
+    color: blue
+    at: [235, 52]
+  - id: l2
+    type: label
+    text: 18 的因数
+    size: 24
+    color: orange
+    at: [565, 52]
+  - id: f4
+    type: text
+    text: '4'
+    size: 28
+    color: blue
+    at: [225, 195]
+  - id: f12
+    type: text
+    text: '12'
+    size: 28
+    color: blue
+    at: [225, 265]
+  - id: f9
+    type: text
+    text: '9'
+    size: 28
+    color: orange
+    at: [575, 195]
+  - id: f18
+    type: text
+    text: '18'
+    size: 28
+    color: orange
+    at: [575, 265]
+  - id: f1
+    type: text
+    text: '1'
+    size: 26
+    color: green
+    at: [400, 148]
+  - id: f2
+    type: text
+    text: '2'
+    size: 26
+    color: green
+    at: [400, 200]
+  - id: f3
+    type: text
+    text: '3'
+    size: 26
+    color: green
+    at: [400, 252]
+  - id: f6
+    type: text
+    text: '6'
+    size: 26
+    color: green
+    at: [400, 304]
+  - id: ans
+    type: text
+    text: '最大公因数是 [6](blank)'
+    size: 30
+    at: [400, 412]
+
+steps:
+  - title: 两个数的因数
+    say: 左边圈放 12 的因数，右边圈放 18 的因数。
+    do:
+      - highlight: c1
+      - highlight: c2
+  - title: 公有的
+    say: 两个圈重叠的部分是它们公有的因数：1、2、3、6。
+    do:
+      - highlight: [f1, f2, f3, f6]
+  - title: 最大的
+    say: 公因数里最大的是 6，叫最大公因数。
+    do:
+      - ask: true
+      - highlight: f6
+      - set: { target: ans, text: 最大公因数是 6, together: true }
+    try:
+      task: 点出 12 和 18 的最大公因数。
+      tap:
+        answer: f6
+        among: [f1, f2, f3, f4, f6, f9, f12, f18]
+      hints:
+        - 在中间重叠的部分里找最大的。
+
+keyPoints:
+  - 几个数公有的因数叫这几个数的公因数，其中最大的一个叫最大公因数
+  - 1 是任意两个非 0 自然数的公因数

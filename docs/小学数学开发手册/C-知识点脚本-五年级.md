@@ -184,78 +184,83 @@
 - 零件：
   - `clk` = clock，time 0，radius 110，at [180, 210]
   - `flag` = polygon，points [[500, 280], [500, 120], [580, 150], [500, 180]]，color red（小旗，旗杆底端 [500, 280] 是旋转中心）
-  - `o` = shape circle，radius 6，color ink，at [500, 280]
-  - `turn` = arc，radius 60，start 0，end 90，at [500, 280]，hidden
+  - `o` = shape circle，radius 6，color ink，at [500, 280]；`oLabel` = label，`O`，at [480, 298]
+  - `turn` = arc，radius 60，start 0，end 90，at [500, 280]，hidden；`turnBack` = arc，radius 75，start 90，end 0，color green，at [500, 280]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 指针在转 | 钟面上的分针绕着中心转，这是旋转。 | clk.time → 15（2s，linear） | — |
 | 2 | 三要素 | 说旋转要说清：绕哪一点、往哪个方向、转多少度。 | 高亮 clk | — |
 | 3 | 转小旗 | 小旗绕 O 点顺时针旋转 90°。 | 显示 turn；flag 绕 [500, 280] 转 90 | — |
-| 4 | 方向 | 和钟表指针转动方向相同的叫顺时针，相反的叫逆时针。 | ‖ flag 绕 [500, 280] 转 −90 | choose 答案 逆时针（选项 顺时针 逆时针）“小旗转回来，是顺时针还是逆时针？” |
+| 4 | 方向 | 和钟表指针转动方向相同的叫顺时针，相反的叫逆时针。 | ‖ 隐藏 turn ＋ 显示 turnBack；flag 绕 [500, 280] 转 −90 | choose 答案 逆时针（选项 顺时针 逆时针）“小旗转回来，是顺时针还是逆时针？” |
 
 - 要点：旋转要说清旋转中心、旋转方向和旋转角度；和时针转动方向相同的是顺时针，相反的是逆时针
 
 ### `parallelogram-area` 平行四边形的面积
 - 位置：五上 · `polygon-area` · 3.4 · polygon、grid、T4
 - 元信息：summary：沿高剪下一个三角形，平移到另一边，拼成长方形：面积 = 底 × 高；tags [平行四边形面积, 割补, 转化, 底乘高]；cover “S=ah”；related [rect-area, triangle-area, parallelogram-height]；recommended
-- 舞台：800 × 450；params `b: 6`、`h: 4`、`s: 2`（底、高、上边相对下边右移几格；1 = 40 像素）；explore b 滑块 4–8，h 滑块 2–5，s 滑块 1–3
+- 舞台：800 × 450；params `b: 6`、`h: 4`、`s: 2`（底、高、上边相对下边右移几格；1 = 32 像素）；explore b 滑块 4–8，h 滑块 2–5，s 滑块 1–3
 - 零件：
-  - `body` = polygon，points [[`{100 + s * 40}`, 300], [`{100 + b * 40}`, 300], [`{100 + b * 40 + s * 40}`, `{300 - h * 40}`], [`{100 + s * 40}`, `{300 - h * 40}`]]，color blue（剪掉左边三角形后剩下的部分）
-  - `piece` = polygon，points [[100, 300], [`{100 + s * 40}`, 300], [`{100 + s * 40}`, `{300 - h * 40}`]]，color orange（左边要剪下的三角形）
-  - `cut` = line，from [`{100 + s * 40}`, 300]，to [`{100 + s * 40}`, `{300 - h * 40}`]，dashed，color red
-  - `labels` = text，`'底 {b}　高 {h}'`，size 26，at [`{100 + b * 20}`, 340]
-  - `eq` = text，`'面积 = 底 × 高 = {b} × {h} = [{b * h}](blank)'`，size 30，at [560, 120]
-  - `wrong` = text，`'不是邻边相乘'`，size 24，color red，at [560, 380]，hidden
+  - `body` = polygon，points [[`{60 + s * 32}`, 300], [`{60 + b * 32}`, 300], [`{60 + b * 32 + s * 32}`, `{300 - h * 32}`], [`{60 + s * 32}`, `{300 - h * 32}`]]，color blue（剪掉左边三角形后剩下的部分）
+  - `piece` = polygon，points [[60, 300], [`{60 + s * 32}`, 300], [`{60 + s * 32}`, `{300 - h * 32}`]]，color orange（左边要剪下的三角形）
+  - `cut` = line，from [`{60 + s * 32}`, 300]，to [`{60 + s * 32}`, `{300 - h * 32}`]，dashed，color red
+  - `labels` = text，`'底 {b}　高 {h}'`，size 26，at [`{60 + b * 16 + s * 16}`, 345]
+  - `eqLabel` = text，`'面积 = 底 × 高'`，size 28，at [610, 120]，hidden
+  - `eq` = text，`'{b} × {h} = [{b * h}](blank)'`，size 32，at [610, 175]，hidden
+  - `wrong` = text，`'不是邻边相乘'`，size 26，color red，at [610, 320]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 平行四边形 | 底是 {b}，高是 {h}，面积是多少？ | 高亮 body ＋ 高亮 piece | — |
 | 2 | 沿高剪开 | 沿着高剪下左边的三角形。 | 高亮 cut；piece 移到 by [0, 20] | — |
-| 3 | 平移过去 | 把它平移到右边。 | ‖ piece 移到 by [`{b * 40}`, −20] | place piece 到 [`{100 + b * 40 + s * 20}`, `{300 - h * 20}`]（showGoal）“把三角形平移到右边，拼成长方形。”；提示：向右平移，斜边对斜边。 |
+| 3 | 平移过去 | 把它平移到右边。 | ‖ piece 移到 by [`{b * 32}`, −20] | place piece 到 [`{60 + b * 32 + s * 16}`, `{300 - h * 16}`]（showGoal）“把三角形平移到右边，拼成长方形。”；提示：向右平移，斜边对斜边。 |
 | 4 | 变成长方形 | 拼成的长方形，长就是底，宽就是高。 | 高亮 body ＋ 高亮 piece | — |
-| 5 | 面积公式 | 平行四边形的面积 = 底 × 高。 | ‖ eq.text → `'面积 = 底 × 高 = {b} × {h} = {b * h}'` | choose 答案 {b * h}（min 8，max 40） |
-| 6 | 别用邻边 | 拉歪的框架邻边没变，高变小了，面积也变小了，所以不能用邻边相乘。 | 显示 wrong | — |
+| 5 | 面积公式 | 平行四边形的面积 = 底 × 高。 | 显示 eqLabel、eq；高亮 eq ‖ eq.text → `'{b} × {h} = {b * h}'` | choose 答案 {b * h}（min 8，max 40） |
+| 6 | 别用邻边 | 拉歪的框架邻边没变，高变小了，面积也变小了，所以不能用邻边相乘。 | 显示 wrong；高亮 wrong | — |
 
-- 说明：place 的 `to` 是 piece 包围盒中心的目标位置（三角形包围盒宽 s×40、高 h×40）。
+- 说明：place 的 `to` 是 piece 包围盒中心的目标位置（三角形包围盒宽 s×32、高 h×32）；公式拆为两行并在第 5 步显示，避免最大参数时与图形重叠或提前透露公式。
 - 要点：平行四边形的面积 = 底 × 高，用字母表示 S = ah；推导方法是“剪、移、拼”，把平行四边形转化成长方形
 
 ### `triangle-area` 三角形的面积
 - 位置：五上 · `polygon-area` · 3.4 · polygon、E4、T4
 - 元信息：summary：两个完全一样的三角形能拼成平行四边形，三角形面积 = 底 × 高 ÷ 2；tags [三角形面积, 转化, 底乘高除以2]；cover “S=ah÷2”；related [parallelogram-area, trapezoid-area]；recommended
-- 舞台：800 × 450；params `b: 6`、`h: 4`、`s: 2`；explore b 滑块 4–8，h 滑块 2–5，s 滑块 1–3
+- 舞台：800 × 450；params `b: 6`、`h: 4`、`s: 2`（1 = 32 像素）；explore b 滑块 4–8，h 滑块 2–5，s 滑块 1–3
 - 零件：
-  - `t1` = polygon，points [[100, 300], [`{100 + b * 40}`, 300], [`{100 + s * 40}`, `{300 - h * 40}`]]，color blue，heights [{ from: 3, to: 1 }]
+  - `t1` = polygon，points [[60, 310], [`{60 + b * 32}`, 310], [`{60 + s * 32}`, `{310 - h * 32}`]]，color blue，heights [{ from: 3, to: 1 }]
   - `t2` = polygon，同 t1 的 points，color orange，opacity 0.8
-  - `eq` = text，`'{b} × {h} ÷ 2 = [{b * h / 2}](blank)'`，size 30，at [600, 120]
+  - `labels` = text，`'底 {b}　高 {h}'`，size 26，at [`{60 + b * 16 + s * 16}`, 350]
+  - `eqLabel` = text，`'面积 = 底 × 高 ÷ 2'`，size 28，at [610, 120]，hidden
+  - `eq` = text，`'{b} × {h} ÷ 2 = [{b * h / 2}](blank)'`，size 32，at [610, 175]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 两个一样的三角形 | 拿两个完全一样的三角形。 | 高亮 t1；t2 移到 by [0, 0] | — |
-| 2 | 转一转 | 把第二个绕右上的边中点转半圈。 | ‖ t2 绕 [`{100 + (b + s) * 20}`, `{300 - h * 20}`] 转 180 | place t2 到拼好的位置（中心 [`{100 + b * 40 + (s * 40 - b * 40) / 2 + b * 20}`…]——place 目标写成“t2 转 180° 后的包围盒中心”，写配置时由 t2 旋转后的 points 算出）（转 180）“把橙色三角形转一转，拼成平行四边形。” |
+| 1 | 两个一样的三角形 | 拿两个完全一样的三角形。 | 高亮 t1 ＋ 高亮 t2 | — |
+| 2 | 转一转 | 把第二个绕右上的边中点转半圈。 | ‖ t2 移到 by [`{s * 32}`, 0] ＋ t2 绕自身中心转 180 | place t2 到 [`{60 + b * 16 + s * 32}`, `{310 - h * 16}`]（转 180，showGoal）“把橙色三角形转一转，拼成平行四边形。” |
 | 3 | 拼成平行四边形 | 两个三角形拼成一个平行四边形，底和高都没变。 | 高亮 t1 ＋ 高亮 t2 | — |
-| 4 | 面积公式 | 三角形面积是平行四边形的一半：底 × 高 ÷ 2。 | ‖ eq.text → `'{b} × {h} ÷ 2 = {b * h / 2}'` | choose 答案 {b * h / 2}（min 4，max 20） |
+| 4 | 面积公式 | 三角形面积是平行四边形的一半：底 × 高 ÷ 2。 | 显示 eqLabel、eq；高亮 eq ‖ eq.text → `'{b} × {h} ÷ 2 = {b * h / 2}'` | choose 答案 {b * h / 2}（min 4，max 20） |
 
-- place 的目标位置：t2 绕右边那条边（v2–v3）的中点转 180° 后的包围盒中心；写配置时用 polygon 的 points 算出数值写进 `to`（三角形三个顶点的中心对称点）。
+- 说明：place 要求 do 中同时有对应的 move 和 rotate；将“绕右上边中点转 180°”等效分解为平移 `by [s * 32, 0]` 与绕自身中心转 `180°`（动画过程连续同步）。
 - 要点：三角形的面积 = 底 × 高 ÷ 2，用字母表示 S = ah ÷ 2；两个完全一样的三角形能拼成一个平行四边形
 
 ### `trapezoid-area` 梯形的面积
 - 位置：五上 · `polygon-area` · 3.4 · polygon、E4
 - 元信息：summary：两个完全一样的梯形拼成平行四边形，梯形面积 = (上底 + 下底) × 高 ÷ 2；tags [梯形面积, 转化, 上底加下底]；cover “(a+b)h÷2”；related [triangle-area, parallelogram-area]
-- 舞台：800 × 450；params `a: 3`、`b: 6`、`h: 4`；explore a 滑块 2–5，b 滑块 `a + 1`–8，h 滑块 2–5
+- 舞台：800 × 450；params `a: 3`、`b: 6`、`h: 4`（1 = 26 像素）；explore a 滑块 2–5，b 滑块 `a + 1`–8，h 滑块 2–5
 - 零件：
-  - `z1` = polygon，points [[80, 300], [`{80 + b * 30}`, 300], [`{80 + 30 + a * 30}`, `{300 - h * 30}`], [110, `{300 - h * 30}`]]，color blue
+  - `z1` = polygon，points [[60, 310], [`{60 + b * 26}`, 310], [`{86 + a * 26}`, `{310 - h * 26}`], [86, `{310 - h * 26}`]]，color blue，heights [{ from: 4, to: 1 }]
   - `z2` = polygon，同 z1，color orange，opacity 0.8
-  - `eq` = text，`'({a} + {b}) × {h} ÷ 2 = [{(a + b) * h / 2}](blank)'`，size 30，at [600, 120]
+  - `labels` = text，`'上底 {a}　下底 {b}　高 {h}'`，size 24，at [`{60 + (a + b) * 13}`, 350]
+  - `eqLabel` = text，`'面积 = (上底 + 下底) × 高 ÷ 2'`，size 24，at [615, 120]，hidden
+  - `eq` = text、`'({a} + {b}) × {h} ÷ 2 = [{(a + b) * h / 2}](blank)'`，size 28，at [615, 175]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 两个一样的梯形 | 上底 {a}，下底 {b}，高 {h}。 | 高亮 z1 | — |
-| 2 | 转过来拼 | 把一个梯形转半圈，和另一个拼在一起。 | z2 绕右腰中点（[`{(80 + b * 30 + 80 + 30 + a * 30) / 2}`, `{300 - h * 15}`]）转 180 | — |
+| 1 | 两个一样的梯形 | 上底 {a}，下底 {b}，高 {h}。 | 高亮 z1 ＋ 高亮 z2 | — |
+| 2 | 转过来拼 | 把一个梯形转半圈，和另一个拼在一起。 | z2 绕右腰中点（[`{73 + (a + b) * 13}`, `{310 - h * 13}`]）转 180 | — |
 | 3 | 平行四边形 | 拼成的平行四边形，底是上底加下底 {a + b}，高是 {h}。 | 高亮 z1 ＋ 高亮 z2 | — |
-| 4 | 面积公式 | 梯形面积是它的一半：(上底 + 下底) × 高 ÷ 2。 | ‖ eq.text → `'({a} + {b}) × {h} ÷ 2 = {(a + b) * h / 2}'` | choose 答案 {(a + b) * h / 2}（min 5，max 40） |
+| 4 | 面积公式 | 梯形面积是它的一半：(上底 + 下底) × 高 ÷ 2。 | 显示 eqLabel、eq；高亮 eq ‖ eq.text → `'({a} + {b}) × {h} ÷ 2 = {(a + b) * h / 2}'` | choose 答案 {(a + b) * h / 2}（min 5，max 40） |
 
-- 要点：梯形的面积 = (上底 + 下底) × 高 ÷ 2，用字母表示 S = (a + b)h ÷ 2
+- 要点：梯形的面积 = (上底 + 下底) × 高 ÷ 2，用字母表示 S = (a + b)h ÷ 2；两个完全一样的梯形能拼成一个平行四边形
 
 ### `composite-area` 组合图形的面积
 - 位置：五上 · `polygon-area` · 3.4 · polygon、grid、T1
@@ -266,39 +271,38 @@
   - `cutV` = line，from [250, 260]，to [250, 380]，dashed，color red，hidden（竖切）
   - `cutH` = line，from [100, 260]，to [250, 260]，dashed，color green，hidden（横切）
   - `fill` = polygon，points [[250, 260], [340, 260], [340, 200], [250, 200]]，dashed，fill false，color orange，hidden（补成大长方形）
-  - `m1` = text，`'5 × 6 + 3 × 4 = 42'`，size 26，at [560, 120]，hidden
-  - `m2` = text，`'8 × 4 + 5 × 2 = 42'`，size 26，at [560, 180]，hidden
-  - `m3` = text，`'8 × 6 − 3 × 2 = [42](blank)'`，size 26，at [560, 240]，hidden
+  - `m1` = text，`'竖切：5 × 6 + 3 × 4'`，size 26，at [570, 120]，hidden
+  - `m2` = text，`'横切：8 × 4 + 5 × 2'`，size 26，at [570, 180]，hidden
+  - `m3` = text，`'添补：8 × 6 − 3 × 2 = [42](blank)'`，size 26，at [570, 240]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 不是学过的图形 | 这个图形的面积怎么求？ | 高亮 L | — |
 | 2 | 竖着分 | 竖着分成两个长方形：5 × 6 + 3 × 4 = 42。 | 显示 cutV；显示 m1 | — |
 | 3 | 横着分 | 横着分也行：8 × 4 + 5 × 2 = 42。 | 隐藏 cutV；显示 cutH；显示 m2 | — |
-| 4 | 补一补 | 补成一个大长方形，再减去补上的部分。 | 隐藏 cutH；显示 fill；显示 m3 ‖ m3.text → `'8 × 6 − 3 × 2 = 42'` | choose 答案 42（选项 36 42 48）“面积是多少？”；提示：大长方形 8 × 6，减去 3 × 2。 |
+| 4 | 补一补 | 补成一个大长方形，再减去补上的部分。 | 隐藏 cutH；显示 fill；显示 m3 ‖ m3.text → `'添补：8 × 6 − 3 × 2 = 42'` ＋ m1/m2 补全 `= 42` | choose 答案 42（选项 36 42 48）“面积是多少？”；提示：大长方形 8 × 6，减去 3 × 2。 |
 | 5 | 选简单的 | 三种方法结果一样，选最简单的。 | 高亮 m1 ＋ 高亮 m2 ＋ 高亮 m3 | — |
 
-- 说明：L 形的边长：下 8、右 4、上右缺口横 3、缺口竖 2、上 5、左 6（sideLabels 顺序按 points 的边顺序）。
+- 说明：L 形的边长：下 8、右 4、上右缺口横 3、缺口竖 2、上 5、左 6（sideLabels 顺序按 points 的边顺序）；第 4 步答对前不在 `m1`/`m2` 显示结果 42，避免提前暴露答案。
 - 要点：求组合图形的面积，可以把它分割成几个学过的图形，也可以补成一个学过的图形再减去补上的部分
 
 ### `clock-direction` 几点钟方向
 - 位置：五上 · `clock-direction` · 3.4 · direction（clock）、T2
 - 元信息：summary：以自己为中心，正前方是 12 点，钟面每个数字代表一个方向；tags [几点钟方向, 方向, 位置]；cover “3点钟方向”；related [directions-8, direction-distance]
-- 舞台：800 × 450；params `k: 3`；presets：`{k: 3}`、`{k: 9}`、`{k: 1}`（球的落点要用三角函数算，所以用 presets 并写死坐标）
+- 舞台：800 × 450；params `k: 3`；derived `bx`、`by`；presets：`{k: 3}`、`{k: 9}`、`{k: 1}`（球的落点要用三角函数算，所以用 presets 并用 derived 算出坐标）
 - 零件：
-  - `me` = direction，mode clock，radius 160，pointer 0，at [300, 230]
-  - `ball` = image asset basketball，width 40，height 40，at [300, 230]
-  - `rule` = text，`'正前方是 12 点，每个数字之间 30°'`，size 24，at [620, 80]
+  - `me` = direction，mode clock，radius 160，pointer 0，at [280, 230]
+  - `ball` = image asset basketball，width 40，height 40，at [280, 230]
+  - `rule1` = text，`'正前方是 12 点'`，size 26，at [625, 140]，hidden
+  - `rule2` = text，`'相邻两格相差 30°'`，size 26，at [625, 190]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 以我为中心 | 把自己想成钟面的中心，正前方是 12 点。 | 高亮 me；高亮 me.dir.12 | — |
-| 2 | 每格 30 度 | 钟面 12 个方向，相邻两个之间是 30 度。 | 显示 rule | — |
-| 3a（when `{k == 3}`） | 传球 | 把球传给 3 点钟方向的同学。 | ‖ me.pointer → 90 ＋ ball 移到 [460, 230] | turn me.pointer 到 90（容差 0，步长 30）“把箭头转到 3 点钟方向。”；提示：从 12 点开始，顺时针数到 3。 |
-| 3b（when `{k == 9}`） | 传球 | 把球传给 9 点钟方向的同学。 | ‖ me.pointer → 270 ＋ ball 移到 [140, 230] | turn me.pointer 到 270（容差 0，步长 30）“把箭头转到 9 点钟方向。” |
-| 3c（when `{k == 1}`） | 传球 | 把球传给 1 点钟方向的同学。 | ‖ me.pointer → 30 ＋ ball 移到 [380, 91] | turn me.pointer 到 30（容差 0，步长 30）“把箭头转到 1 点钟方向。” |
+| 2 | 每格 30 度 | 钟面 12 个方向，相邻两个之间是 30 度。 | 显示 rule1、rule2 | — |
+| 3 | 传球 | 把球传给 {k} 点钟方向的同学。 | ‖ me.pointer → `{k * 30}` ＋ ball 移到 [`{bx}`, `{by}`] | turn me.pointer 到 `{k * 30}`（容差 0，步长 30）“把箭头转到 {k} 点钟方向。”；提示：从 12 点开始，顺时针数到 {k}。 |
 
-- 说明：球的落点 = 中心 [300, 230] + 160 × (sin 30k°, −cos 30k°)，已按三个 preset 算好。
+- 说明：球的落点 = 中心 [280, 230] + 160 × (sin 30k°, −cos 30k°)，通过 derived `bx`/`by` 按三个 preset 算出。
 - 要点：以自己为中心，正前方为 12 点方向，按钟面的位置确定方向；相邻两个钟点方向相差 30°
 
 ### `possibility-certain` 一定、可能、不可能
@@ -438,17 +442,16 @@
 - 元信息：summary：分子比分母小的是真分数；分子大于或等于分母的是假分数，可以写成带分数；tags [真分数, 假分数, 带分数, 互化]；cover “7/4=1¾”；related [fraction-unit-one, fraction-and-division]；recommended
 - 舞台：800 × 450；params `n: 7`、`d: 4`；explore d 滑块“分母” 2–6，n 滑块“分子” `d + 1`–`2 * d - 1`
 - 零件：
-  - `c` = fraction-circle，parts `{d}`，take 0，wholes 2，radius 80，at [200, 150]
-  - `line` = numberline，from 0，to 2，step `{1 / d}`，labels fraction，length 600，marks [`{n / d}`]，at [100, 320]
-  - `e1` = text，`'[{n}/{d}](frac) ='`，size 36，at [560, 120]
-  - `e2` = text，`'{mixed(n, d)}'`，size 36，at [660, 120]，hidden（答对后显示带分数）
+  - `c` = fraction-circle，parts `{d}`，take 0，wholes 2，radius 80，at [220, 145]
+  - `line` = numberline，from 0，to 2，step `{1 / d}`，labels fraction，length 600，marks [`{n / d}`]，at [100, 325]
+  - `e1` = text，`'[{d - 1}/{d}](frac)'`，size 36，at [580, 145]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 真分数 | 分子比分母小的分数叫真分数，比 1 小。 | c.take → {d - 1}（1s） | — |
-| 2 | 超过一个 | 再涂，一个圆涂满了，就是 {d}/{d} = 1。 | c.take → {d}（0.5s） | — |
-| 3 | 假分数 | 一共涂 {n} 份，是 {n}/{d}，分子比分母大，叫假分数。 | c.take → {n}（1s）；高亮 line | — |
-| 4 | 写成带分数 | 涂满 1 个圆，还多 {n - d} 份，写成 {mixed(n, d)}，叫带分数。 | ‖ 显示 e2 | choose 答案 `{mixed(n, d)}`（选项 `{mixed(n, d)}`、`[{n - d}/{d}](frac)`、`[1 {d}/{n}](frac)`）“{n}/{d} 写成带分数是多少？”；提示：{n} 里面有几个 {d}，还剩几？ |
+| 1 | 真分数 | 分子比分母小的分数叫真分数，比 1 小。 | c.take → {d - 1}（1s）＋ 显示 e1 | — |
+| 2 | 超过一个 | 再涂，一个圆涂满了，就是 {d}/{d} = 1。 | c.take → {d}（0.5s）＋ e1.text → `'[{d}/{d}](frac) = 1'` | — |
+| 3 | 假分数 | 一共涂 {n} 份，是 {n}/{d}，分子比分母大，叫假分数。 | c.take → {n}（1s）＋ e1.text → `'[{n}/{d}](frac)'`；高亮 line | — |
+| 4 | 写成带分数 | 涂满 1 个圆，还多 {n - d} 份，写成 1 又 {n - d}/{d}。 | e1.text → `'[{n}/{d}](frac) = [1 {n - d}/{d}](frac blank)'` ‖ e1.text → `'[{n}/{d}](frac) = {mixed(n, d)}'` | choose 答案 `'1 又 {n - d}/{d}'`（选项 `'1 又 {n - d}/{d}'`、`'{n - d}/{d}'`、`'1 又 {d}/{n}'`）“{n}/{d} 写成带分数是多少？”；提示：{n} 里面有几个 {d}，还剩几？ |
 
 - 要点：分子比分母小的分数叫真分数，真分数小于 1；分子比分母大或者分子和分母相等的分数叫假分数，假分数大于或等于 1；假分数化带分数：用分子除以分母，商是整数部分，余数是分子
 
@@ -457,31 +460,31 @@
 - 元信息：summary：分子分母同时乘或除以相同的数（0 除外），分数大小不变；tags [分数的基本性质, 分数大小不变]；cover “1/2=2/4”；related [simplify-common-denominator, fraction-unit-one]；recommended
 - 舞台：800 × 420；params `a: 1`、`b: 2`、`k: 2`；explore b 滑块“分母” 2–5，a 滑块“分子” 1–`b - 1`，k 滑块“同乘几” 2–4
 - 零件：
-  - `bar` = fraction-bar，parts `{b}`，take `{a}`，subdivide 1，width 560，height 60，at [400, 120]
-  - `eq` = text，`'[{a}/{b}](frac) = [{a * k}/{b * k}](frac blank)'`，size 40，at [400, 250]
-  - `rule` = text，`'分子、分母同时乘 {k}，大小不变'`，size 26，at [400, 340]，hidden
+  - `bar` = fraction-bar，parts `{b}`，take `{a}`，subdivide 1，width 560，height 60，at [400, 115]
+  - `eq` = text，`'[{a}/{b}](frac)'`，size 40，at [400, 240]
+  - `rule` = text，`'分子、分母同时乘 {k}，大小不变'`，size 26，at [400, 335]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 涂一涂 | 一条纸条平均分成 {b} 份，涂 {a} 份，是 {a}/{b}。 | 高亮 bar | — |
-| 2 | 再细分 | 每一份再平均分成 {k} 份，涂色部分没变。 | bar.subdivide → {k}（1.5s） | — |
+| 2 | 再细分 | 每一份再平均分成 {k} 份，涂色部分没变。 | bar.subdivide → {k}（1.5s）；eq.text → `'[{a}/{b}](frac) = [{a * k}/{b * k}](frac blank)'` | — |
 | 3 | 现在是几分之几 | 现在一共 {b * k} 份，涂了 {a * k} 份，是 {a * k}/{b * k}。 | ‖ eq.text → `'[{a}/{b}](frac) = [{a * k}/{b * k}](frac)'` | choose 答案 `{a * k}/{b * k}`（选项 `{a * k}/{b * k}`、`{a}/{b * k}`、`{a * k}/{b}`）“涂色部分现在是几分之几？” |
-| 4 | 基本性质 | 分子、分母同时乘相同的数，分数大小不变；同时除以相同的数也一样，0 除外。 | 显示 rule | — |
+| 4 | 基本性质 | 分子、分母同时乘或除以相同的数，0 除外，大小不变。 | 显示 rule | — |
 
-- 要点：分数的分子和分母同时乘或者除以相同的数（0 除外），分数的大小不变
+- 要点：分数的分子和分母同时乘或者除以相同的数（0 除外），分数的大小不变；利用分数的基本性质，可以把一个分数化成分母不同而大小不变的分数
 
 ### `gcf` 公因数与最大公因数
 - 位置：五下 · `fraction-forms` · 3.6 · shape、text、T1
 - 元信息：summary：两个数公有的因数是公因数，最大的是最大公因数；tags [公因数, 最大公因数]；cover “(12,18)=6”；related [lcm, simplify-common-denominator]
 - 舞台：800 × 450；无参数（12 和 18）
 - 零件：
-  - `c1` = shape circle，radius 150，fill false，stroke blue，at [300, 230]；`c2` = shape circle，radius 150，fill false，stroke orange，at [500, 230]；`l1` = label，`12 的因数`，at [220, 60]；`l2` = label，`18 的因数`，at [580, 60]
-  - 因数文字（每个一个 text 零件，size 30）：只属于 12 的 `f4`（4）at [220, 200]、`f12`（12）at [220, 270]；只属于 18 的 `f9`（9）at [580, 200]、`f18`（18）at [580, 270]；公有的 `f1`（1）at [400, 170]、`f2`（2）at [400, 220]、`f3`（3）at [400, 270]、`f6`（6）at [400, 320]
-  - `ans` = text，`'最大公因数是 [6](blank)'`，size 30，at [400, 420]
+  - `c1` = shape circle，radius 145，fill false，color blue，at [305, 225]；`c2` = shape circle，radius 145，fill false，color orange，at [495, 225]；`l1` = label，`12 的因数`，size 24，color blue，at [235, 52]；`l2` = label，`18 的因数`，size 24，color orange，at [565, 52]
+  - 因数文字（每个一个 text 零件）：只属于 12 的 `f4`（4）at [225, 195]、`f12`（12）at [225, 265]（size 28，blue）；只属于 18 的 `f9`（9）at [575, 195]、`f18`（18）at [575, 265]（size 28，orange）；公有的 `f1`（1）at [400, 148]、`f2`（2）at [400, 200]、`f3`（3）at [400, 252]、`f6`（6）at [400, 304]（size 26，green）
+  - `ans` = text，`'最大公因数是 [6](blank)'`，size 30，at [400, 412]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 两个数的因数 | 12 的因数：1、2、3、4、6、12；18 的因数：1、2、3、6、9、18。 | 高亮 c1；高亮 c2 | — |
+| 1 | 两个数的因数 | 左边圈放 12 的因数，右边圈放 18 的因数。 | 高亮 c1；高亮 c2 | — |
 | 2 | 公有的 | 两个圈重叠的部分是它们公有的因数：1、2、3、6。 | 高亮 f1 ＋ f2 ＋ f3 ＋ f6 | — |
 | 3 | 最大的 | 公因数里最大的是 6，叫最大公因数。 | ‖ 高亮 f6 ＋ ans.text → `'最大公因数是 6'` | tap 答案 f6（可点 f1、f2、f3、f4、f6、f9、f12、f18）“点出 12 和 18 的最大公因数。”；提示：在中间重叠的部分里找最大的。 |
 
@@ -492,18 +495,18 @@
 - 元信息：summary：约分把份数合并（用最大公因数约到最简）；通分把两个分数细分到相同的份数（用最小公倍数）；tags [约分, 通分, 最简分数, 公分母]；cover “6/8=3/4”；related [fraction-basic-property, gcf, lcm, fraction-add-sub-diff]；recommended
 - 舞台：800 × 450；无参数
 - 零件：
-  - `b1` = fraction-bar，parts 8，take 6，width 480，height 50，at [360, 90]
-  - `e1` = text，`'[6/8](frac) = [3/4](frac blank)'`，size 36，at [360, 170]
-  - `p` = fraction-bar，parts 2，take 1，width 480，height 50，color blue，at [360, 260]
-  - `q` = fraction-bar，parts 3，take 1，width 480，height 50，color green，at [360, 330]
-  - `e2` = text，`'[1/2](frac) = [3/6](frac)，[1/3](frac) = [2/6](frac blank)'`，size 30，at [360, 410]，hidden
+  - `b1` = fraction-bar，parts 8，take 6，width 480，height 46，at [400, 75]
+  - `e1` = text，`'[6/8](frac) = [3/4](frac blank)'`，size 36，at [400, 150]
+  - `p` = fraction-bar，parts 2，take 1，width 480，height 46，color blue，at [400, 240]，hidden
+  - `q` = fraction-bar，parts 3，take 1，width 480，height 46，color green，at [400, 310]，hidden
+  - `e2` = text，`'[1/2](frac) = [3/6](frac)，[1/3](frac) = [2/6](frac blank)'`，size 32，at [400, 395]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 约分 | 6/8：每 2 份合成 1 份，变成 3/4，大小不变。 | b1.parts → 4 ＋ b1.take → 3（1.5s） ‖ e1.text → `'[6/8](frac) = [3/4](frac)'` | choose 答案 3/4（选项 3/4、6/4、3/8）“6/8 约分后是多少？”；提示：分子分母同时除以 2。 |
-| 2 | 最简分数 | 3 和 4 只有公因数 1，3/4 是最简分数；约分时用最大公因数一次就约好。 | 高亮 e1 | — |
-| 3 | 通分 | 1/2 和 1/3 份不一样大，都细分成 6 份就能比了。 | p.subdivide → 3 ＋ q.subdivide → 2（1.5s）；显示 e2 ‖ e2.text → `'[1/2](frac) = [3/6](frac)，[1/3](frac) = [2/6](frac)'` | choose 答案 2/6（选项 1/6、2/6、3/6）“1/3 通分后是几分之几？” |
-| 4 | 公分母 | 6 是 2 和 3 的最小公倍数，通分时用它作公分母。 | 高亮 p ＋ 高亮 q | — |
+| 2 | 最简分数 | 3 和 4 只有公因数 1，3/4 就是最简分数。 | 高亮 e1 | — |
+| 3 | 通分 | 1/2 和 1/3 份不一样大，都细分成 6 份就能比了。 | 显示 [p, q, e2]；p.subdivide → 3 ＋ q.subdivide → 2（1.5s） ‖ e2.text → `'[1/2](frac) = [3/6](frac)，[1/3](frac) = [2/6](frac)'` | choose 答案 2/6（选项 1/6、2/6、3/6）“1/3 通分后是几分之几？” |
+| 4 | 公分母 | 6 是 2 和 3 的最小公倍数，通分时用它作公分母。 | 高亮 [p, q] | — |
 
 - 说明：第 1 步 fraction-bar 的 parts 从 8 变 4 是“合并”：X6 的 subdivide 只能细分，合并用 parts、take 直接 set（非连续，在动作过半时切换）；画面上是分割线突然减少，符合“合成一份”的意思。
 - 要点：把一个分数化成和它相等、分子分母都比较小的分数叫约分，约到分子分母只有公因数 1 为止；把异分母分数化成和原来相等的同分母分数叫通分，一般用最小公倍数作公分母
@@ -513,14 +516,14 @@
 - 元信息：summary：分数单位不同不能直接加减，先通分；tags [异分母分数加减, 通分, 分数加法]；cover “1/2+1/3”；related [simplify-common-denominator, fraction-add-sub-same]；recommended
 - 舞台：800 × 420；params `p: 2`、`q: 3`；derived `m: lcm(p, q)`；explore p 滑块 2–5，q 滑块 `p + 1`–6
 - 零件：
-  - `a` = fraction-bar，parts `{p}`，take 1，width 480，height 50，color blue，at [360, 90]
-  - `b` = fraction-bar，parts `{q}`，take 1，width 480，height 50，color green，at [360, 160]
-  - `eq` = text，`'[1/{p}](frac) + [1/{q}](frac) = [{m / p}/{m}](frac) + [{m / q}/{m}](frac) = [{m / p + m / q}/{m}](frac blank)'`，size 30，at [400, 280]
+  - `a` = fraction-bar，parts `{p}`，take 1，width 480，height 50，color blue，at [400, 90]
+  - `b` = fraction-bar，parts `{q}`，take 1，width 480，height 50，color green，at [400, 165]
+  - `eq` = text，`'[1/{p}](frac) + [1/{q}](frac)'`，size 32，at [400, 285]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 份不一样大 | 1/{p} 和 1/{q} 的一份不一样大，不能直接加。 | 高亮 a ＋ 高亮 b | — |
-| 2 | 通分 | 都细分成 {m} 份：1/{p} = {m / p}/{m}，1/{q} = {m / q}/{m}。 | a.subdivide → {m / p} ＋ b.subdivide → {m / q}（1.5s） | — |
+| 1 | 份不一样大 | 1/{p} 和 1/{q} 的一份不一样大，不能直接加。 | 高亮 [a, b] | — |
+| 2 | 通分 | 都细分成 {m} 份：变成 {m / p}/{m} 和 {m / q}/{m}。 | a.subdivide → {m / p} ＋ b.subdivide → {m / q}（1.5s）；eq.text → `'[1/{p}](frac) + [1/{q}](frac) = [{m / p}/{m}](frac) + [{m / q}/{m}](frac) = [{m / p + m / q}/{m}](frac blank)'` | — |
 | 3 | 再相加 | 分数单位相同了，{m / p} 份加 {m / q} 份。 | ‖ eq.text → `'[1/{p}](frac) + [1/{q}](frac) = [{m / p}/{m}](frac) + [{m / q}/{m}](frac) = [{m / p + m / q}/{m}](frac)'` | choose 答案 `{m / p + m / q}/{m}`（选项 `{m / p + m / q}/{m}`、`2/{p + q}`、`2/{m}`）“1/{p} + 1/{q} 等于多少？”；提示：先通分，再把分子相加。 |
 
 - 要点：异分母分数相加减，先通分，然后按照同分母分数加减法的方法计算；结果能约分的要约成最简分数
@@ -530,18 +533,18 @@
 - 元信息：summary：分数乘整数是求几个相同分数的和；分数乘分数，分子乘分子、分母乘分母；tags [分数乘法, 分数乘整数, 分数乘分数, 面积模型]；cover “2/3×4/5”；related [decimal-times-decimal, fraction-divide, fraction-word-mult]；recommended
 - 舞台：800 × 450；params `a: 2`、`b: 3`、`c: 4`、`d: 5`（a/b × c/d）；explore b 滑块 2–5，a 滑块 1–`b - 1`，d 滑块 2–6，c 滑块 1–`d - 1`
 - 零件：
-  - `bar` = fraction-bar，parts 9，take 0，width 450，height 40，at [300, 60]（3 个 2/9）
-  - `e0` = text，`'[2/9](frac) × 3 = [2/9](frac) + [2/9](frac) + [2/9](frac) = [6/9](frac)'`，size 28，at [300, 120]
-  - `sq` = fraction-area，rows `{d}`，cols `{b}`，shadeRows 0，shadeCols 0，size 260，at [60, 170]
-  - `e1` = text，`'[{a}/{b}](frac) × [{c}/{d}](frac) = [{a * c}/{b * d}](frac blank)'`，size 34，at [560, 300]
+  - `bar` = fraction-bar，parts 9，take 0，width 450，height 40，at [400, 58]（3 个 2/9）
+  - `e0` = text，`'[2/9](frac) × 3 = [2/9](frac) + [2/9](frac) + [2/9](frac)'`，size 28，at [400, 118]
+  - `sq` = fraction-area，rows `{d}`，cols `{b}`，shadeRows 0，shadeCols 0，size 250，at [80, 175]
+  - `e1` = text，`'[ {a}/{b} ](frac) × [ {c}/{d} ](frac) = [{a * c}/{b * d}](frac blank)'`，size 34，at [560, 300]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 分数乘整数 | 2/9 × 3，就是 3 个 2/9 相加，等于 6/9。 | bar.take → 2；bar.take → 4；bar.take → 6（每步 0.6s） | — |
-| 2 | 分数乘分数 | {a}/{b} × {c}/{d}，就是求 {a}/{b} 的 {c}/{d} 是多少。 | 高亮 sq | — |
+| 1 | 分数乘整数 | 2/9 × 3，就是 3 个 2/9 相加，等于 6/9。 | bar.take → 2；bar.take → 4；bar.take → 6（每步 0.6s）；e0.text → `'[2/9](frac) × 3 = [2/9](frac) + [2/9](frac) + [2/9](frac) = [6/9](frac)'` | — |
+| 2 | 分数乘分数 | {a}/{b} × {c}/{d}，就是求 {a}/{b} 的 {c}/{d} 是多少。 | 高亮 sq ＋ 显示 e1 | — |
 | 3 | 先取 {a}/{b} | 竖着平均分成 {b} 份，取 {a} 份。 | sq.shadeCols → {a}（1s） | — |
 | 4 | 再取 {c}/{d} | 横着平均分成 {d} 份，取 {c} 份；重叠部分就是结果。 | sq.shadeRows → {c}（1s）；高亮 sq.overlap | — |
-| 5 | 数一数 | 一共 {b * d} 格，重叠 {a * c} 格，是 {a * c}/{b * d}。 | ‖ e1.text → `'[{a}/{b}](frac) × [{c}/{d}](frac) = [{a * c}/{b * d}](frac)'` | choose 答案 `{a * c}/{b * d}`（选项 `{a * c}/{b * d}`、`{a + c}/{b + d}`、`{a * d}/{b * c}`） |
+| 5 | 数一数 | 一共 {b * d} 格，重叠 {a * c} 格，是 {a * c}/{b * d}。 | ‖ e1.text → `'[{a}/{b}](frac) × [{c}/{d}](frac) = [{a * c}/{b * d}](frac)'` | choose 答案 `{a * c}/{b * d}`（带选项去重兜底） |
 
 - 要点：分数乘整数，用分子与整数相乘的积作分子，分母不变；分数乘分数，用分子相乘的积作分子，分母相乘的积作分母；能约分的先约分
 
@@ -550,11 +553,11 @@
 - 元信息：summary：乘积是 1 的两个数互为倒数；除以一个数（0 除外）等于乘它的倒数；tags [分数除法, 倒数, 除以分数]；cover “÷1/3=×3”；related [fraction-times, fraction-word-div]；recommended
 - 舞台：800 × 450；无参数
 - 零件：
-  - `t` = tape-diagram，lens [[1, 1]]，segLabels [['1', '1']]，ticks [6]，unit 240，at [100, 100]
-  - `e1` = text，`'2 ÷ [1/3](frac) = [6](blank)'`，size 34，at [400, 200]
+  - `t` = tape-diagram，lens [[1, 1]]，segLabels [['1', '1']]，ticks [6]，unit 240，at [160, 100]
+  - `e1` = text，`'2 ÷ [1/3](frac) = [6](blank)'`，size 34，at [400, 195]
   - `e2` = text，`'2 × 3 = 6'`，size 30，at [400, 260]，hidden
   - `rec` = text，`'[1/3](frac) 和 3 互为倒数：[1/3](frac) × 3 = 1'`，size 28，at [400, 330]，hidden
-  - `rule` = text，`'除以一个数（0 除外），等于乘这个数的倒数'`，size 26，color accent，at [400, 400]，hidden
+  - `rule` = text，`'除以一个数（0 除外），等于乘这个数的倒数'`，size 26，color accent，at [400, 398]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -571,7 +574,7 @@
 - 元信息：summary：分数混合运算顺序和整数一样，运算定律同样适用；tags [分数混合运算, 简便运算, 乘法分配律]；cover “(1/2+1/3)×6”；related [fraction-times, mixed-order]
 - 舞台：800 × 420；无参数
 - 零件：
-  - `x` = expr-steps，lines ['([1/2](frac) + [1/3](frac)) × 6', '[1/2](frac) × 6 + [1/3](frac) × 6', '3 + 2', '5']，notes ['', '乘法分配律', '', '']，show 1，at [100, 80]
+  - `x` = expr-steps，lines ['([1/2](frac) + [1/3](frac)) × 6', '[1/2](frac) × 6 + [1/3](frac) × 6', '3 + 2', '5']，notes ['', '乘法分配律', '', '']，show 1，size 36，at [130, 85]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -689,7 +692,7 @@
 | 1 | 绕 O 点转 | 把图形绕 O 点顺时针旋转 90°。 | 高亮 fig；高亮 fig.v1 | — |
 | 2 | 先转一条边 | 先看从 O 出发向右的这条边，顺时针转 90° 后朝下。 | 高亮 fig.e1 | — |
 | 3 | 选一选 | 转完的图形是哪一个？ | 显示 r1 ＋ 显示 r2 ＋ 显示 r3 ‖ fig 绕 [320, 240] 转 90 | tap 答案 r1（可点 r1、r2、r3）“哪一个是顺时针旋转 90° 后的图形？”；提示：向右的边转完应该朝下。 |
-| 4 | 形状大小不变 | 旋转后，图形的形状和大小都不变，只是位置变了。 | 高亮 fig ＋ 高亮 r1 | — |
+| 4 | 形状大小不变 | 旋转后，图形的形状和大小都不变，只是位置变了。 | 隐藏 r2、r3；高亮 fig ＋ 高亮 r1 | — |
 
 - 说明：E4 对 polygon 直接旋转顶点，所以第 3 步答对后 fig 的顶点落在 r1 的位置上（顺时针 90° 在屏幕坐标里是 by +90，以 E4 的实现为准核对方向，结果必须和 r1 重合）。
 - 要点：旋转时，图形绕旋转中心转动，形状、大小不变；画旋转后的图形，先确定关键的边转到的位置，再画其他部分

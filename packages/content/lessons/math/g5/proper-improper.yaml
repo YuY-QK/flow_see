@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: proper-improper
+title: 真分数、假分数、带分数与互化
+summary: 分子比分母小的是真分数；分子大于或等于分母的是假分数，可以写成带分数
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [真分数, 假分数, 带分数, 互化]
+cover: { text: 7/4=1¾ }
+related: [fraction-unit-one, fraction-and-division]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  n: 7
+  d: 4
+
+explore:
+  - { param: d, control: slider, label: 分母, min: 2, max: 6 }
+  - { param: n, control: slider, label: 分子, min: 'd + 1', max: '2 * d - 1' }
+
+objects:
+  - id: c
+    type: fraction-circle
+    parts: '{d}'
+    take: 0
+    wholes: 2
+    radius: 80
+    at: [220, 145]
+  - id: line
+    type: numberline
+    from: 0
+    to: 2
+    step: '{1 / d}'
+    labels: fraction
+    length: 600
+    marks: ['{n / d}']
+    at: [100, 325]
+  - id: e1
+    type: text
+    text: '[{d - 1}/{d}](frac)'
+    size: 36
+    at: [580, 145]
+    hidden: true
+
+steps:
+  - title: 真分数
+    say: 分子比分母小的分数叫真分数，比 1 小。
+    do:
+      - set: { target: c, take: '{d - 1}', duration: 1s }
+      - show: { target: e1, together: true }
+  - title: 超过一个
+    say: '再涂，一个圆涂满了，就是 {d}/{d} = 1。'
+    do:
+      - set: { target: c, take: '{d}', duration: 0.5s }
+      - set: { target: e1, text: '[{d}/{d}](frac) = 1', together: true }
+  - title: 假分数
+    say: '一共涂 {n} 份，是 {n}/{d}，分子比分母大，叫假分数。'
+    do:
+      - set: { target: c, take: '{n}', duration: 1s }
+      - set: { target: e1, text: '[{n}/{d}](frac)', together: true }
+      - highlight: line
+  - title: 写成带分数
+    say: '涂满 1 个圆，还多 {n - d} 份，写成 1 又 {n - d}/{d}。'
+    do:
+      - set: { target: e1, text: '[{n}/{d}](frac) = [1 {n - d}/{d}](frac blank)' }
+      - ask: true
+      - set: { target: e1, text: '[{n}/{d}](frac) = {mixed(n, d)}' }
+    try:
+      task: '{n}/{d} 写成带分数是多少？'
+      choose:
+        answer: '1 又 {n - d}/{d}'
+        options:
+          - '1 又 {n - d}/{d}'
+          - '{n - d}/{d}'
+          - '1 又 {d}/{n}'
+      hints:
+        - '{n} 里面有几个 {d}，还剩几？'
+
+keyPoints:
+  - 分子比分母小的分数叫真分数，真分数小于 1
+  - 分子比分母大或者分子和分母相等的分数叫假分数，假分数大于或等于 1
+  - 假分数化带分数：用分子除以分母，商是整数部分，余数是分子

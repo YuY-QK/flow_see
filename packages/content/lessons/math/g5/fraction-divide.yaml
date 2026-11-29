@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: fraction-divide
+title: 分数除法与倒数
+summary: 乘积是 1 的两个数互为倒数；除以一个数（0 除外）等于乘它的倒数
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [分数除法, 倒数, 除以分数]
+cover: { text: ÷1/3=×3 }
+related: [fraction-times, fraction-word-div]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: t
+    type: tape-diagram
+    lens:
+      - [1, 1]
+    segLabels:
+      - ['1', '1']
+    ticks: [6]
+    unit: 240
+    at: [160, 100]
+  - id: e1
+    type: text
+    text: '2 ÷ [1/3](frac) = [6](blank)'
+    size: 34
+    at: [400, 195]
+  - id: e2
+    type: text
+    text: '2 × 3 = 6'
+    size: 30
+    at: [400, 260]
+    hidden: true
+  - id: rec
+    type: text
+    text: '[1/3](frac) 和 3 互为倒数：[1/3](frac) × 3 = 1'
+    size: 28
+    at: [400, 330]
+    hidden: true
+  - id: rule
+    type: text
+    text: 除以一个数（0 除外），等于乘这个数的倒数
+    size: 26
+    color: accent
+    at: [400, 398]
+    hidden: true
+
+steps:
+  - title: 2 里有几个 1/3
+    say: 2 ÷ 1/3，就是求 2 里面有几个 1/3。
+    do:
+      - highlight: t
+  - title: 数一数
+    say: 每个 1 里有 3 个 1/3，2 里有 6 个。
+    do:
+      - ask: true
+      - set: { target: e1, text: '2 ÷ [1/3](frac) = 6' }
+    try:
+      task: 2 里面有几个 1/3？
+      choose:
+        answer: '6'
+        options: [2/3, '5', '6']
+      hints:
+        - 数一数线段上的小段。
+  - title: 等于乘 3
+    say: 2 ÷ 1/3 和 2 × 3 结果一样。
+    do:
+      - show: e2
+  - title: 倒数
+    say: 1/3 × 3 = 1，乘积是 1 的两个数互为倒数。
+    do:
+      - show: rec
+  - title: 除法变乘法
+    say: 除以一个数，等于乘这个数的倒数。
+    do:
+      - show: rule
+
+keyPoints:
+  - 乘积是 1 的两个数互为倒数
+  - 甲数除以乙数（0 除外），等于甲数乘乙数的倒数
