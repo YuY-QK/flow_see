@@ -13,6 +13,15 @@ recommended: true
 template: scene
 stage: { width: 800, height: 450 }
 
+params:
+  k: 35
+
+presets:
+  - { label: '涂 35 格', params: { k: 35 } }
+  - { label: '涂 7 格', params: { k: 7 } }
+  - { label: '涂 60 格', params: { k: 60 } }
+  - { label: '涂 82 格', params: { k: 82 } }
+
 objects:
   - id: r
     type: ruler
@@ -33,7 +42,7 @@ objects:
     at: [110, 245]
   - id: pv
     type: place-value
-    value: 0.35
+    value: '{k / 100}'
     places: 0
     decimals: 3
     style: chart
@@ -63,15 +72,15 @@ steps:
       - set: { target: r, zoomScale: 8, duration: 1.5s }
       - show: t2
   - title: 百格图
-    say: 100 格涂 35 格，是 35/100，写成 0.35。
+    say: '100 格涂 {k} 格，是 {k}/100，写成 {k / 100}。'
     do:
-      - set: { target: g, filled: 35, duration: 2s }
+      - set: { target: g, filled: '{k}', duration: 2s }
       - ask: true
     try:
       task: 涂色部分用小数表示是多少？
       choose:
-        answer: 0.35
-        options: [0.35, 3.5, 0.035]
+        answer: '{k / 100}'
+        options: ['{k / 100}', '{k / 10}', '{k / 1000}']
   - title: 数位
     say: 小数点右边是十分位、百分位、千分位。
     do:

@@ -12,48 +12,63 @@ related: [parallelogram-area, rect-area]
 template: scene
 stage: { width: 800, height: 450 }
 
+params:
+  W: 8
+  H: 6
+  w: 3
+  h: 2
+derived:
+  s1: (W - w) * H + w * (H - h)
+  total: W * H - w * h
+
+presets:
+  - { label: '8 × 6 缺 3 × 2', params: { W: 8, H: 6, w: 3, h: 2 } }
+  - { label: '7 × 5 缺 2 × 2', params: { W: 7, H: 5, w: 2, h: 2 } }
+  - { label: '9 × 6 缺 4 × 2', params: { W: 9, H: 6, w: 4, h: 2 } }
+  - { label: '6 × 5 缺 2 × 3', params: { W: 6, H: 5, w: 2, h: 3 } }
+
 objects:
   - id: L
     type: polygon
-    points: [[100, 380], [340, 380], [340, 260], [250, 260], [250, 200], [100, 200]]
+    points: [[100, 380], ['{100 + W * 30}', 380], ['{100 + W * 30}', '{380 - (H - h) * 30}'], ['{100 + (W - w) * 30}', '{380 - (H - h) * 30}'], ['{100 + (W - w) * 30}', '{380 - H * 30}'], [100, '{380 - H * 30}']]
     color: blue
-    sideLabels: ['8', '4', '3', '2', '5', '6']
+    sideLabels: ['{W}', '{H - h}', '{w}', '{h}', '{W - w}', '{H}']
   - id: cutV
     type: line
-    from: [250, 260]
-    to: [250, 380]
+    from: ['{100 + (W - w) * 30}', '{380 - (H - h) * 30}']
+    to: ['{100 + (W - w) * 30}', 380]
     dashed: true
     color: red
     hidden: true
   - id: cutH
     type: line
-    from: [100, 260]
-    to: [250, 260]
+    from: [100, '{380 - (H - h) * 30}']
+    to: ['{100 + (W - w) * 30}', '{380 - (H - h) * 30}']
     dashed: true
     color: green
     hidden: true
   - id: fill
     type: polygon
-    points: [[250, 260], [340, 260], [340, 200], [250, 200]]
+    points: [['{100 + (W - w) * 30}', '{380 - (H - h) * 30}'], ['{100 + W * 30}', '{380 - (H - h) * 30}'], ['{100 + W * 30}', '{380 - H * 30}'], ['{100 + (W - w) * 30}', '{380 - H * 30}']]
     dashed: true
     fill: false
     color: orange
     hidden: true
   - id: m1
     type: text
-    text: 竖切：5 × 6 + 3 × 4
+    text: '竖切：{W - w} × {H} + {w} × {H - h}'
     size: 26
     at: [570, 120]
     hidden: true
   - id: m2
     type: text
-    text: 横切：8 × 4 + 5 × 2
+    text: '横切：{W} × {H - h} + {W - w} × {h}'
     size: 26
     at: [570, 180]
     hidden: true
   - id: m3
     type: text
-    text: '添补：8 × 6 − 3 × 2 = [42](blank)'
+    text: '添补：{W} × {H} − {w} × {h} = [{total}](blank)'
     size: 26
     at: [570, 240]
     hidden: true
@@ -64,11 +79,11 @@ steps:
     do:
       - highlight: L
   - title: 竖着分
-    say: 竖着分成两个长方形：5 × 6 + 3 × 4 = 42。
+    say: '竖着分成两个长方形：{W - w} × {H} + {w} × {H - h}。'
     do:
       - show: [cutV, m1]
   - title: 横着分
-    say: 横着分也行：8 × 4 + 5 × 2 = 42。
+    say: '横着分也行：{W} × {H - h} + {W - w} × {h}。'
     do:
       - hide: cutV
       - show: [cutH, m2]
@@ -78,16 +93,16 @@ steps:
       - hide: cutH
       - show: [fill, m3]
       - ask: true
-      - set: { target: m3, text: '添补：8 × 6 − 3 × 2 = 42', duration: 0.4s }
-      - set: { target: m1, text: '竖切：5 × 6 + 3 × 4 = 42', together: true }
-      - set: { target: m2, text: '横切：8 × 4 + 5 × 2 = 42', together: true }
+      - set: { target: m3, text: '添补：{W} × {H} − {w} × {h} = {total}', duration: 0.4s }
+      - set: { target: m1, text: '竖切：{W - w} × {H} + {w} × {H - h} = {total}', together: true }
+      - set: { target: m2, text: '横切：{W} × {H - h} + {W - w} × {h} = {total}', together: true }
     try:
       task: 面积是多少？
       choose:
-        answer: 42
-        options: [36, 42, 48]
+        answer: '{total}'
+        options: ['{total - 6}', '{total}', '{total + 6}']
       hints:
-        - 大长方形 8 × 6，减去 3 × 2。
+        - '大长方形 {W} × {H}，减去 {w} × {h}。'
   - title: 选简单的
     say: 三种方法结果一样，选最简单的。
     do:

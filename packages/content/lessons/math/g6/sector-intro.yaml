@@ -12,6 +12,17 @@ related: [circle-parts, pie-chart]
 template: scene
 stage: { width: 800, height: 420 }
 
+params:
+  n: 4
+derived:
+  deg: 360 / n
+
+presets:
+  - { label: '圆的 1/4', params: { n: 4 } }
+  - { label: '圆的 1/3', params: { n: 3 } }
+  - { label: '圆的 1/6', params: { n: 6 } }
+  - { label: '圆的 1/2', params: { n: 2 } }
+
 objects:
   - id: whole
     type: shape
@@ -39,7 +50,7 @@ objects:
     at: [260, 220]
   - id: q
     type: text
-    text: '90° 的扇形是圆的 [1/4](frac)'
+    text: '{deg}° 的扇形是圆的 [1/{n}](frac)'
     size: 28
     at: [600, 200]
     hidden: true
@@ -58,24 +69,24 @@ steps:
     do:
       - set: { target: sec, angle: 150, duration: 1.5s }
       - set: { target: ang, size: 150, together: true, duration: 1.5s }
-  - title: 调到 1/4
-    say: 把扇形调到圆的 1/4。
+  - title: 调一调
+    say: '把扇形调到圆的 1/{n}。'
     do:
       - ask: true
-      - set: { target: ang, size: 90, duration: 0.8s }
-      - set: { target: sec, angle: 90, together: true, duration: 0.8s }
+      - set: { target: ang, size: '{deg}', duration: 0.8s }
+      - set: { target: sec, angle: '{deg}', together: true, duration: 0.8s }
     try:
-      task: 拖动半径，把扇形调到圆的 1/4。
+      task: '拖动半径，把扇形调到圆的 1/{n}。'
       turn:
         target: ang
         prop: size
-        answer: 90
+        answer: '{deg}'
         tolerance: 0
         step: 15
       hints:
-        - 圆周角 360°，1/4 是多少度？
+        - '一周是 360°，1/{n} 是多少度？'
   - title: 占几分之几
-    say: 90° 的扇形占整个圆的 90/360 = 1/4。
+    say: '{deg}° 的扇形占整个圆的 {deg}/360 = 1/{n}。'
     do:
       - show: q
       - highlight: q
