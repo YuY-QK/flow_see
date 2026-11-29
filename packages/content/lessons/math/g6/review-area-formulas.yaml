@@ -1,0 +1,195 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: review-area-formulas
+title: 平面图形面积公式的推导关系
+summary: 长方形 → 平行四边形 → 三角形、梯形 → 圆，都是转化成学过的图形
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [总复习, 面积公式, 转化, 推导]
+cover: { text: 转化 }
+related: [rect-area, circle-area, ring-area, area-units]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: n1
+    type: polygon
+    points:
+      - [60, 185]
+      - [170, 185]
+      - [170, 255]
+      - [60, 255]
+    color: blue
+  - id: f1
+    type: label
+    text: 'S = ab'
+    size: 22
+    color: blue
+    at: [115, 290]
+    hidden: true
+  - id: n2
+    type: polygon
+    points:
+      - [245, 255]
+      - [345, 255]
+      - [375, 185]
+      - [275, 185]
+    color: orange
+  - id: f2
+    type: label
+    text: 'S = ah'
+    size: 22
+    color: orange
+    at: [310, 290]
+    hidden: true
+  - id: n3
+    type: polygon
+    points:
+      - [455, 145]
+      - [535, 145]
+      - [505, 85]
+    color: green
+  - id: n3b
+    type: polygon
+    points:
+      - [585, 85]
+      - [505, 85]
+      - [535, 145]
+    color: green
+    dashed: true
+    fill: false
+    hidden: true
+  - id: f3
+    type: label
+    text: 'S = ah ÷ 2'
+    size: 22
+    color: green
+    at: [520, 176]
+    hidden: true
+  - id: n4
+    type: polygon
+    points:
+      - [455, 330]
+      - [535, 330]
+      - [515, 270]
+      - [475, 270]
+    color: purple
+  - id: n4b
+    type: polygon
+    points:
+      - [595, 270]
+      - [515, 270]
+      - [535, 330]
+      - [575, 330]
+    color: purple
+    dashed: true
+    fill: false
+    hidden: true
+  - id: f4
+    type: label
+    text: 'S = (a + b)h ÷ 2'
+    size: 22
+    color: purple
+    at: [525, 360]
+    hidden: true
+  - id: n5
+    type: circle-cut
+    radius: 42
+    parts: 8
+    t: 0
+    at: [695, 220]
+  - id: f5
+    type: label
+    text: 'S = πr[2](sup)'
+    size: 22
+    color: blue
+    at: [695, 290]
+    hidden: true
+  - id: a12
+    type: arrow
+    from: [182, 220]
+    to: [245, 220]
+    draw: 0
+  - id: a23
+    type: arrow
+    from: [380, 195]
+    to: [450, 125]
+    draw: 0
+  - id: a24
+    type: arrow
+    from: [380, 240]
+    to: [450, 295]
+    draw: 0
+  - id: a15line
+    type: path
+    points:
+      - [140, 175]
+      - [140, 52]
+      - [695, 52]
+    width: 4
+    color: ink
+    draw: 0
+  - id: a15
+    type: arrow
+    from: [695, 52]
+    to: [695, 168]
+    draw: 0
+  - id: q
+    type: text
+    text: '这些公式都是把新图形 [转化](blank) 成学过的图形推出来的'
+    size: 24
+    at: [375, 415]
+
+steps:
+  - title: 长方形
+    say: 一切从长方形的面积开始：长 × 宽。
+    do:
+      - highlight: n1
+      - show: f1
+  - title: 平行四边形
+    say: 平行四边形剪拼成长方形：底 × 高。
+    do:
+      - set: { target: a12, draw: 1, duration: 0.8s }
+      - set:
+          target: n2
+          points: [[260, 255], [360, 255], [360, 185], [260, 185]]
+          duration: 0.8s
+      - set:
+          target: n2
+          points: [[245, 255], [345, 255], [375, 185], [275, 185]]
+          duration: 0.6s
+      - show: f2
+  - title: 三角形和梯形
+    say: 两个三角形、两个梯形都能拼成平行四边形，所以要除以 2。
+    do:
+      - set: { target: a23, draw: 1, duration: 0.6s }
+      - set: { target: a24, draw: 1, duration: 0.6s, together: true }
+      - show: [n3b, n4b]
+      - show: [f3, f4]
+  - title: 圆
+    say: 圆切拼成近似长方形：πr²。
+    do:
+      - set: { target: a15line, draw: 1, duration: 0.8s }
+      - set: { target: a15, draw: 1, duration: 0.3s }
+      - set: { target: n5, t: 1, duration: 2s }
+      - show: f5
+  - title: 转化
+    say: 新图形的面积，都是转化成学过的图形推出来的。
+    do:
+      - highlight: q
+      - ask: true
+      - set: { target: q, text: '这些公式都是把新图形 转化 成学过的图形推出来的' }
+    try:
+      task: 这些公式是用什么方法推出来的？
+      choose:
+        answer: 转化
+        options: [测量, 转化, 估计]
+        show: [n2, n5]
+      hints:
+        - 把没学过的变成学过的图形。
+
+keyPoints:
+  - 平行四边形、三角形、梯形、圆的面积公式，都是通过“转化”成已学过的图形推导出来的
+  - 长方形的面积公式 S = ab 是所有多边形和圆面积推导的起点

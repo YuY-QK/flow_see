@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: review-number-system
+title: 数的认识整理
+summary: 自然数、分数、小数、负数都能在数轴上找到位置
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [总复习, 数的认识, 数轴, 整数, 分数, 小数, 负数]
+cover: { text: 数轴 }
+related: [negative-numberline, fraction-intro, decimal-mixed, percent-meaning]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: line
+    type: numberline
+    from: -3
+    to: 3
+    step: 1
+    labelEvery: 1
+    length: 680
+    at: [60, 100]
+  - id: nums
+    type: item-set
+    items:
+      - { label: '5', shape: circle, color: blue, tags: { kind: int } }
+      - { label: '0', shape: circle, color: blue, tags: { kind: int } }
+      - { label: '−2', shape: circle, color: blue, tags: { kind: int } }
+      - { label: '3/4', shape: circle, color: orange, tags: { kind: frac } }
+      - { label: '0.5', shape: circle, color: orange, tags: { kind: frac } }
+      - { label: '25%', shape: circle, color: orange, tags: { kind: frac } }
+    layout: row
+    size: 56
+    gap: 14
+    at: [197, 175]
+  - id: l1
+    type: label
+    text: 整数
+    color: blue
+    at: [220, 288]
+  - id: l2
+    type: label
+    text: 分数（小数、百分数）
+    color: orange
+    at: [560, 288]
+  - id: b1
+    type: shape
+    shape: rect
+    width: 280
+    height: 110
+    fill: false
+    color: blue
+    at: [220, 375]
+  - id: b2
+    type: shape
+    shape: rect
+    width: 280
+    height: 110
+    fill: false
+    color: orange
+    at: [560, 375]
+
+steps:
+  - title: 自然数
+    say: 0、1、2、3……是自然数，在数轴上 0 的右边。
+    do:
+      - set: { target: line, marks: [0, 1, 2, 3] }
+      - highlight: line
+  - title: 分数和小数
+    say: 整数之间还有分数、小数，比如 0.5 在 0 和 1 中间。
+    do:
+      - set: { target: line, marks: [0, 0.5, 1, 2, 3] }
+      - highlight: line
+  - title: 负数
+    say: 0 的左边是负数：−1、−2……
+    do:
+      - set: { target: line, marks: [-2, -1, 0, 0.5, 1, 2, 3] }
+      - highlight: line
+  - title: 分一分
+    say: 把这些数分成整数和分数两类；小数、百分数都可以写成分数。
+    do:
+      - ask: true
+      - move: { target: nums.1, to: b1 }
+      - move: { target: nums.2, to: b1 }
+      - move: { target: nums.3, to: b1 }
+      - move: { target: nums.4, to: b2 }
+      - move: { target: nums.5, to: b2 }
+      - move: { target: nums.6, to: b2 }
+    try:
+      task: 把这些数分成整数和分数两类。
+      sort:
+        from: nums
+        by: kind
+        bins:
+          int: b1
+          frac: b2
+      hints:
+        - 0 和负整数都是整数。
+
+keyPoints:
+  - 自然数、0、负整数统称整数
+  - 分数、小数、百分数可以互相转化
+  - 所有这些数都能在数轴上找到对应的点，右边的数总比左边的大

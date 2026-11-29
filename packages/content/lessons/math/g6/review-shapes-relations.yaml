@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: review-shapes-relations
+title: 图形的特征与关系
+summary: 四边形家族：平行四边形包含长方形，长方形包含正方形；梯形单独一类
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [总复习, 四边形, 图形关系, 分类]
+cover: { text: 四边形家族 }
+related: [rect-area, classify-single, classify-multi]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: r1
+    type: shape
+    shape: rect
+    width: 390
+    height: 290
+    fill: false
+    color: blue
+    at: [245, 190]
+  - id: r2
+    type: shape
+    shape: rect
+    width: 265
+    height: 200
+    fill: false
+    color: orange
+    at: [285, 200]
+  - id: r3
+    type: shape
+    shape: rect
+    width: 140
+    height: 135
+    fill: false
+    color: green
+    at: [330, 212]
+  - id: r4
+    type: shape
+    shape: rect
+    width: 220
+    height: 290
+    fill: false
+    color: purple
+    at: [610, 190]
+  - id: l1
+    type: label
+    text: 平行四边形
+    size: 20
+    color: blue
+    at: [115, 315]
+  - id: l2
+    type: label
+    text: 长方形
+    size: 20
+    color: orange
+    at: [205, 278]
+  - id: l3
+    type: label
+    text: 正方形
+    size: 20
+    color: green
+    at: [330, 260]
+  - id: l4
+    type: label
+    text: 梯形
+    size: 20
+    color: purple
+    at: [610, 315]
+  - id: items
+    type: item-set
+    items:
+      - { asset: para-a, tags: { kind: para } }
+      - { asset: rect, tags: { kind: rect } }
+      - { asset: square, tags: { kind: square } }
+      - { asset: trap-a, tags: { kind: trap } }
+    layout: row
+    size: 64
+    gap: 24
+    at: [236, 368]
+
+steps:
+  - title: 家族图
+    say: 正方形是特殊的长方形，长方形是特殊的平行四边形。
+    do:
+      - highlight: r1
+      - highlight: r2
+      - highlight: r3
+  - title: 梯形
+    say: 梯形只有一组对边平行，不在平行四边形里面。
+    do:
+      - highlight: r4
+  - title: 放一放
+    say: 把每个图形放到它最小的那个框里。
+    do:
+      - ask: true
+      - move: { target: items.1, to: r1 }
+      - move: { target: items.2, to: r2 }
+      - move: { target: items.3, to: r3 }
+      - move: { target: items.4, to: r4 }
+    try:
+      task: 把每个图形放进最小的、能包住它的框里。
+      sort:
+        from: items
+        by: kind
+        bins:
+          para: r1
+          rect: r2
+          square: r3
+          trap: r4
+      hints:
+        - 正方形放最里面的框。
+
+keyPoints:
+  - 长方形和正方形都是特殊的平行四边形，正方形又是特殊的长方形
+  - 梯形只有一组对边平行，不是平行四边形

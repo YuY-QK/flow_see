@@ -71,14 +71,14 @@ units:
     domain: number
     lessons:
       - inverse-proportion
-      - { id: map-scale, title: 比例尺 }
+      - map-scale
       - proportion-solve
   - id: position-distance
     title: 位置与方向（二）
     term: 2
     domain: geometry
     lessons:
-      - { id: direction-distance, title: 用方向和距离确定位置 }
+      - direction-distance
   - id: cylinder-cone
     title: 圆柱与圆锥
     term: 2
@@ -93,16 +93,16 @@ units:
     term: 2
     domain: number
     lessons:
-      - { id: review-number-system, title: 数的认识整理 }
-      - { id: review-operations, title: 四则运算的意义与关系 }
-      - { id: review-ratio-family, title: 比、分数、除法、百分数的关系 }
-      - { id: review-word-problems, title: 典型问题的线段图 }
+      - review-number-system
+      - review-operations
+      - review-ratio-family
+      - review-word-problems
   - id: review-geometry
     title: 总复习·图形与几何
     term: 2
     domain: geometry
     lessons:
-      - { id: review-area-formulas, title: 平面图形面积公式的推导关系 }
-      - { id: review-volume-formulas, title: 立体图形体积公式的统一 }
-      - { id: review-measure-units, title: 计量单位整理 }
-      - { id: review-shapes-relations, title: 图形的特征与关系 }
+      - review-area-formulas
+      - review-volume-formulas
+      - review-measure-units
+      - review-shapes-relations

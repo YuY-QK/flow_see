@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: review-word-problems
+title: 典型问题的线段图
+summary: 倍、分数、百分数、工程、相遇问题都能画成线段图，找单位“1”、找对应量
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [总复习, 解决问题, 线段图, 单位1]
+cover: { text: 线段图 }
+related: [div-word, division-two-meanings, fraction-unit-one, mult-meaning]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: a
+    type: tape-diagram
+    lens: [[2], [2, 2, 2]]
+    rowLabels: [一份, 三倍]
+    unit: 52
+    rowGap: 44
+    at: [160, 42]
+  - id: b
+    type: tape-diagram
+    lens: [[5], [3]]
+    ticks: [5, 3]
+    segColors: [[blue], [orange]]
+    rowLabels: ['单位“1”', '3/5']
+    unit: 52
+    rowGap: 44
+    at: [160, 144]
+  - id: c
+    type: track
+    length: 440
+    distance: 600
+    movers:
+      - { from: 0, speed: 60, asset: boy }
+      - { from: 1, speed: 40, asset: girl }
+    t: 0
+    at: [180, 270]
+  - id: q
+    type: text
+    text: '分数问题先找 [单位“1”](blank)'
+    size: 26
+    at: [400, 418]
+
+steps:
+  - title: 倍
+    say: 倍的问题：先画一份，再画几个一份。
+    do:
+      - highlight: a
+  - title: 分数
+    say: 分数问题：先画单位“1”，再平均分、取几份。
+    do:
+      - highlight: b
+  - title: 行程
+    say: 相遇问题：两人合起来走的就是全程。
+    do:
+      - set: { target: c, t: 6, duration: 3s, ease: linear }
+  - title: 关键
+    say: 解分数、百分数问题，关键是找准单位“1”。
+    do:
+      - set: { target: b, rowLabels: ['[单位“1”](blank)', '3/5'], duration: 0s }
+      - highlight: [b, q]
+      - ask: true
+      - set: { target: b, rowLabels: ['单位“1”', '3/5'], duration: 0s }
+      - set: { target: q, text: '分数问题先找 单位“1”', together: true }
+    try:
+      task: 分数问题要先找什么？
+      choose:
+        answer: 单位“1”
+        options: [单位“1”, 最大的数, 问题里的数]
+        show: [b]
+      hints:
+        - 平均分的对象就是它。
+
+keyPoints:
+  - 画线段图能把数量关系看清楚
+  - 倍的问题找“一份”，分数、百分数问题找单位“1”
+  - 行程问题看路程、速度、时间的关系
