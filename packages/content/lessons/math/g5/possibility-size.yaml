@@ -12,16 +12,27 @@ related: [possibility-certain, fair-game]
 template: scene
 stage: { width: 800, height: 450 }
 
-params: {}
+params:
+  r: 5
+  y: 1
+  seed: 1
+  cr: 17
+  cy: 3
+
+presets:
+  - { label: '红 5 份、黄 1 份', params: { r: 5, y: 1, seed: 1, cr: 17, cy: 3 } }
+  - { label: '红 4 份、黄 2 份', params: { r: 4, y: 2, seed: 2, cr: 13, cy: 7 } }
+  - { label: '红 3 份、黄 3 份', params: { r: 3, y: 3, seed: 2, cr: 10, cy: 10 } }
+  - { label: '红 2 份、黄 4 份', params: { r: 2, y: 4, seed: 1, cr: 6, cy: 14 } }
 
 objects:
   - id: sp
     type: chance
     kind: spinner
     items:
-      - { color: red, count: 5 }
-      - { color: yellow, count: 1 }
-    results: [red, red, yellow, red, red, red, red, yellow, red, red, red, red, red, red, yellow, red, red, red, red, red]
+      - { color: red, count: '{r}' }
+      - { color: yellow, count: '{y}' }
+    seed: '{seed}'
     draw: 0
     tally: true
     at: [170, 225]
@@ -40,17 +51,17 @@ objects:
 
 steps:
   - title: 转盘
-    say: 红色占 5 份，黄色占 1 份。
+    say: '红色占 {r} 份，黄色占 {y} 份。'
     do:
       - highlight: sp
   - title: 猜一猜
-    say: 指针停在红色的可能性大。
+    say: '{sel(r > y, "指针停在红色的可能性大。", sel(r < y, "指针停在黄色的可能性大。", "红色黄色一样多，可能性一样大。"))}'
     do:
       - ask: true
     try:
       task: 停在哪种颜色的可能性大？
       choose:
-        answer: 红色
+        answer: '{sel(r > y, "红色", sel(r < y, "黄色", "一样大"))}'
         options: [红色, 黄色, 一样大]
       hints:
         - 看哪种颜色占的地方大。
@@ -58,9 +69,9 @@ steps:
     say: 转 20 次，记下结果。
     do:
       - set: { target: sp, draw: 20, duration: 6s, ease: linear }
-      - set: { target: ch, values: [17, 3], duration: 6s, ease: linear, together: true }
+      - set: { target: ch, values: ['{cr}', '{cy}'], duration: 6s, ease: linear, together: true }
   - title: 结果
-    say: 停在红色的次数多，但每一次停在哪里是不确定的。
+    say: '红色 {cr} 次、黄色 {cy} 次，但每一次停在哪里是不确定的。'
     do:
       - highlight: ch
 

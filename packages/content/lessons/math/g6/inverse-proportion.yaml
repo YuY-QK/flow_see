@@ -13,21 +13,40 @@ recommended: true
 template: scene
 stage: { width: 800, height: 450 }
 
-params: {}
+params:
+  P: 24
+  top: 14
+  l1: 12
+  l2: 8
+  l3: 6
+  l4: 4
+  l5: 3
+  l6: 2
+  w1: 2
+  w2: 3
+  w3: 4
+  w4: 6
+  w5: 8
+  w6: 12
+
+presets:
+  - { label: '面积 24', params: { P: 24, top: 14, l1: 12, l2: 8, l3: 6, l4: 4, l5: 3, l6: 2, w1: 2, w2: 3, w3: 4, w4: 6, w5: 8, w6: 12 } }
+  - { label: '面积 12', params: { P: 12, top: 14, l1: 12, l2: 6, l3: 4, l4: 3, l5: 2, l6: 1, w1: 1, w2: 2, w3: 3, w4: 4, w5: 6, w6: 12 } }
+  - { label: '面积 30', params: { P: 30, top: 16, l1: 15, l2: 10, l3: 6, l4: 5, l5: 3, l6: 2, w1: 2, w2: 3, w3: 5, w4: 6, w5: 10, w6: 15 } }
 
 objects:
   - id: rect
     type: grid
-    rows: 2
-    cols: 12
+    rows: '{w1}'
+    cols: '{l1}'
     cell: 20
-    filled: 24
+    filled: '{P}'
     at: [60, 60]
   - id: tbl
     type: table
     rows:
-      - [长, 12, 8, 6, 4, 3, 2]
-      - [宽, 2, 3, 4, 6, 8, 12]
+      - [长, '{l1}', '{l2}', '{l3}', '{l4}', '{l5}', '{l6}']
+      - [宽, '{w1}', '{w2}', '{w3}', '{w4}', '{w5}', '{w6}']
     headerCol: true
     colWidth: 56
     size: 20
@@ -35,10 +54,10 @@ objects:
   - id: ch
     type: chart
     kind: xy
-    xs: [2, 3, 4, 6, 8, 12]
-    values: [12, 8, 6, 4, 3, 2]
+    xs: ['{l6}', '{l5}', '{l4}', '{l3}', '{l2}', '{l1}']
+    values: ['{w6}', '{w5}', '{w4}', '{w3}', '{w2}', '{w1}']
     unit: 2
-    max: 14
+    max: '{top}'
     axisNames: [长, 宽]
     line: true
     width: 300
@@ -47,24 +66,24 @@ objects:
     at: [420, 412]
   - id: prod
     type: text
-    text: 长 × 宽 = 24（一定）
+    text: '长 × 宽 = {P}（一定）'
     size: 26
     at: [200, 300]
     hidden: true
 
 steps:
   - title: 面积不变
-    say: 用 24 个小方格拼长方形，面积都是 24。
+    say: '用 {P} 个小方格拼长方形，面积都是 {P}。'
     do:
       - highlight: rect
   - title: 长变宽也变
     say: 长变短，宽就变长。
     do:
-      - set: { target: rect, rows: 3, cols: 8, duration: 0.6s }
-      - set: { target: rect, rows: 4, cols: 6, duration: 0.6s }
-      - set: { target: rect, rows: 6, cols: 4, duration: 0.6s }
+      - set: { target: rect, rows: '{w2}', cols: '{l2}', duration: 0.6s }
+      - set: { target: rect, rows: '{w3}', cols: '{l3}', duration: 0.6s }
+      - set: { target: rect, rows: '{w4}', cols: '{l4}', duration: 0.6s }
   - title: 积一定
-    say: 长 × 宽总是 24，积一定。
+    say: '长 × 宽总是 {P}，积一定。'
     do:
       - show: prod
       - highlight: tbl
@@ -78,7 +97,7 @@ steps:
         answer: 成反比例
         options: [成正比例, 成反比例, 不成比例]
       hints:
-        - 长和宽的乘积总是 24，是一定的。
+        - '长和宽的乘积总是 {P}，是一定的。'
   - title: 图像
     say: 描点连线，是一条曲线，不过原点。
     do:
