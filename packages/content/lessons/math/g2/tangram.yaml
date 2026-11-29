@@ -12,6 +12,25 @@ related: [shapes-compose]
 template: scene
 stage: { width: 800, height: 450 }
 
+params:
+  g: 1
+  rot: 90
+  tx: 610
+  ty: 200
+  q1x: 580
+  q1y: 140
+  q2x: 640
+  q2y: 200
+  q3x: 580
+  q3y: 260
+  q4x: 520
+  q4y: 200
+
+presets:
+  - { label: '拼正方形', params: { g: 1, rot: 90, tx: 610, ty: 200, q1x: 580, q1y: 140, q2x: 640, q2y: 200, q3x: 580, q3y: 260, q4x: 520, q4y: 200 } }
+  - { label: '拼三角形', params: { g: 2, rot: 0, tx: 520, ty: 230, q1x: 580, q1y: 140, q2x: 580, q2y: 260, q3x: 460, q3y: 260, q4x: 520, q4y: 200 } }
+  - { label: '拼平行四边形', params: { g: 3, rot: 90, tx: 550, ty: 140, q1x: 520, q1y: 80, q2x: 580, q2y: 140, q3x: 580, q3y: 260, q4x: 520, q4y: 200 } }
+
 objects:
   - id: big1
     type: polygon
@@ -43,7 +62,7 @@ objects:
     color: pink
   - id: goal
     type: polygon
-    points: [[580, 140], [640, 200], [580, 260], [520, 200]]
+    points: [['{q1x}', '{q1y}'], ['{q2x}', '{q2y}'], ['{q3x}', '{q3y}'], ['{q4x}', '{q4y}']]
     dashed: true
     fill: false
     hidden: true
@@ -70,22 +89,22 @@ steps:
       - set: { target: small2, points: [[160, 300], [220, 240], [280, 300]], together: true, duration: 0.8s }
       - set: { target: para, points: [[80, 370], [140, 310], [260, 310], [200, 370]], together: true, duration: 0.8s }
   - title: 两个小三角形
-    say: 两个小三角形，能拼成一个正方形。
+    say: '两个小三角形，能拼成一个{sel(g == 1, "正方形", sel(g == 2, "三角形", "平行四边形"))}。'
     do:
       - show: goal
       - set: { target: small1, points: [[520, 200], [580, 140], [580, 260]], duration: 0.8s }
       - ask: true
-      - rotate: { target: small2, by: 90, around: [220, 270] }
-      - move: { target: small2, by: [390, -70] }
+      - rotate: { target: small2, by: '{rot}' }
+      - move: { target: small2, to: ['{tx}', '{ty}'] }
     try:
-      task: 把紫色小三角形拼进来，拼成正方形。
+      task: '把紫色小三角形拼进来，拼成{sel(g == 1, "正方形", sel(g == 2, "三角形", "平行四边形"))}。'
       place:
         target: small2
-        to: [610, 200]
-        rotate: 90
+        to: ['{tx}', '{ty}']
+        rotate: '{rot}'
         showGoal: true
       hints:
-        - 转一转，斜边贴着斜边。
+        - '{sel(g == 1, "转一转，斜边贴着斜边。", "转一转，直角边贴着直角边。")}'
   - title: 小的拼出大的
     say: 两个小三角形也能拼成中三角形那么大。
     do:
