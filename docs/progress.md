@@ -31,9 +31,9 @@
 
 ## 计划与检查点
 
-- 3.1 批次完成后的检查点验证（让孩子实际体验一周，收集新动手方式与讲解深度反馈）尚未记录结果，建议在上线 3.3–3.8 后一并进行。
-- 仍不能“换题”的知识点（“自己做”只有一道固定题），需要重新设计画面才能参数化，留作后续：`gcf`（韦恩图里因数个数随数变化）、`axis-symmetry`、`rotation-intro`、`route-description`、`tangram`、`cuboid-net`、`observe-reconstruct`（需要多套图形）、`possibility-size`（结果序列与统计图需一致）、`inverse-proportion`（提问答案与数值无关，换数意义不大）。
+- 检查点：3.3–3.8 上线后让孩子实际体验一周，收集动手方式与讲解深度反馈（3.1 后的检查点也一并补上）。
+- “自己做”能换题：27 个原先只有固定一道题的知识点已全部参数化并配 2–4 组预设（2026-11-29 补完最后 9 个：`gcf`、`axis-symmetry`、`rotation-intro`、`route-description`、`tangram`、`cuboid-net`、`observe-reconstruct`、`possibility-size`、`inverse-proportion`，逐组预设截图核对）。
 
 ## 待办
 
-- 维护人确认后把 `develop` 合并到 `main`，上线 3.3–3.8 批次。
+- 3.3–3.8 批次已于 2026-11-29 合并到 `main` 上线；下一步是孩子试用和反馈。
