@@ -61,9 +61,9 @@ objects:
   - id: n
     type: direction
     mode: compass
-    radius: 56
+    radius: 40
     showPointer: false
-    at: [710, 120]
+    at: [708, 118]
 
 steps:
   - title: 上学的路
@@ -71,7 +71,6 @@ steps:
     do:
       - highlight: home
       - highlight: school
-      - highlight: n
   - title: 第一段
     say: 从家向东走 200 米到商店。
     do:
