@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: ratio-meaning
+title: 比的意义
+summary: 两个数相除又叫两个数的比；比的后项不能是 0
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [比, 比值, 前项, 后项]
+cover: { step: 2, text: '3:5' }
+related: [ratio-simplify, fraction-and-division]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  a: 3
+  b: 5
+
+derived:
+  g: gcd(a, b)
+  sa: a / g
+  sb: b / g
+
+explore:
+  - { param: a, control: slider, label: 果汁几杯, min: 1, max: 5 }
+  - { param: b, control: slider, label: 水几杯, min: 1, max: 8 }
+
+objects:
+  - id: jl
+    type: label
+    text: 果汁
+    at: [70, 88]
+  - id: juice
+    type: counters
+    count: '{a}'
+    layout: row
+    shape: square
+    size: 32
+    color: orange
+    at: [130, 72]
+  - id: wl
+    type: label
+    text: 水
+    at: [70, 158]
+  - id: water
+    type: counters
+    count: '{b}'
+    layout: row
+    shape: square
+    size: 32
+    color: blue
+    at: [130, 142]
+  - id: r
+    type: text
+    text: '果汁 : 水 = [{a} : {b}](blank)'
+    size: 32
+    at: [590, 120]
+  - id: tbl
+    type: table
+    rows:
+      - [比, 前项, ':', 后项, 比值]
+      - [除法, 被除数, '÷', 除数, 商]
+      - [分数, 分子, '—', 分母, 分数值]
+    colWidth: 104
+    rowHeight: 44
+    size: 20
+    at: [140, 235]
+
+steps:
+  - title: 调果汁
+    say: '{a} 杯果汁兑 {b} 杯水。'
+    do:
+      - highlight: juice
+      - highlight: water
+  - title: 比
+    say: '果汁和水的杯数比是 {a} 比 {b}，写作 {a} : {b}。'
+    do:
+      - ask: true
+      - set: { target: r, text: '果汁 : 水 = [{a}](@juice) : [{b}](@water)' }
+    try:
+      task: 果汁和水的比是多少？
+      choose:
+        answer: '{a} : {b}'
+        options: ['{a} : {b}', '{b} : {a}', '{a} : {a + b}']
+        show: [juice, water]
+      hints:
+        - 前项是果汁 {a} 杯，后项是水 {b} 杯。
+  - title: 比值
+    say: '前项除以后项的商叫比值，{a} : {b} 的比值是 {mixed(sa, sb)}。'
+    do:
+      - highlight: r
+  - title: 和除法、分数的关系
+    say: 比的前项像被除数、分子，后项像除数、分母；所以后项不能是 0。
+    do:
+      - highlight: tbl
+
+keyPoints:
+  - 两个数相除又叫作两个数的比；比的前项除以后项所得的商叫比值
+  - 比的后项不能是 0

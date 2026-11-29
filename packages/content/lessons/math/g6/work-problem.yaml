@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: work-problem
+title: 工程问题
+summary: 把工作总量看作单位“1”，工作效率是每天完成几分之一；合做的天数 = 1 ÷ 效率和
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [工程问题, 工作效率, 单位1, 线段图]
+cover: { step: 4, text: '1÷(1/10+1/15)' }
+related: [fraction-add-sub-diff, meeting-problem]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  p: 10
+  q: 15
+
+derived:
+  days: p * q / (p + q)
+  parts: lcm(p, q)
+  unitPx: 600 / parts
+
+presets:
+  - { label: '10 天与 15 天', params: { p: 10, q: 15 } }
+  - { label: '12 天与 6 天', params: { p: 12, q: 6 } }
+  - { label: '20 天与 30 天', params: { p: 20, q: 30 } }
+
+objects:
+  - id: road
+    type: tape-diagram
+    lens: [['{parts}']]
+    ticks: ['{parts}']
+    rowLabels: [一条路]
+    braces:
+      - { row: 1, from: 1, to: 1, label: '单位“1”', side: top }
+    fill: 0
+    unit: '{unitPx}'
+    at: [120, 115]
+  - id: ea
+    type: text
+    text: '甲每天修 [1/{p}](frac)'
+    size: 26
+    color: blue
+    at: [250, 200]
+  - id: eb
+    type: text
+    text: '乙每天修 [1/{q}](frac)'
+    size: 26
+    color: orange
+    at: [550, 200]
+  - id: sum
+    type: text
+    text: '合修每天 [1/{p}](frac) + [1/{q}](frac) = [1/{days}](frac)'
+    size: 28
+    at: [400, 265]
+    hidden: true
+  - id: eq
+    type: text
+    text: '1 ÷ [1/{days}](frac) = [{days} 天](blank)'
+    size: 30
+    at: [400, 335]
+
+steps:
+  - title: 读题
+    say: 一条路，甲队单独修 {p} 天修完，乙队单独修 {q} 天修完，两队合修几天修完？
+    do:
+      - highlight: road
+  - title: 看作单位“1”
+    say: 不知道路有多长，把整条路看作单位“1”。
+    do:
+      - highlight: road.brace.1
+  - title: 每天修多少
+    say: 甲每天修 1/{p}，乙每天修 1/{q}。
+    do:
+      - highlight: ea
+      - highlight: eb
+  - title: 合修
+    say: 合修每天修 1/{p} + 1/{q} = 1/{days}。
+    do:
+      - show: sum
+      - repeat: '{days}'
+        do:
+          - set: { target: road, fill: '{i / days}', duration: 0.4s }
+  - title: 几天修完
+    say: 1 ÷ 1/{days} = {days} 天。
+    do:
+      - ask: true
+      - set: { target: eq, text: '1 ÷ [1/{days}](frac) = {days} 天' }
+    try:
+      task: 合修几天修完？
+      choose:
+        answer: '{days} 天'
+        options: ['{days} 天', '{days + 2} 天', '{p + q} 天']
+        show: [road, sum]
+      hints:
+        - 每天修 1/{days}，几天修满？
+
+keyPoints:
+  - 工程问题中，通常把工作总量看作单位“1”，工作效率 = 1 ÷ 工作时间
+  - 合作时间 = 工作总量 ÷ 工作效率和，即 1 ÷ 效率和

@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: fraction-more-less
+title: 比一个数多（少）几分之几
+summary: 比单位“1”多几分之几，就是单位“1”的 (1 + 几分之几)
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [分数应用, 多几分之几, 少几分之几, 线段图]
+cover: { step: 3, text: '×(1+1/4)' }
+related: [fraction-word-mult, percent-apply]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  w: 40
+  n: 1
+  d: 4
+
+derived:
+  sumN: d + n
+  r: w * sumN / d
+
+presets:
+  - { label: '40 多 1/4', params: { w: 40, n: 1, d: 4 } }
+  - { label: '30 多 2/5', params: { w: 30, n: 2, d: 5 } }
+  - { label: '60 多 1/3', params: { w: 60, n: 1, d: 3 } }
+
+objects:
+  - id: t
+    type: tape-diagram
+    lens:
+      - ['{d}']
+      - ['{d}', '{n}']
+    segColors:
+      - [blue]
+      - [blue, orange]
+    segLabels:
+      - ['{w} 棵']
+      - ['', '']
+    ticks: ['{d}', '{sumN}']
+    rowLabels: [去年, 今年]
+    braces:
+      - { row: 2, from: 1, to: 2, label: '?', side: bottom }
+    unit: 70
+    at: [140, 100]
+  - id: s1
+    type: text
+    text: '今年是去年的 1 + [{n}/{d}](frac) = [{sumN}/{d}](frac)'
+    size: 28
+    at: [400, 265]
+    hidden: true
+  - id: eq
+    type: text
+    text: '{w} × (1 + [{n}/{d}](frac)) = [{r}](blank)（棵）'
+    size: 30
+    at: [400, 335]
+
+steps:
+  - title: 读题
+    say: 去年种 {w} 棵，今年比去年多 {n}/{d}，今年种多少棵？
+    do:
+      - highlight: t
+  - title: 多出的一段
+    say: 去年是单位“1”，今年比它多出 {n}/{d}。
+    do:
+      - highlight: t.seg.2.2
+  - title: 今年是去年的几分之几
+    say: 今年是去年的 1 + {n}/{d} = {sumN}/{d}。
+    do:
+      - show: s1
+      - highlight: s1
+  - title: 列式
+    say: '{w} × {sumN}/{d} = {r}。'
+    do:
+      - ask: true
+      - set: { target: eq, text: '{w} × (1 + [{n}/{d}](frac)) = {r}（棵）' }
+    try:
+      task: 今年种多少棵？
+      choose:
+        answer: '{r}'
+        min: 10
+        max: 100
+        show: [t.row.2]
+      hints:
+        - 先算 1 + {n}/{d} = {sumN}/{d}，再乘 {w}。
+
+keyPoints:
+  - 比一个数多几分之几，可以先求多的部分再相加，也可以用这个数 × (1 + 几分之几)
+  - 比一个数少几分之几，可以用这个数 × (1 − 几分之几)

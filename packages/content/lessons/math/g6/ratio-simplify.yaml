@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: ratio-simplify
+title: 比的基本性质、化简与按比分配
+summary: 比的前项和后项同时乘或除以相同的数（0 除外），比值不变；按比分配先求总份数
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [比的基本性质, 化简比, 按比分配, 比]
+cover: { step: 2, text: '4:6=2:3' }
+related: [ratio-meaning, fraction-basic-property]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  a: 2
+  b: 3
+  t: 40
+
+derived:
+  s: a + b
+  one: t / s
+  partA: one * a
+  partB: one * b
+
+presets:
+  - { label: '2:3 分 40 个', params: { a: 2, b: 3, t: 40 } }
+  - { label: '3:5 分 48 个', params: { a: 3, b: 5, t: 48 } }
+  - { label: '2:5 分 42 个', params: { a: 2, b: 5, t: 42 } }
+
+objects:
+  - id: g1
+    type: counters
+    count: '{2 * a}'
+    layout: row
+    shape: square
+    size: 32
+    color: orange
+    at: [60, 65]
+  - id: g2
+    type: counters
+    count: '{2 * b}'
+    layout: row
+    shape: square
+    size: 32
+    color: blue
+    at: [60, 115]
+  - id: r
+    type: text
+    text: '{2 * a} : {2 * b} = [{a} : {b}](blank)'
+    size: 32
+    at: [580, 100]
+  - id: tp
+    type: tape-diagram
+    lens: [['{a}', '{b}']]
+    segColors: [[orange, blue]]
+    segLabels: [[甲, 乙]]
+    labelPos: inside
+    ticks: ['{s}']
+    braces:
+      - { row: 1, from: 1, to: 2, label: '{t} 个', side: top }
+    unit: '{480 / s}'
+    at: [160, 270]
+    hidden: true
+  - id: split
+    type: text
+    text: '{t} ÷ {s} = {one}，甲：[{partA}](blank) 个'
+    size: 28
+    at: [400, 380]
+    hidden: true
+
+steps:
+  - title: 两份果汁
+    say: '调两份一样的果汁，是 {2 * a} : {2 * b}，味道和 {a} : {b} 一样。'
+    do:
+      - highlight: g1
+      - highlight: { target: g2, together: true }
+  - title: 基本性质
+    say: 前项和后项同时除以 2，比值不变。
+    do:
+      - ask: true
+      - set: { target: r, text: '{2 * a} : {2 * b} = {a} : {b}' }
+    try:
+      task: 化成最简整数比是多少？
+      choose:
+        answer: '{a} : {b}'
+        options: ['{a} : {b}', '{2 * a} : {b}', '{a} : {2 * b}']
+        show: [g1, g2]
+      hints:
+        - 前项和后项同时除以最大公因数 2。
+  - title: 按比分配
+    say: '{t} 个苹果按 {a} : {b} 分给甲、乙，一共 {s} 份。'
+    do:
+      - show: tp
+      - highlight: tp
+  - title: 每份几个
+    say: 1 份是 {t} ÷ {s} = {one} 个，甲得 {a} 份。
+    do:
+      - show: split
+      - ask: true
+      - set: { target: split, text: '{t} ÷ {s} = {one}，甲 {partA} 个，乙 {partB} 个' }
+    try:
+      task: 甲分到几个？
+      choose:
+        answer: '{partA}'
+        min: 1
+        max: 40
+        show: [tp.seg.1.1]
+      hints:
+        - 1 份是 {one} 个，甲占 {a} 份。
+
+keyPoints:
+  - 比的前项和后项同时乘或者除以相同的数（0 除外），比值不变
+  - 按比分配：先求总份数，再求一份是多少，最后求各部分数量

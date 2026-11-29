@@ -9,23 +9,23 @@ units:
     term: 1
     domain: number
     lessons:
-      - { id: fraction-word-mult, title: 求一个数的几分之几是多少 }
-      - { id: fraction-word-div, title: 已知一个数的几分之几是多少，求这个数 }
-      - { id: fraction-more-less, title: 比一个数多（少）几分之几 }
-      - { id: work-problem, title: 工程问题 }
+      - fraction-word-mult
+      - fraction-word-div
+      - fraction-more-less
+      - work-problem
   - id: ratio
     title: 比
     term: 1
     domain: number
     lessons:
-      - { id: ratio-meaning, title: 比的意义 }
-      - { id: ratio-simplify, title: 比的基本性质、化简与按比分配 }
+      - ratio-meaning
+      - ratio-simplify
   - id: proportion-1
     title: 比例与正比例
     term: 1
     domain: number
     lessons:
-      - { id: proportion-meaning, title: 比例的意义和基本性质 }
+      - proportion-meaning
       - direct-proportion
   - id: percent
     title: 百分数
@@ -33,8 +33,8 @@ units:
     domain: number
     lessons:
       - percent-meaning
-      - { id: percent-convert, title: 百分数与分数、小数的互化 }
-      - { id: percent-apply, title: 百分数的简单应用 }
+      - percent-convert
+      - percent-apply
   - id: position-pairs
     title: 位置
     term: 1
@@ -72,7 +72,7 @@ units:
     lessons:
       - inverse-proportion
       - { id: map-scale, title: 比例尺 }
-      - { id: proportion-solve, title: 用正、反比例解决问题 }
+      - proportion-solve
   - id: position-distance
     title: 位置与方向（二）
     term: 2

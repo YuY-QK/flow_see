@@ -10,137 +10,137 @@
 
 ### `fraction-word-mult` 求一个数的几分之几是多少
 - 位置：六上 · `fraction-apply` · 3.6 · tape-diagram
-- 元信息：summary：找准单位“1”，把它平均分，取几份，用乘法；tags [分数乘法应用, 单位1, 线段图]；cover “40×3/5”；related [fraction-times, fraction-word-div]；recommended
+- 元信息：summary：找准单位“1”，把它平均分，取几份，用乘法；tags [分数乘法应用, 单位1, 线段图, 求一个数的几分之几是多少]；cover “40×3/5”；related [fraction-times, fraction-word-div]；recommended
 - 舞台：800 × 420；params `w: 40`、`n: 3`、`d: 5`；derived `r: w * n / d`；presets：`{40, 3, 5}`、`{36, 3, 4}`、`{48, 5, 6}`（题：一本书 w 页，已经看了它的 n/d，看了多少页？）
 - 零件：
   - `t` = tape-diagram，lens [[`{d}`]]，segLabels [['']]，ticks [`{d}`]，rowLabels [全书]，braces [{ row: 1, from: 1, to: 1, label: '{w} 页', side: top }]，unit 80，at [140, 120]
-  - `part` = tape-diagram，lens [[`{n}`]]，segColors [[orange]]，unit 80，at [140, 150]，hidden（已看的部分，画在全书线段正下方）
-  - `q` = text，`'看了多少页？'`，size 26，at [400, 230]
-  - `eq` = text，`'{w} × [{n}/{d}](frac) = [{r}](blank)（页）'`，size 32，at [400, 300]
+  - `part` = tape-diagram，lens [[`{n}`]]，segColors [[orange]]，ticks [`{n}`]，rowLabels [已看]，unit 80，at [140, 165]，hidden（已看的部分，画在全书线段正下方）
+  - `q` = text，`'看了多少页？'`，size 26，at [400, 240]
+  - `eq` = text，`'{w} × [{n}/{d}](frac) = [{r}](blank)（页）'`，size 32，at [400, 310]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 读题 | 一本书 {w} 页，已经看了它的 {n}/{d}，看了多少页？ | 高亮 t | — |
 | 2 | 单位“1” | “它的 {n}/{d}”，是全书的 {n}/{d}，全书是单位“1”。 | 高亮 t.row.1 ‖ — | choose 答案 全书的页数（选项 全书的页数、看了的页数）“这道题把谁看作单位“1”？”；提示：是谁的 {n}/{d}？ |
-| 3 | 平均分 | 把全书平均分成 {d} 份，看了其中 {n} 份。 | 显示 part | — |
+| 3 | 平均分 | 把全书平均分成 {d} 份，看了其中 {n} 份。 | 显示 part；高亮 part | — |
 | 4 | 列式 | 求 {w} 的 {n}/{d} 是多少，用乘法。 | ‖ eq.text → `'{w} × [{n}/{d}](frac) = {r}（页）'` | choose 答案 {r}（min 1，max 60）“看了多少页？” |
 
-- 要点：求一个数的几分之几是多少，用乘法；关键是找准单位“1”：“谁的几分之几”，谁就是单位“1”
+- 要点：求一个数的几分之几是多少，用乘法计算；关键是找准单位“1”：“谁的几分之几”，谁就是单位“1”
 
 ### `fraction-word-div` 已知一个数的几分之几是多少，求这个数
 - 位置：六上 · `fraction-apply` · 3.6 · tape-diagram
 - 元信息：summary：单位“1”不知道时，用除法（或列方程）：已知量 ÷ 对应分率；tags [分数除法应用, 单位1, 线段图, 方程]；cover “24÷3/5”；related [fraction-word-mult, fraction-divide]；recommended
-- 舞台：800 × 420；params `r: 24`、`n: 3`、`d: 5`；derived `w: r / n * d`；presets：`{24, 3, 5}`、`{27, 3, 4}`、`{40, 5, 6}`（题：看了 r 页，正好是全书的 n/d，全书多少页？）
+- 舞台：800 × 420；params `r: 24`、`n: 3`、`d: 5`；derived `onePart: r / n`、`w: onePart * d`；presets：`{24, 3, 5}`、`{27, 3, 4}`、`{40, 5, 6}`（题：看了 r 页，正好是全书的 n/d，全书多少页？）
 - 零件：
-  - `t` = tape-diagram，lens [[`{d}`]]，ticks [`{d}`]，rowLabels [全书]，braces [{ row: 1, from: 1, to: 1, label: '?', side: top }]，unit 80，at [140, 120]
-  - `part` = tape-diagram，lens [[`{n}`]]，segColors [[orange]]，segLabels [[`'{r} 页'`]]，unit 80，at [140, 150]
-  - `one` = text，`'1 份：{r} ÷ {n} = [{r / n}](blank)（页）'`，size 28，at [400, 240]
-  - `eq` = text，`'{r} ÷ [{n}/{d}](frac) = [{w}](blank)（页）'`，size 32，at [400, 310]，hidden
+  - `t` = tape-diagram，lens [[`{d}`]]，ticks [`{d}`]，rowLabels [全书]，braces [{ row: 1, from: 1, to: 1, label: '?', side: top }]，unit 80，at [140, 115]
+  - `part` = tape-diagram，lens [[`{n}`]]，segColors [[orange]]，ticks [`{n}`]，rowLabels [已看]，braces [{ row: 1, from: 1, to: 1, label: '{r} 页', side: bottom }]，unit 80，at [140, 155]
+  - `one` = text，`'1 份：{r} ÷ {n} = [{onePart}](blank)（页）'`，size 28，at [400, 260]
+  - `eq` = text，`'{r} ÷ [{n}/{d}](frac) = [{w}](blank)（页）'`，size 32，at [400, 330]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 读题 | 看了 {r} 页，正好是全书的 {n}/{d}，全书多少页？ | 高亮 t ＋ 高亮 part | — |
 | 2 | 单位“1”未知 | 全书是单位“1”，这回它是要求的。 | 高亮 t.brace.1 | — |
-| 3 | 先求 1 份 | {n} 份是 {r} 页，1 份是 {r} ÷ {n} = {r / n} 页。 | ‖ one.text → `'1 份：{r} ÷ {n} = {r / n}（页）'` | choose 答案 {r / n}（min 1，max 20）“1 份是多少页？” |
-| 4 | 再求全书 | 全书 {d} 份，{r / n} × {d} = {w} 页；合起来就是 {r} ÷ {n}/{d}。 | 显示 eq ‖ eq.text → `'{r} ÷ [{n}/{d}](frac) = {w}（页）'` | choose 答案 {w}（min 10，max 80） |
+| 3 | 先求 1 份 | {n} 份是 {r} 页，1 份是 {r} ÷ {n} = {onePart} 页。 | ‖ one.text → `'1 份：{r} ÷ {n} = {onePart}（页）'` | choose 答案 {onePart}（min 1，max 20）“1 份是多少页？” |
+| 4 | 再求全书 | 全书 {d} 份，{onePart} × {d} = {w} 页；合起来就是 {r} ÷ {n}/{d}。 | 显示 eq ‖ eq.text → `'{r} ÷ [{n}/{d}](frac) = {w}（页）'` | choose 答案 {w}（min 10，max 80）“全书一共多少页？” |
 
 - 要点：已知一个数的几分之几是多少，求这个数，用除法：已知量 ÷ 对应的分率；也可以设单位“1”为 x，列方程 x × 分率 = 已知量
 
 ### `fraction-more-less` 比一个数多（少）几分之几
 - 位置：六上 · `fraction-apply` · 3.6 · tape-diagram
 - 元信息：summary：比单位“1”多几分之几，就是单位“1”的 (1 + 几分之几)；tags [分数应用, 多几分之几, 少几分之几, 线段图]；cover “×(1+1/4)”；related [fraction-word-mult, percent-apply]
-- 舞台：800 × 420；params `w: 40`、`n: 1`、`d: 4`；derived `r: w * (d + n) / d`；presets：`{40, 1, 4}`、`{30, 2, 5}`、`{60, 1, 3}`（题：去年种树 w 棵，今年比去年多 n/d，今年种多少棵？）
+- 舞台：800 × 420；params `w: 40`、`n: 1`、`d: 4`；derived `sumN: d + n`、`r: w * sumN / d`；presets：`{40, 1, 4}`、`{30, 2, 5}`、`{60, 1, 3}`（题：去年种树 w 棵，今年比去年多 n/d，今年种多少棵？）
 - 零件：
-  - `t` = tape-diagram，lens [[`{d}`], [`{d}`, `{n}`]]，segColors [[blue], [blue, orange]]，segLabels [[`'{w} 棵'`], ['', '']]，ticks [`{d}`, `{d + n}`]，rowLabels [去年, 今年]，braces [{ row: 2, from: 1, to: 2, label: '?', side: bottom }]，unit 70，at [140, 100]
-  - `s1` = text，`'今年是去年的 1 + [{n}/{d}](frac) = [{d + n}/{d}](frac)'`，size 28，at [400, 260]，hidden
-  - `eq` = text，`'{w} × (1 + [{n}/{d}](frac)) = [{r}](blank)（棵）'`，size 30，at [400, 330]
+  - `t` = tape-diagram，lens [[`{d}`], [`{d}`, `{n}`]]，segColors [[blue], [blue, orange]]，segLabels [[`'{w} 棵'`], ['', '']]，ticks [`{d}`, `{sumN}`]，rowLabels [去年, 今年]，braces [{ row: 2, from: 1, to: 2, label: '?', side: bottom }]，unit 70，at [140, 100]
+  - `s1` = text，`'今年是去年的 1 + [{n}/{d}](frac) = [{sumN}/{d}](frac)'`，size 28，at [400, 265]，hidden
+  - `eq` = text，`'{w} × (1 + [{n}/{d}](frac)) = [{r}](blank)（棵）'`，size 30，at [400, 335]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 读题 | 去年种 {w} 棵，今年比去年多 {n}/{d}，今年种多少棵？ | 高亮 t | — |
 | 2 | 多出的一段 | 去年是单位“1”，今年比它多出 {n}/{d}。 | 高亮 t.seg.2.2 | — |
-| 3 | 今年是去年的几分之几 | 今年是去年的 1 + {n}/{d} = {d + n}/{d}。 | 显示 s1 | — |
-| 4 | 列式 | {w} × {d + n}/{d} = {r}。 | ‖ eq.text → `'{w} × (1 + [{n}/{d}](frac)) = {r}（棵）'` | choose 答案 {r}（min 10，max 100）“今年种多少棵？” |
+| 3 | 今年是去年的几分之几 | 今年是去年的 1 + {n}/{d} = {sumN}/{d}。 | 显示 s1；高亮 s1 | — |
+| 4 | 列式 | {w} × {sumN}/{d} = {r}。 | ‖ eq.text → `'{w} × (1 + [{n}/{d}](frac)) = {r}（棵）'` | choose 答案 {r}（min 10，max 100）“今年种多少棵？” |
 
-- 要点：比一个数多几分之几，可以先求多的部分再相加，也可以用这个数 × (1 + 几分之几)；少几分之几同理用 (1 − 几分之几)
+- 要点：比一个数多几分之几，可以先求多的部分再相加，也可以用这个数 × (1 + 几分之几)；比一个数少几分之几，可以用这个数 × (1 − 几分之几)
 
 ### `work-problem` 工程问题
 - 位置：六上 · `fraction-apply` · 3.6 · tape-diagram（fill）
-- 元信息：summary：把工作总量看作单位“1”，工作效率是每天完成几分之一；合做的天数 = 1 ÷ 效率和；tags [工程问题, 工作效率, 单位1]；cover “1÷(1/10+1/15)”；related [fraction-add-sub-diff, meeting-problem]；recommended
-- 舞台：800 × 420；params `p: 10`、`q: 15`；derived `days: p * q / (p + q)`；presets：`{10, 15}`（6 天）、`{12, 6}`（4 天）、`{20, 30}`（12 天）
+- 元信息：summary：把工作总量看作单位“1”，工作效率是每天完成几分之一；合做的天数 = 1 ÷ 效率和；tags [工程问题, 工作效率, 单位1, 线段图]；cover “1÷(1/10+1/15)”；related [fraction-add-sub-diff, meeting-problem]；recommended
+- 舞台：800 × 420；params `p: 10`、`q: 15`；derived `days: p * q / (p + q)`、`parts: lcm(p, q)`、`unitPx: 600 / parts`；presets：`{10, 15}`（6 天）、`{12, 6}`（4 天）、`{20, 30}`（12 天）
 - 零件：
-  - `road` = tape-diagram，lens [[`{lcm(p, q)}`]]，ticks [`{lcm(p, q)}`]（整条路平均分成 lcm(p, q) 小格，1/p 和 1/q 都落在格线上），rowLabels [一条路]，fill 0，unit `{600 / lcm(p, q)}`，at [120, 100]
+  - `road` = tape-diagram，lens [[`{parts}`]]，ticks [`{parts}`]（整条路平均分成 lcm(p, q) 小格，1/p 和 1/q 都落在格线上），rowLabels [一条路]，braces [{ row: 1, from: 1, to: 1, label: '单位“1”', side: top }]，fill 0，unit `{unitPx}`，at [120, 115]
   - `ea` = text，`'甲每天修 [1/{p}](frac)'`，size 26，color blue，at [250, 200]
   - `eb` = text，`'乙每天修 [1/{q}](frac)'`，size 26，color orange，at [550, 200]
-  - `sum` = text，`'合修每天 [1/{p}](frac) + [1/{q}](frac) = [{1}/{days}](frac)'`，size 28，at [400, 260]，hidden
-  - `eq` = text，`'1 ÷ [1/{days}](frac) = [{days}](blank)（天）'`，size 30，at [400, 330]
+  - `sum` = text，`'合修每天 [1/{p}](frac) + [1/{q}](frac) = [1/{days}](frac)'`，size 28，at [400, 265]，hidden
+  - `eq` = text，`'1 ÷ [1/{days}](frac) = [{days} 天](blank)'`，size 30，at [400, 335]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 读题 | 一条路，甲队单独修 {p} 天修完，乙队单独修 {q} 天修完，两队合修几天修完？ | 高亮 road | — |
-| 2 | 看作单位“1” | 不知道路有多长，把整条路看作单位“1”。 | 高亮 road | — |
+| 2 | 看作单位“1” | 不知道路有多长，把整条路看作单位“1”。 | 高亮 road.brace.1 | — |
 | 3 | 每天修多少 | 甲每天修 1/{p}，乙每天修 1/{q}。 | 高亮 ea；高亮 eb | — |
-| 4 | 合修 | 合修每天修 1/{p} + 1/{q} = 1/{days}。 | 显示 sum；重复 `{days}` 次：road.fill → {i / days}（0.6s） | — |
-| 5 | 几天修完 | 1 ÷ 1/{days} = {days} 天。 | ‖ eq.text → `'1 ÷ [1/{days}](frac) = {days}（天）'` | choose 答案 {days}（min 2，max 20）“合修几天修完？”；提示：每天修 1/{days}，几天修满？ |
+| 4 | 合修 | 合修每天修 1/{p} + 1/{q} = 1/{days}。 | 显示 sum；重复 `{days}` 次：road.fill → {i / days}（0.4s） | — |
+| 5 | 几天修完 | 1 ÷ 1/{days} = {days} 天。 | ‖ eq.text → `'1 ÷ [1/{days}](frac) = {days} 天'` | choose 答案 `{days} 天`（选项 `{days} 天`、`{days + 2} 天`、`{p + q} 天`）“合修几天修完？”；提示：每天修 1/{days}，几天修满？ |
 
-- 要点：工程问题中，通常把工作总量看作单位“1”，工作效率 = 1 ÷ 工作时间；合作时间 = 1 ÷ 效率和
+- 要点：工程问题中，通常把工作总量看作单位“1”，工作效率 = 1 ÷ 工作时间；合作时间 = 工作总量 ÷ 工作效率和，即 1 ÷ 效率和
 
 ### `ratio-meaning` 比的意义
 - 位置：六上 · `ratio` · 3.6 · counters、table
 - 元信息：summary：两个数相除又叫两个数的比；比的后项不能是 0；tags [比, 比值, 前项, 后项]；cover “3:5”；related [ratio-simplify, fraction-and-division]
-- 舞台：800 × 420；params `a: 3`、`b: 5`；explore a 滑块“果汁几杯” 1–5，b 滑块“水几杯” 1–8
+- 舞台：800 × 420；params `a: 3`、`b: 5`；derived `g: gcd(a, b)`、`sa: a / g`、`sb: b / g`；explore a 滑块“果汁几杯” 1–5，b 滑块“水几杯” 1–8
 - 零件：
-  - `juice` = counters，count `{a}`，row，shape square，size 40，color orange，at [60, 80]；`jl` = label，`果汁`，at [60, 60]
-  - `water` = counters，count `{b}`，row，shape square，size 40，color blue，at [60, 170]；`wl` = label，`水`，at [60, 150]
-  - `r` = text，`'果汁 : 水 = [{a} : {b}](blank)'`，size 34，at [560, 120]
-  - `tbl` = table，rows [[比, 前项, ':', 后项, 比值], [除法, 被除数, '÷', 除数, 商], [分数, 分子, '—', 分母, 分数值]]，colWidth 90，size 20，at [80, 280]
+  - `juice` = counters，count `{a}`，row，shape square，size 32，color orange，at [130, 72]；`jl` = label，`果汁`，at [70, 88]
+  - `water` = counters，count `{b}`，row，shape square，size 32，color blue，at [130, 142]；`wl` = label，`水`，at [70, 158]
+  - `r` = text，`'果汁 : 水 = [{a} : {b}](blank)'`，size 32，at [590, 120]
+  - `tbl` = table，rows [[比, 前项, ':', 后项, 比值], [除法, 被除数, '÷', 除数, 商], [分数, 分子, '—', 分母, 分数值]]，colWidth 104，rowHeight 44，size 20，at [140, 235]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 调果汁 | {a} 杯果汁兑 {b} 杯水。 | 高亮 juice；高亮 water | — |
-| 2 | 比 | 果汁和水的杯数比是 {a} 比 {b}，写作 {a} : {b}。 | ‖ r.text → `'果汁 : 水 = {a} : {b}'` | choose 答案 `{a} : {b}`（选项 `{a} : {b}`、`{b} : {a}`、`{a} : {a + b}`）“果汁和水的比是多少？” |
-| 3 | 比值 | 前项除以后项的商叫比值，{a} : {b} 的比值是 {a}/{b}。 | 高亮 r | — |
+| 2 | 比 | 果汁和水的杯数比是 {a} 比 {b}，写作 {a} : {b}。 | ‖ r.text → `'果汁 : 水 = [{a}](@juice) : [{b}](@water)'` | choose 答案 `{a} : {b}`（选项 `{a} : {b}`、`{b} : {a}`、`{a} : {a + b}`）“果汁和水的比是多少？” |
+| 3 | 比值 | 前项除以后项的商叫比值，{a} : {b} 的比值是 {mixed(sa, sb)}。 | 高亮 r | — |
 | 4 | 和除法、分数的关系 | 比的前项像被除数、分子，后项像除数、分母；所以后项不能是 0。 | 高亮 tbl | — |
 
 - 要点：两个数相除又叫作两个数的比；比的前项除以后项所得的商叫比值；比的后项不能是 0
 
 ### `ratio-simplify` 比的基本性质、化简与按比分配
 - 位置：六上 · `ratio` · 3.6 · counters、tape-diagram
-- 元信息：summary：比的前项和后项同时乘或除以相同的数（0 除外），比值不变；按比分配先求总份数；tags [比的基本性质, 化简比, 按比分配]；cover “6:10=3:5”；related [ratio-meaning, fraction-basic-property]
-- 舞台：800 × 450；params `a: 2`、`b: 3`、`t: 40`；derived `s: a + b`；presets：`{2, 3, 40}`、`{3, 5, 48}`、`{1, 4, 30}`
+- 元信息：summary：比的前项和后项同时乘或除以相同的数（0 除外），比值不变；按比分配先求总份数；tags [比的基本性质, 化简比, 按比分配, 比]；cover “4:6=2:3”；related [ratio-meaning, fraction-basic-property]
+- 舞台：800 × 450；params `a: 2`、`b: 3`、`t: 40`；derived `s: a + b`、`one: t / s`、`partA: one * a`、`partB: one * b`；presets：`{2, 3, 40}`、`{3, 5, 48}`、`{2, 5, 42}`
 - 零件：
-  - `g1` = counters，count `{2 * a}`，row，shape square，size 32，color orange，at [60, 70]；`g2` = counters，count `{2 * b}`，row，shape square，size 32，color blue，at [60, 120]
-  - `r` = text，`'{2 * a} : {2 * b} = [{a} : {b}](blank)'`，size 32，at [560, 100]
-  - `tp` = tape-diagram，lens [[`{a}`, `{b}`]]，segColors [[orange, blue]]，ticks [`{s}`]，braces [{ row: 1, from: 1, to: 2, label: '{t}', side: top }]，unit `{480 / s}`，at [120, 260]，hidden
-  - `split` = text，`'{t} ÷ {s} = {t / s}，甲 [{t / s * a}](blank)，乙 {t / s * b}'`，size 28，at [400, 380]，hidden
+  - `g1` = counters，count `{2 * a}`，row，shape square，size 32，color orange，at [60, 65]；`g2` = counters，count `{2 * b}`，row，shape square，size 32，color blue，at [60, 115]
+  - `r` = text，`'{2 * a} : {2 * b} = [{a} : {b}](blank)'`，size 32，at [580, 100]
+  - `tp` = tape-diagram，lens [[`{a}`, `{b}`]]，segColors [[orange, blue]]，segLabels [[甲, 乙]]，labelPos inside，ticks [`{s}`]，braces [{ row: 1, from: 1, to: 2, label: '{t} 个', side: top }]，unit `{480 / s}`，at [160, 270]，hidden
+  - `split` = text，`'{t} ÷ {s} = {one}，甲：[{partA}](blank) 个'`，size 28，at [400, 380]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 两份果汁 | 调两份一样的果汁，是 {2 * a} : {2 * b}，味道和 {a} : {b} 一样。 | 高亮 g1 ＋ 高亮 g2 | — |
 | 2 | 基本性质 | 前项和后项同时除以 2，比值不变。 | ‖ r.text → `'{2 * a} : {2 * b} = {a} : {b}'` | choose 答案 `{a} : {b}`（选项 `{a} : {b}`、`{2 * a} : {b}`、`{a} : {2 * b}`）“化成最简整数比是多少？” |
-| 3 | 按比分配 | {t} 个苹果按 {a} : {b} 分给甲、乙，一共 {s} 份。 | 显示 tp | — |
-| 4 | 每份几个 | 1 份是 {t} ÷ {s} = {t / s} 个，甲得 {a} 份。 | 显示 split ‖ split.text → `'{t} ÷ {s} = {t / s}，甲 {t / s * a}，乙 {t / s * b}'` | choose 答案 {t / s * a}（min 1，max 40）“甲分到几个？” |
+| 3 | 按比分配 | {t} 个苹果按 {a} : {b} 分给甲、乙，一共 {s} 份。 | 显示 tp；高亮 tp | — |
+| 4 | 每份几个 | 1 份是 {t} ÷ {s} = {one} 个，甲得 {a} 份。 | 显示 split ‖ split.text → `'{t} ÷ {s} = {one}，甲 {partA} 个，乙 {partB} 个'` | choose 答案 {partA}（min 1，max 40）“甲分到几个？” |
 
-- 要点：比的前项和后项同时乘或者除以相同的数（0 除外），比值不变；按比分配：先求总份数，再求一份是多少
+- 要点：比的前项和后项同时乘或者除以相同的数（0 除外），比值不变；按比分配：先求总份数，再求一份是多少，最后求各部分数量
 
 ### `proportion-meaning` 比例的意义和基本性质
 - 位置：六上 · `proportion-1` · 3.6 · polygon、text
-- 元信息：summary：表示两个比相等的式子叫比例；两个外项的积等于两个内项的积；tags [比例, 比例的基本性质, 内项, 外项]；cover “2:3=4:6”；related [ratio-simplify, direct-proportion]
-- 舞台：800 × 420；无参数（照片长 3 宽 2，放大后长 6 宽 4，1 = 40 像素）
+- 元信息：summary：表示两个比相等的式子叫比例；两个外项的积等于两个内项的积；tags [比例, 比例的基本性质, 内项, 外项]；cover “3:2=6:4”；related [ratio-simplify, direct-proportion]
+- 舞台：800 × 420；params `w: 3`、`h: 2`、`k: 2`；derived `w2: w * k`、`h2: h * k`、`prod: w * h2`、`unit: round(220 / w2)`；explore w 滑块“原图长” 3–5，h 滑块“原图宽” 2–`w - 1`，k 滑块“放大倍数” 2–3
 - 零件：
-  - `p1` = polygon，points [[80, 300], [200, 300], [200, 220], [80, 220]]，color blue，sideLabels ['3', '2', '', '']
-  - `p2` = polygon，points [[260, 300], [500, 300], [500, 140], [260, 140]]，color orange，sideLabels ['6', '4', '', '']
-  - `eq` = text，`'3 : 2 = 6 : 4'`，size 34，at [640, 120]
-  - `prod` = text，`'3 × 4 = 2 × 6 = [12](blank)'`，size 30，at [640, 220]，hidden
+  - `p1` = polygon，points [[50, 300], [`{50 + w * unit}`, 300], [`{50 + w * unit}`, `{300 - h * unit}`], [50, `{300 - h * unit}`]]，color blue，sideLabels [`{w}`, `{h}`, '', '']
+  - `p2` = polygon，points [[`{90 + w * unit}`, 300], [`{90 + w * unit + w2 * unit}`, 300], [`{90 + w * unit + w2 * unit}`, `{300 - h2 * unit}`], [`{90 + w * unit}`, `{300 - h2 * unit}`]]，color orange，sideLabels [`{w2}`, `{h2}`, '', '']
+  - `eq` = text，`'[{w}](@p1) : [{h}](@p1) = [{w2}](@p2) : [{h2}](@p2)'`，size 34，at [640, 130]
+  - `prod` = text，`'{w} × {h2} = {h} × {w2} = [{prod}](blank)'`，size 28，at [640, 225]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 放大照片 | 照片按同样的比例放大，长和宽的比没有变。 | 高亮 p1；高亮 p2 | — |
-| 2 | 比例 | 3 : 2 = 6 : 4，表示两个比相等的式子叫比例。 | 高亮 eq | — |
-| 3 | 内项和外项 | 两端的 3 和 4 是外项，中间的 2 和 6 是内项。 | 高亮 eq | — |
-| 4 | 基本性质 | 外项的积等于内项的积。 | 显示 prod ‖ prod.text → `'3 × 4 = 2 × 6 = 12'` | choose 答案 12（选项 6 8 12）“3 × 4 等于多少？2 × 6 呢？” |
+| 2 | 比例 | {w} : {h} = {w2} : {h2}，表示两个比相等的式子叫比例。 | 高亮 eq | — |
+| 3 | 内项和外项 | 两端的 {w} 和 {h2} 是外项，中间的 {h} 和 {w2} 是内项。 | 高亮 eq | — |
+| 4 | 基本性质 | 外项的积等于内项的积。 | 显示 prod ‖ prod.text → `'{w} × {h2} = {h} × {w2} = {prod}'` | choose 答案 {prod}（选项 `{prod}`、`{w * h}`、`{w2 * h2}`）“{w} × {h2} 等于多少？{h} × {w2} 呢？” |
 
-- 要点：表示两个比相等的式子叫作比例；组成比例的四个数中，两端的两项叫外项，中间的两项叫内项；在比例里，两个外项的积等于两个内项的积
+- 要点：表示两个比相等的式子叫作比例；两端的两项叫外项，中间的两项叫内项；比例的基本性质：在比例里，两个外项的积等于两个内项的积
 
 ### `direct-proportion` 正比例
 - 位置：六上 · `proportion-1` · 3.5 · table、chart（xy）
@@ -180,41 +180,41 @@
 
 ### `percent-convert` 百分数与分数、小数的互化
 - 位置：六上 · `percent` · 3.6 · grid、numberline（X4 layers）
-- 元信息：summary：同一个量三种写法：0.25 = 1/4 = 25%；tags [百分数互化, 小数化百分数, 分数化百分数]；cover “0.25=25%”；related [percent-meaning, decimal-meaning]
-- 舞台：800 × 420；无参数
+- 元信息：summary：同一个量三种写法：0.25 = 1/4 = 25%；tags [百分数互化, 小数化百分数, 分数化百分数, 百分数]；cover “0.25=25%”；related [percent-meaning, decimal-meaning]
+- 舞台：800 × 450；params `k: 25`、`q: 60`；derived `dec: k / 100`、`g: gcd(k, 100)`、`num: k / g`、`den: 100 / g`、`qDec: q / 100`；presets：`{25, 60}`、`{50, 40}`、`{75, 80}`、`{20, 35}`
 - 零件：
-  - `g` = grid，rows 10，cols 10，cell 26，filled 25，at [60, 50]
-  - `three` = text，`'0.25 = [1/4](frac) = 25%'`，size 34，at [580, 120]
-  - `line` = numberline，from 0，to 1，step 0.25，labels decimal，layers [{ labels: fraction }, { labels: percent }]，length 600，at [100, 340]
-  - `q` = text，`'0.6 = [60%](blank)'`，size 30，at [580, 220]
+  - `g` = grid，rows 10，cols 10，cell 24，filled `{k}`，at [60, 45]
+  - `three` = text，`'{dec} = [{num}/{den}](frac) = {k}%'`，size 34，at [560, 120]
+  - `line` = numberline，from 0，to 1，step 0.25，labels decimal，layers [{ labels: fraction }, { labels: percent }]，length 600，at [100, 330]
+  - `q` = text，`'{qDec} = [{q}%](blank)'`，size 30，at [560, 220]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 三种写法 | 涂了 25 格：小数是 0.25，分数是 1/4，百分数是 25%。 | 高亮 g；高亮 three | — |
+| 1 | 三种写法 | 涂了 {k} 格：小数是 {dec}，分数是 {num}/{den}，百分数是 {k}%。 | 高亮 g ＋ 高亮 three | — |
 | 2 | 数轴上对齐 | 在数轴上，三种写法表示同一个点。 | 高亮 line | — |
-| 3 | 小数化百分数 | 小数化成百分数，小数点向右移动两位，添上百分号。 | ‖ q.text → `'0.6 = 60%'` | choose 答案 60%（选项 6%、60%、0.6%）“0.6 化成百分数是多少？”；提示：小数点向右移动两位。 |
-| 4 | 分数化百分数 | 分数化成百分数，先化成小数，再化成百分数：1/4 = 0.25 = 25%。 | 高亮 three | — |
+| 3 | 小数化百分数 | 小数化成百分数，小数点向右移动两位，添上百分号。 | ‖ q.text → `'{qDec} = {q}%'` | choose 答案 `{q}%`（选项 `{q}%`、`{q / 10}%`、`{q / 100}%`）“{qDec} 化成百分数是多少？”；提示：小数点向右移动两位，再添上 %。 |
+| 4 | 分数化百分数 | 分数化成百分数，先化成小数，再化成百分数：{num}/{den} = {dec} = {k}%。 | 高亮 three | — |
 
-- 要点：小数化成百分数，把小数点向右移动两位，添上百分号；百分数化成小数，去掉百分号，小数点向左移动两位；分数化成百分数，一般先化成小数
+- 要点：小数化成百分数，把小数点向右移动两位，添上百分号；百分数化成小数，去掉百分号，小数点向左移动两位；分数化成百分数，一般先化成小数（除不尽时通常保留三位小数），再化成百分数
 
 ### `percent-apply` 百分数的简单应用
-- 位置：六上 · `percent` · 3.6 · counters、tape-diagram
+- 位置：六上 · `percent` · 3.6 · grid、tape-diagram
 - 元信息：summary：求百分率 = 部分 ÷ 总数 × 100%；求一个数的百分之几是多少，用乘法；tags [百分率, 发芽率, 出勤率, 百分数应用]；cover “发芽率92%”；related [percent-meaning, fraction-word-mult]
-- 舞台：800 × 450；params `n: 92`；explore n 滑块“发芽几粒” 60–100
+- 舞台：800 × 450；params `n: 92`；explore n 滑块“发芽几粒” 60–99
 - 零件：
-  - `seeds` = grid，rows 10，cols 10，cell 18，filled 0，color green，at [60, 40]（涂色格 = 发芽的种子）
-  - `rate` = text，`'发芽率 = {n} ÷ 100 × 100% = [{n}%](blank)'`，size 28，at [400, 230]
-  - `tp` = tape-diagram，lens [[10]]，ticks [10]，rowLabels [全班 40 人]，braces [{ row: 1, from: 1, to: 1, label: '40 人', side: top }]，unit 50，at [140, 320]
-  - `q` = text，`'40 × 95% = [38](blank)（人）'`，size 28，at [400, 410]
+  - `seeds` = grid，rows 10，cols 10，cell 18，filled 0，color green，at [70, 45]（涂色格 = 发芽的种子）
+  - `rate` = text，`'发芽率 = {n} ÷ 100 × 100% = [{n}%](blank)'`，size 26，at [525, 135]
+  - `tp` = tape-diagram，lens [[10]]，ticks [10]，rowLabels [全班]，braces [{ row: 1, from: 1, to: 1, label: '40 人', side: top }]，unit 50，at [150, 315]，hidden
+  - `q` = text，`'40 × 95% = [38](blank)（人）'`，size 28，at [400, 400]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 种子发芽 | 100 粒种子，发芽了 {n} 粒。 | seeds.filled → {n}（2s） | — |
 | 2 | 发芽率 | 发芽率 = 发芽的粒数 ÷ 种子总数 × 100% = {n}%。 | ‖ rate.text → `'发芽率 = {n} ÷ 100 × 100% = {n}%'` | choose 答案 `{n}%`（选项 `{n}%`、`{100 - n}%`、`{n / 10}%`）“发芽率是多少？” |
-| 3 | 出勤 | 全班 40 人，出勤率 95%，来了多少人？ | 高亮 tp | — |
+| 3 | 出勤 | 全班 40 人，出勤率 95%，来了多少人？ | 显示 [tp, q]；高亮 tp | — |
 | 4 | 求百分之几是多少 | 求 40 的 95% 是多少，用乘法：40 × 95% = 38。 | ‖ q.text → `'40 × 95% = 38（人）'` | choose 答案 38（选项 36 38 40）“来了多少人？” |
 
-- 要点：百分率 = 部分数量 ÷ 总数量 × 100%，如发芽率、出勤率；求一个数的百分之几是多少，用乘法
+- 要点：百分率 = 部分数量 ÷ 总数量 × 100%，如发芽率、出勤率；求一个数的百分之几是多少，用乘法计算
 
 ### `coordinate-pairs` 用数对表示位置
 - 位置：六上 · `position-pairs` · 3.4 · coordinate-grid、T1
@@ -416,23 +416,25 @@
 ### `proportion-solve` 用正、反比例解决问题
 - 位置：六下 · `proportion-2` · 3.6 · table、text
 - 元信息：summary：先判断两种量是比值一定还是积一定，再列比例式；tags [正比例应用, 反比例应用, 解比例]；cover “列比例”；related [direct-proportion, inverse-proportion]
-- 舞台：800 × 450；无参数
+- 舞台：800 × 450；params `t1: 3`、`t2: 5`、`v: 60`、`p1: 20`、`d1: 6`、`p2: 30`；derived `s1: v * t1`、`s2: v * t2`、`d2: p1 * d1 / p2`；presets：`{3, 5, 60, 20, 6, 30}`、`{4, 7, 60, 15, 8, 24}`、`{2, 5, 70, 12, 10, 20}`
 - 零件：
-  - `q1` = text，`'3 小时行 180 千米，照这样 5 小时行多少千米？'`，size 24，at [400, 60]
-  - `j1` = text，`'路程 ÷ 时间 = 速度（一定）→ 正比例'`，size 24，at [400, 110]，hidden
-  - `e1` = text，`'180 : 3 = x : 5　x = [300](blank)'`，size 28，at [400, 160]，hidden
-  - `q2` = text，`'每天看 20 页，6 天看完；每天看 30 页，几天看完？'`，size 24，at [400, 250]
-  - `j2` = text，`'每天页数 × 天数 = 总页数（一定）→ 反比例'`，size 24，at [400, 300]，hidden
-  - `e2` = text，`'30 × x = 20 × 6　x = [4](blank)'`，size 28，at [400, 350]，hidden
+  - `q1` = text，`'{t1} 小时行 {s1} 千米，照这样 {t2} 小时行多少千米？'`，size 24，at [420, 68]
+  - `tbl1` = table，rows [[时间/时, `{t1}`, `{t2}`], [路程/千米, `{s1}`, '?']]，headerCol true，colWidth 88，rowHeight 38，size 20，at [40, 102]
+  - `j1` = text，`'路程 ÷ 时间 = 速度（一定）→ 正比例'`，size 20，at [550, 120]，hidden
+  - `e1` = text，`'{s1} : {t1} = x : {t2}　x = [{s2}](blank)'`，size 26，at [550, 162]，hidden
+  - `q2` = text，`'每天看 {p1} 页，{d1} 天看完；每天看 {p2} 页，几天看完？'`，size 24，at [420, 232]，hidden
+  - `tbl2` = table，rows [[每天页数, `{p1}`, `{p2}`], [天数, `{d1}`, '?']]，headerCol true，colWidth 88，rowHeight 38，size 20，at [40, 268]，hidden
+  - `j2` = text，`'每天页数 × 天数 = 总页数（一定）→ 反比例'`，size 20，at [550, 286]，hidden
+  - `e2` = text，`'{p2} × x = {p1} × {d1}　x = [{d2}](blank)'`，size 26，at [550, 328]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 判断关系 | 速度不变，路程和时间的比值一定，成正比例。 | 高亮 q1；显示 j1 | — |
-| 2 | 列比例 | 180 : 3 = x : 5，x = 300。 | 显示 e1 ‖ e1.text → `'180 : 3 = x : 5　x = 300'` | choose 答案 300（选项 108 300 900）“5 小时行多少千米？” |
-| 3 | 反比例 | 总页数不变，每天的页数和天数的积一定，成反比例。 | 高亮 q2；显示 j2 | — |
-| 4 | 列等式 | 30 × x = 20 × 6，x = 4。 | 显示 e2 ‖ e2.text → `'30 × x = 20 × 6　x = 4'` | choose 答案 4（选项 4 9 6）“几天看完？” |
+| 2 | 列比例 | {s1} : {t1} = x : {t2}，x = {s2}。 | 显示 e1 ‖ e1.text → `'{s1} : {t1} = x : {t2}　x = {s2}'` ＋ tbl1 更新 `{s2}` | choose 答案 {s2}（选项 `{s2}`、`{v * (t2 - 1)}`、`{v * (t2 + 1)}`）“{t2} 小时行多少千米？” |
+| 3 | 反比例 | 总页数不变，每天的页数和天数的积一定，成反比例。 | 显示 [q2, tbl2, j2]；高亮 q2 | — |
+| 4 | 列等式 | {p2} × x = {p1} × {d1}，x = {d2}。 | 显示 e2 ‖ e2.text → `'{p2} × x = {p1} × {d1}　x = {d2}'` ＋ tbl2 更新 `{d2}` | choose 答案 {d2}（选项 `{d2}`、`{d2 + 2}`、`{d2 + 4}`）“几天看完？” |
 
-- 要点：用比例解决问题，先找出两种相关联的量，判断它们成正比例（比值一定）还是反比例（积一定），再列出比例式或等式求解
+- 要点：用比例解决问题，先找出两种相关联的量，判断它们成正比例（比值一定）还是反比例（积一定）；再根据比值一定或积一定列出比例式或等式求解
 
 ### `direction-distance` 用方向和距离确定位置
 - 位置：六下 · `position-distance` · 3.8 · direction（bearing）、protractor、ruler、T2

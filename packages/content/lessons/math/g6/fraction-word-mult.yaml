@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: fraction-word-mult
+title: 求一个数的几分之几是多少
+summary: 找准单位“1”，把它平均分，取几份，用乘法
+status: published
+reviewedAt: '2026-11-28'
+duration: 1.5分钟
+tags: [分数乘法应用, 单位1, 线段图, 求一个数的几分之几是多少]
+cover: { step: 3, text: '40×3/5' }
+related: [fraction-times, fraction-word-div]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  w: 40
+  n: 3
+  d: 5
+
+derived:
+  r: w * n / d
+
+presets:
+  - { label: '40 的 3/5', params: { w: 40, n: 3, d: 5 } }
+  - { label: '36 的 3/4', params: { w: 36, n: 3, d: 4 } }
+  - { label: '48 的 5/6', params: { w: 48, n: 5, d: 6 } }
+
+objects:
+  - id: t
+    type: tape-diagram
+    lens: [['{d}']]
+    segLabels: [['']]
+    ticks: ['{d}']
+    rowLabels: [全书]
+    braces:
+      - { row: 1, from: 1, to: 1, label: '{w} 页', side: top }
+    unit: 80
+    at: [140, 120]
+  - id: part
+    type: tape-diagram
+    lens: [['{n}']]
+    segColors: [[orange]]
+    ticks: ['{n}']
+    rowLabels: [已看]
+    unit: 80
+    at: [140, 165]
+    hidden: true
+  - id: q
+    type: text
+    text: 看了多少页？
+    size: 26
+    at: [400, 240]
+  - id: eq
+    type: text
+    text: '{w} × [{n}/{d}](frac) = [{r}](blank)（页）'
+    size: 32
+    at: [400, 310]
+
+steps:
+  - title: 读题
+    say: 一本书 {w} 页，已经看了它的 {n}/{d}，看了多少页？
+    do:
+      - highlight: t
+  - title: 单位“1”
+    say: “它的 {n}/{d}”，是全书的 {n}/{d}，全书是单位“1”。
+    do:
+      - highlight: t.row.1
+      - ask: true
+    try:
+      task: 这道题把谁看作单位“1”？
+      choose:
+        answer: 全书的页数
+        options: [全书的页数, 看了的页数]
+        show: [t.row.1]
+      hints:
+        - 是谁的 {n}/{d}？
+  - title: 平均分
+    say: 把全书平均分成 {d} 份，看了其中 {n} 份。
+    do:
+      - show: part
+      - highlight: part
+  - title: 列式
+    say: 求 {w} 的 {n}/{d} 是多少，用乘法。
+    do:
+      - ask: true
+      - set: { target: eq, text: '{w} × [{n}/{d}](frac) = {r}（页）' }
+    try:
+      task: 看了多少页？
+      choose:
+        answer: '{r}'
+        min: 1
+        max: 60
+        show: [part]
+      hints:
+        - '{w} ÷ {d} × {n}，也就是 {w} × {n}/{d}。'
+
+keyPoints:
+  - 求一个数的几分之几是多少，用乘法计算
+  - 关键是找准单位“1”：“谁的几分之几”，谁就是单位“1”
