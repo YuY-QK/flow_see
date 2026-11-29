@@ -13,14 +13,24 @@ recommended: true
 template: scene
 stage: { width: 800, height: 450 }
 
-params: {}
+params:
+  j: 14
+derived:
+  o: 22 - j
+  pct: j * 100 / 40
+
+presets:
+  - { label: '跳绳 14 人', params: { j: 14 } }
+  - { label: '跳绳 12 人', params: { j: 12 } }
+  - { label: '跳绳 16 人', params: { j: 16 } }
+  - { label: '跳绳 10 人', params: { j: 10 } }
 
 objects:
   - id: tbl
     type: table
     rows:
       - [跳绳, 跑步, 踢毽, 其他]
-      - [14, 10, 8, 8]
+      - ['{j}', 10, 8, '{o}']
     colWidth: 76
     size: 20
     at: [455, 45]
@@ -28,7 +38,7 @@ objects:
     type: chart
     kind: pie
     categories: [跳绳, 跑步, 踢毽, 其他]
-    values: [14, 10, 8, 8]
+    values: ['{j}', 10, 8, '{o}']
     blank: [slice.1]
     width: 300
     height: 300
@@ -36,7 +46,7 @@ objects:
     at: [80, 390]
   - id: q
     type: text
-    text: '跳绳：14 ÷ 40 = [35%](blank)'
+    text: '跳绳：{j} ÷ 40 = [{pct}%](blank)'
     size: 26
     at: [605, 190]
   - id: cmp
@@ -62,19 +72,19 @@ steps:
     do:
       - highlight: ch.slice.1
   - title: 跳绳占多少
-    say: 14 ÷ 40 = 35%。
+    say: '{j} ÷ 40 = {pct}%。'
     do:
       - highlight: ch.slice.1
       - ask: true
       - set: { target: ch, blank: [] }
-      - set: { target: q, text: '跳绳：14 ÷ 40 = 35%', together: true }
+      - set: { target: q, text: '跳绳：{j} ÷ 40 = {pct}%', together: true }
     try:
       task: 喜欢跳绳的占全班的百分之几？
       choose:
-        answer: 35%
-        options: [14%, 35%, 40%]
+        answer: '{pct}%'
+        options: ['{j}%', '{pct}%', '{pct + 10}%']
       hints:
-        - 用跳绳人数 14 除以全班人数 40。
+        - '用跳绳人数 {j} 除以全班人数 40。'
   - title: 三种统计图
     say: 条形图看多少，折线图看变化，扇形图看部分和整体的关系。
     do:

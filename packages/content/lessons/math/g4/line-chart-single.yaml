@@ -13,14 +13,28 @@ recommended: true
 template: scene
 stage: { width: 800, height: 450 }
 
-params: {}
+params:
+  v1: 2
+  v2: 5
+  v3: 9
+  v4: 17
+  v5: 22
+  v6: 26
+  f: 3
+  d: 8
+
+presets:
+  - { label: '第 1 组气温', params: { v1: 2, v2: 5, v3: 9, v4: 17, v5: 22, v6: 26, f: 3, d: 8 } }
+  - { label: '第 2 组气温', params: { v1: 3, v2: 4, v3: 12, v4: 16, v5: 20, v6: 23, f: 2, d: 8 } }
+  - { label: '第 3 组气温', params: { v1: 5, v2: 8, v3: 12, v4: 15, v5: 24, v6: 27, f: 4, d: 9 } }
+  - { label: '第 4 组气温', params: { v1: 1, v2: 3, v3: 6, v4: 15, v5: 19, v6: 22, f: 3, d: 9 } }
 
 objects:
   - id: ch
     type: chart
     kind: line
     categories: [1月, 2月, 3月, 4月, 5月, 6月]
-    values: [2, 5, 9, 17, 22, 26]
+    values: ['{v1}', '{v2}', '{v3}', '{v4}', '{v5}', '{v6}']
     unit: 5
     max: 30
     showValues: true
@@ -36,7 +50,7 @@ objects:
     at: [645, 130]
   - id: q
     type: text
-    text: '[3 月到 4 月](blank)'
+    text: '[{f} 月到 {f + 1} 月](blank)'
     size: 26
     at: [645, 175]
 
@@ -54,16 +68,16 @@ steps:
     do:
       - highlight: ch
   - title: 找一找
-    say: 3 月到 4 月升了 8 ℃，这一段线最陡，升得最快。
+    say: '{f} 月到 {f + 1} 月升了 {d} ℃，这一段线最陡，升得最快。'
     do:
       - ask: true
-      - highlight: [ch.pt.3, ch.pt.4]
-      - set: { target: q, text: 3 月到 4 月, together: true }
+      - highlight: ['ch.pt.{f}', 'ch.pt.{f + 1}']
+      - set: { target: q, text: '{f} 月到 {f + 1} 月', together: true }
     try:
       task: 哪一段上升得快？
       choose:
-        answer: 3 月到 4 月
-        options: [1 月到 2 月, 3 月到 4 月, 5 月到 6 月]
+        answer: '{f} 月到 {f + 1} 月'
+        options: [1 月到 2 月, '{f} 月到 {f + 1} 月', 5 月到 6 月]
       hints:
         - 看哪两个点之间的折线最陡。
   - title: 和条形图比

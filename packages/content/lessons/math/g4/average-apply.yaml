@@ -12,7 +12,16 @@ related: [average-meaning, bar-chart]
 template: scene
 stage: { width: 800, height: 450 }
 
-params: {}
+params:
+  x: 206
+derived:
+  avg: (354 + x) / 5
+
+presets:
+  - { label: '小刚跳 206 个', params: { x: 206 } }
+  - { label: '小刚跳 196 个', params: { x: 196 } }
+  - { label: '小刚跳 216 个', params: { x: 216 } }
+  - { label: '小刚跳 186 个', params: { x: 186 } }
 
 objects:
   - id: ch
@@ -41,7 +50,7 @@ objects:
     hidden: true
   - id: q
     type: text
-    text: '平均数变成 [112](blank)'
+    text: '平均数变成 [{avg}](blank)'
     size: 28
     at: [655, 220]
     hidden: true
@@ -56,13 +65,13 @@ steps:
     do:
       - show: [note1, note2]
   - title: 来了一个高手
-    say: 如果小刚跳了 206 个，平均数会怎样？
+    say: '如果小刚跳了 {x} 个，平均数会怎样？'
     do:
       - show: q
       - set:
           target: ch
           average: false
-          values: [92, 85, 206, 88, 89]
+          values: [92, 85, '{x}', 88, 89]
           duration: 1.5s
       - ask: true
       - set:
@@ -70,15 +79,15 @@ steps:
           average: true
       - set:
           target: q
-          text: 平均数变成 112
+          text: '平均数变成 {avg}'
           together: true
     try:
       task: 现在平均数是多少？
       choose:
-        answer: 112
-        options: [90, 100, 112]
+        answer: '{avg}'
+        options: [90, '{avg - 12}', '{avg}']
       hints:
-        - (92 + 85 + 206 + 88 + 89) ÷ 5。
+        - '(92 + 85 + {x} + 88 + 89) ÷ 5。'
   - title: 容易受影响
     say: 一个特别大的数，就把平均数拉高了，大部分人都在平均线下面。
     do:

@@ -13,7 +13,16 @@ recommended: true
 template: scene
 stage: { width: 800, height: 450 }
 
-params: {}
+params:
+  gk: 22
+derived:
+  diff: gk - 16
+
+presets:
+  - { label: '踢毽女生 22 人', params: { gk: 22 } }
+  - { label: '踢毽女生 25 人', params: { gk: 25 } }
+  - { label: '踢毽女生 19 人', params: { gk: 19 } }
+  - { label: '踢毽女生 20 人', params: { gk: 20 } }
 
 objects:
   - id: tbl
@@ -42,7 +51,7 @@ objects:
     kind: bar2
     categories: [跳绳, 踢毽, 跑步, 拍球]
     values: [24, 16, 30, 12]
-    values2: [20, 22, 18, 15]
+    values2: [20, '{gk}', 18, 15]
     names: [男生, 女生]
     unit: 5
     max: 35
@@ -62,7 +71,7 @@ objects:
     hidden: true
   - id: q
     type: text
-    text: '[6](blank) 人'
+    text: '[{diff}](blank) 人'
     size: 28
     at: [625, 235]
     hidden: true
@@ -87,21 +96,21 @@ steps:
       - show: ch2
       - set: { target: ch2, show: 1, duration: 2s }
   - title: 比一比
-    say: 喜欢踢毽的女生比男生多 6 人。
+    say: '喜欢踢毽的女生比男生多 {diff} 人。'
     do:
       - show: [qLabel, q]
       - highlight: ch2.col.2
       - ask: true
-      - set: { target: q, text: '6 人' }
+      - set: { target: q, text: '{diff} 人' }
     try:
       task: 喜欢踢毽的女生比男生多几人？
       choose:
-        answer: 6
+        answer: '{diff}'
         min: 1
         max: 10
         show: [ch2.col.2]
       hints:
-        - 看“踢毽”那一组，女生 22 人，男生 16 人。
+        - '看“踢毽”那一组，女生 {gk} 人，男生 16 人。'
 
 keyPoints:
   - 条形统计图用直条的长短表示数量的多少
