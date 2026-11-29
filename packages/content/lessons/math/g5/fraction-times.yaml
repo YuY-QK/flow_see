@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: fraction-times
+title: 分数乘法
+summary: 分数乘整数是求几个相同分数的和；分数乘分数，分子乘分子、分母乘分母
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [分数乘法, 分数乘整数, 分数乘分数, 面积模型]
+cover: { text: 2/3×4/5 }
+related: [decimal-times-decimal, fraction-divide, fraction-word-mult]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  a: 2
+  b: 3
+  c: 4
+  d: 5
+
+explore:
+  - { param: b, control: slider, label: 第一个分母, min: 2, max: 5 }
+  - { param: a, control: slider, label: 第一个分子, min: 1, max: 'b - 1' }
+  - { param: d, control: slider, label: 第二个分母, min: 2, max: 6 }
+  - { param: c, control: slider, label: 第二个分子, min: 1, max: 'd - 1' }
+
+objects:
+  - id: bar
+    type: fraction-bar
+    parts: 9
+    take: 0
+    width: 450
+    height: 40
+    at: [400, 58]
+  - id: e0
+    type: text
+    text: '[2/9](frac) × 3 = [2/9](frac) + [2/9](frac) + [2/9](frac)'
+    size: 28
+    at: [400, 118]
+  - id: sq
+    type: fraction-area
+    rows: '{d}'
+    cols: '{b}'
+    shadeRows: 0
+    shadeCols: 0
+    size: 250
+    at: [80, 175]
+  - id: e1
+    type: text
+    text: '[{a}/{b}](frac) × [{c}/{d}](frac) = [{a * c}/{b * d}](frac blank)'
+    size: 34
+    at: [560, 300]
+    hidden: true
+
+steps:
+  - title: 分数乘整数
+    say: 2/9 × 3，就是 3 个 2/9 相加，等于 6/9。
+    do:
+      - set: { target: bar, take: 2, duration: 0.6s }
+      - set: { target: bar, take: 4, duration: 0.6s }
+      - set: { target: bar, take: 6, duration: 0.6s }
+      - set:
+          target: e0
+          text: '[2/9](frac) × 3 = [2/9](frac) + [2/9](frac) + [2/9](frac) = [6/9](frac)'
+  - title: 分数乘分数
+    say: '{a}/{b} × {c}/{d}，就是求 {a}/{b} 的 {c}/{d} 是多少。'
+    do:
+      - highlight: sq
+      - show: { target: e1, together: true }
+  - title: '先取 {a}/{b}'
+    say: '竖着平均分成 {b} 份，取 {a} 份。'
+    do:
+      - set: { target: sq, shadeCols: '{a}', duration: 1s }
+  - title: '再取 {c}/{d}'
+    say: '横着平均分成 {d} 份，取 {c} 份；重叠部分就是结果。'
+    do:
+      - set: { target: sq, shadeRows: '{c}', duration: 1s }
+      - highlight: sq.overlap
+  - title: 数一数
+    say: '一共 {b * d} 格，重叠 {a * c} 格，是 {a * c}/{b * d}。'
+    do:
+      - ask: true
+      - set: { target: e1, text: '[{a}/{b}](frac) × [{c}/{d}](frac) = [{a * c}/{b * d}](frac)' }
+    try:
+      task: '{a}/{b} × {c}/{d} 等于多少？'
+      choose:
+        answer: '{a * c}/{b * d}'
+        options:
+          - '{a * c}/{b * d}'
+          - '{a + c}/{b + d}'
+          - '{a * d == a + c && b * c == b + d ? a * c : a * d}/{a * d == a + c && b * c == b + d ? b + d : b * c}'
+
+keyPoints:
+  - 分数乘整数，用分子与整数相乘的积作分子，分母不变
+  - 分数乘分数，用分子相乘的积作分子，分母相乘的积作分母；能约分的先约分

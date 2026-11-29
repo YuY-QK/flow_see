@@ -442,17 +442,16 @@
 - 元信息：summary：分子比分母小的是真分数；分子大于或等于分母的是假分数，可以写成带分数；tags [真分数, 假分数, 带分数, 互化]；cover “7/4=1¾”；related [fraction-unit-one, fraction-and-division]；recommended
 - 舞台：800 × 450；params `n: 7`、`d: 4`；explore d 滑块“分母” 2–6，n 滑块“分子” `d + 1`–`2 * d - 1`
 - 零件：
-  - `c` = fraction-circle，parts `{d}`，take 0，wholes 2，radius 80，at [200, 150]
-  - `line` = numberline，from 0，to 2，step `{1 / d}`，labels fraction，length 600，marks [`{n / d}`]，at [100, 320]
-  - `e1` = text，`'[{n}/{d}](frac) ='`，size 36，at [560, 120]
-  - `e2` = text，`'{mixed(n, d)}'`，size 36，at [660, 120]，hidden（答对后显示带分数）
+  - `c` = fraction-circle，parts `{d}`，take 0，wholes 2，radius 80，at [220, 145]
+  - `line` = numberline，from 0，to 2，step `{1 / d}`，labels fraction，length 600，marks [`{n / d}`]，at [100, 325]
+  - `e1` = text，`'[{d - 1}/{d}](frac)'`，size 36，at [580, 145]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 真分数 | 分子比分母小的分数叫真分数，比 1 小。 | c.take → {d - 1}（1s） | — |
-| 2 | 超过一个 | 再涂，一个圆涂满了，就是 {d}/{d} = 1。 | c.take → {d}（0.5s） | — |
-| 3 | 假分数 | 一共涂 {n} 份，是 {n}/{d}，分子比分母大，叫假分数。 | c.take → {n}（1s）；高亮 line | — |
-| 4 | 写成带分数 | 涂满 1 个圆，还多 {n - d} 份，写成 {mixed(n, d)}，叫带分数。 | ‖ 显示 e2 | choose 答案 `{mixed(n, d)}`（选项 `{mixed(n, d)}`、`[{n - d}/{d}](frac)`、`[1 {d}/{n}](frac)`）“{n}/{d} 写成带分数是多少？”；提示：{n} 里面有几个 {d}，还剩几？ |
+| 1 | 真分数 | 分子比分母小的分数叫真分数，比 1 小。 | c.take → {d - 1}（1s）＋ 显示 e1 | — |
+| 2 | 超过一个 | 再涂，一个圆涂满了，就是 {d}/{d} = 1。 | c.take → {d}（0.5s）＋ e1.text → `'[{d}/{d}](frac) = 1'` | — |
+| 3 | 假分数 | 一共涂 {n} 份，是 {n}/{d}，分子比分母大，叫假分数。 | c.take → {n}（1s）＋ e1.text → `'[{n}/{d}](frac)'`；高亮 line | — |
+| 4 | 写成带分数 | 涂满 1 个圆，还多 {n - d} 份，写成 1 又 {n - d}/{d}。 | e1.text → `'[{n}/{d}](frac) = [1 {n - d}/{d}](frac blank)'` ‖ e1.text → `'[{n}/{d}](frac) = {mixed(n, d)}'` | choose 答案 `'1 又 {n - d}/{d}'`（选项 `'1 又 {n - d}/{d}'`、`'{n - d}/{d}'`、`'1 又 {d}/{n}'`）“{n}/{d} 写成带分数是多少？”；提示：{n} 里面有几个 {d}，还剩几？ |
 
 - 要点：分子比分母小的分数叫真分数，真分数小于 1；分子比分母大或者分子和分母相等的分数叫假分数，假分数大于或等于 1；假分数化带分数：用分子除以分母，商是整数部分，余数是分子
 
@@ -461,31 +460,31 @@
 - 元信息：summary：分子分母同时乘或除以相同的数（0 除外），分数大小不变；tags [分数的基本性质, 分数大小不变]；cover “1/2=2/4”；related [simplify-common-denominator, fraction-unit-one]；recommended
 - 舞台：800 × 420；params `a: 1`、`b: 2`、`k: 2`；explore b 滑块“分母” 2–5，a 滑块“分子” 1–`b - 1`，k 滑块“同乘几” 2–4
 - 零件：
-  - `bar` = fraction-bar，parts `{b}`，take `{a}`，subdivide 1，width 560，height 60，at [400, 120]
-  - `eq` = text，`'[{a}/{b}](frac) = [{a * k}/{b * k}](frac blank)'`，size 40，at [400, 250]
-  - `rule` = text，`'分子、分母同时乘 {k}，大小不变'`，size 26，at [400, 340]，hidden
+  - `bar` = fraction-bar，parts `{b}`，take `{a}`，subdivide 1，width 560，height 60，at [400, 115]
+  - `eq` = text，`'[{a}/{b}](frac)'`，size 40，at [400, 240]
+  - `rule` = text，`'分子、分母同时乘 {k}，大小不变'`，size 26，at [400, 335]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 涂一涂 | 一条纸条平均分成 {b} 份，涂 {a} 份，是 {a}/{b}。 | 高亮 bar | — |
-| 2 | 再细分 | 每一份再平均分成 {k} 份，涂色部分没变。 | bar.subdivide → {k}（1.5s） | — |
+| 2 | 再细分 | 每一份再平均分成 {k} 份，涂色部分没变。 | bar.subdivide → {k}（1.5s）；eq.text → `'[{a}/{b}](frac) = [{a * k}/{b * k}](frac blank)'` | — |
 | 3 | 现在是几分之几 | 现在一共 {b * k} 份，涂了 {a * k} 份，是 {a * k}/{b * k}。 | ‖ eq.text → `'[{a}/{b}](frac) = [{a * k}/{b * k}](frac)'` | choose 答案 `{a * k}/{b * k}`（选项 `{a * k}/{b * k}`、`{a}/{b * k}`、`{a * k}/{b}`）“涂色部分现在是几分之几？” |
-| 4 | 基本性质 | 分子、分母同时乘相同的数，分数大小不变；同时除以相同的数也一样，0 除外。 | 显示 rule | — |
+| 4 | 基本性质 | 分子、分母同时乘或除以相同的数，0 除外，大小不变。 | 显示 rule | — |
 
-- 要点：分数的分子和分母同时乘或者除以相同的数（0 除外），分数的大小不变
+- 要点：分数的分子和分母同时乘或者除以相同的数（0 除外），分数的大小不变；利用分数的基本性质，可以把一个分数化成分母不同而大小不变的分数
 
 ### `gcf` 公因数与最大公因数
 - 位置：五下 · `fraction-forms` · 3.6 · shape、text、T1
 - 元信息：summary：两个数公有的因数是公因数，最大的是最大公因数；tags [公因数, 最大公因数]；cover “(12,18)=6”；related [lcm, simplify-common-denominator]
 - 舞台：800 × 450；无参数（12 和 18）
 - 零件：
-  - `c1` = shape circle，radius 150，fill false，stroke blue，at [300, 230]；`c2` = shape circle，radius 150，fill false，stroke orange，at [500, 230]；`l1` = label，`12 的因数`，at [220, 60]；`l2` = label，`18 的因数`，at [580, 60]
-  - 因数文字（每个一个 text 零件，size 30）：只属于 12 的 `f4`（4）at [220, 200]、`f12`（12）at [220, 270]；只属于 18 的 `f9`（9）at [580, 200]、`f18`（18）at [580, 270]；公有的 `f1`（1）at [400, 170]、`f2`（2）at [400, 220]、`f3`（3）at [400, 270]、`f6`（6）at [400, 320]
-  - `ans` = text，`'最大公因数是 [6](blank)'`，size 30，at [400, 420]
+  - `c1` = shape circle，radius 145，fill false，color blue，at [305, 225]；`c2` = shape circle，radius 145，fill false，color orange，at [495, 225]；`l1` = label，`12 的因数`，size 24，color blue，at [235, 52]；`l2` = label，`18 的因数`，size 24，color orange，at [565, 52]
+  - 因数文字（每个一个 text 零件）：只属于 12 的 `f4`（4）at [225, 195]、`f12`（12）at [225, 265]（size 28，blue）；只属于 18 的 `f9`（9）at [575, 195]、`f18`（18）at [575, 265]（size 28，orange）；公有的 `f1`（1）at [400, 148]、`f2`（2）at [400, 200]、`f3`（3）at [400, 252]、`f6`（6）at [400, 304]（size 26，green）
+  - `ans` = text，`'最大公因数是 [6](blank)'`，size 30，at [400, 412]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 两个数的因数 | 12 的因数：1、2、3、4、6、12；18 的因数：1、2、3、6、9、18。 | 高亮 c1；高亮 c2 | — |
+| 1 | 两个数的因数 | 左边圈放 12 的因数，右边圈放 18 的因数。 | 高亮 c1；高亮 c2 | — |
 | 2 | 公有的 | 两个圈重叠的部分是它们公有的因数：1、2、3、6。 | 高亮 f1 ＋ f2 ＋ f3 ＋ f6 | — |
 | 3 | 最大的 | 公因数里最大的是 6，叫最大公因数。 | ‖ 高亮 f6 ＋ ans.text → `'最大公因数是 6'` | tap 答案 f6（可点 f1、f2、f3、f4、f6、f9、f12、f18）“点出 12 和 18 的最大公因数。”；提示：在中间重叠的部分里找最大的。 |
 
@@ -496,18 +495,18 @@
 - 元信息：summary：约分把份数合并（用最大公因数约到最简）；通分把两个分数细分到相同的份数（用最小公倍数）；tags [约分, 通分, 最简分数, 公分母]；cover “6/8=3/4”；related [fraction-basic-property, gcf, lcm, fraction-add-sub-diff]；recommended
 - 舞台：800 × 450；无参数
 - 零件：
-  - `b1` = fraction-bar，parts 8，take 6，width 480，height 50，at [360, 90]
-  - `e1` = text，`'[6/8](frac) = [3/4](frac blank)'`，size 36，at [360, 170]
-  - `p` = fraction-bar，parts 2，take 1，width 480，height 50，color blue，at [360, 260]
-  - `q` = fraction-bar，parts 3，take 1，width 480，height 50，color green，at [360, 330]
-  - `e2` = text，`'[1/2](frac) = [3/6](frac)，[1/3](frac) = [2/6](frac blank)'`，size 30，at [360, 410]，hidden
+  - `b1` = fraction-bar，parts 8，take 6，width 480，height 46，at [400, 75]
+  - `e1` = text，`'[6/8](frac) = [3/4](frac blank)'`，size 36，at [400, 150]
+  - `p` = fraction-bar，parts 2，take 1，width 480，height 46，color blue，at [400, 240]，hidden
+  - `q` = fraction-bar，parts 3，take 1，width 480，height 46，color green，at [400, 310]，hidden
+  - `e2` = text，`'[1/2](frac) = [3/6](frac)，[1/3](frac) = [2/6](frac blank)'`，size 32，at [400, 395]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 约分 | 6/8：每 2 份合成 1 份，变成 3/4，大小不变。 | b1.parts → 4 ＋ b1.take → 3（1.5s） ‖ e1.text → `'[6/8](frac) = [3/4](frac)'` | choose 答案 3/4（选项 3/4、6/4、3/8）“6/8 约分后是多少？”；提示：分子分母同时除以 2。 |
-| 2 | 最简分数 | 3 和 4 只有公因数 1，3/4 是最简分数；约分时用最大公因数一次就约好。 | 高亮 e1 | — |
-| 3 | 通分 | 1/2 和 1/3 份不一样大，都细分成 6 份就能比了。 | p.subdivide → 3 ＋ q.subdivide → 2（1.5s）；显示 e2 ‖ e2.text → `'[1/2](frac) = [3/6](frac)，[1/3](frac) = [2/6](frac)'` | choose 答案 2/6（选项 1/6、2/6、3/6）“1/3 通分后是几分之几？” |
-| 4 | 公分母 | 6 是 2 和 3 的最小公倍数，通分时用它作公分母。 | 高亮 p ＋ 高亮 q | — |
+| 2 | 最简分数 | 3 和 4 只有公因数 1，3/4 就是最简分数。 | 高亮 e1 | — |
+| 3 | 通分 | 1/2 和 1/3 份不一样大，都细分成 6 份就能比了。 | 显示 [p, q, e2]；p.subdivide → 3 ＋ q.subdivide → 2（1.5s） ‖ e2.text → `'[1/2](frac) = [3/6](frac)，[1/3](frac) = [2/6](frac)'` | choose 答案 2/6（选项 1/6、2/6、3/6）“1/3 通分后是几分之几？” |
+| 4 | 公分母 | 6 是 2 和 3 的最小公倍数，通分时用它作公分母。 | 高亮 [p, q] | — |
 
 - 说明：第 1 步 fraction-bar 的 parts 从 8 变 4 是“合并”：X6 的 subdivide 只能细分，合并用 parts、take 直接 set（非连续，在动作过半时切换）；画面上是分割线突然减少，符合“合成一份”的意思。
 - 要点：把一个分数化成和它相等、分子分母都比较小的分数叫约分，约到分子分母只有公因数 1 为止；把异分母分数化成和原来相等的同分母分数叫通分，一般用最小公倍数作公分母
@@ -517,14 +516,14 @@
 - 元信息：summary：分数单位不同不能直接加减，先通分；tags [异分母分数加减, 通分, 分数加法]；cover “1/2+1/3”；related [simplify-common-denominator, fraction-add-sub-same]；recommended
 - 舞台：800 × 420；params `p: 2`、`q: 3`；derived `m: lcm(p, q)`；explore p 滑块 2–5，q 滑块 `p + 1`–6
 - 零件：
-  - `a` = fraction-bar，parts `{p}`，take 1，width 480，height 50，color blue，at [360, 90]
-  - `b` = fraction-bar，parts `{q}`，take 1，width 480，height 50，color green，at [360, 160]
-  - `eq` = text，`'[1/{p}](frac) + [1/{q}](frac) = [{m / p}/{m}](frac) + [{m / q}/{m}](frac) = [{m / p + m / q}/{m}](frac blank)'`，size 30，at [400, 280]
+  - `a` = fraction-bar，parts `{p}`，take 1，width 480，height 50，color blue，at [400, 90]
+  - `b` = fraction-bar，parts `{q}`，take 1，width 480，height 50，color green，at [400, 165]
+  - `eq` = text，`'[1/{p}](frac) + [1/{q}](frac)'`，size 32，at [400, 285]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 份不一样大 | 1/{p} 和 1/{q} 的一份不一样大，不能直接加。 | 高亮 a ＋ 高亮 b | — |
-| 2 | 通分 | 都细分成 {m} 份：1/{p} = {m / p}/{m}，1/{q} = {m / q}/{m}。 | a.subdivide → {m / p} ＋ b.subdivide → {m / q}（1.5s） | — |
+| 1 | 份不一样大 | 1/{p} 和 1/{q} 的一份不一样大，不能直接加。 | 高亮 [a, b] | — |
+| 2 | 通分 | 都细分成 {m} 份：变成 {m / p}/{m} 和 {m / q}/{m}。 | a.subdivide → {m / p} ＋ b.subdivide → {m / q}（1.5s）；eq.text → `'[1/{p}](frac) + [1/{q}](frac) = [{m / p}/{m}](frac) + [{m / q}/{m}](frac) = [{m / p + m / q}/{m}](frac blank)'` | — |
 | 3 | 再相加 | 分数单位相同了，{m / p} 份加 {m / q} 份。 | ‖ eq.text → `'[1/{p}](frac) + [1/{q}](frac) = [{m / p}/{m}](frac) + [{m / q}/{m}](frac) = [{m / p + m / q}/{m}](frac)'` | choose 答案 `{m / p + m / q}/{m}`（选项 `{m / p + m / q}/{m}`、`2/{p + q}`、`2/{m}`）“1/{p} + 1/{q} 等于多少？”；提示：先通分，再把分子相加。 |
 
 - 要点：异分母分数相加减，先通分，然后按照同分母分数加减法的方法计算；结果能约分的要约成最简分数
@@ -534,18 +533,18 @@
 - 元信息：summary：分数乘整数是求几个相同分数的和；分数乘分数，分子乘分子、分母乘分母；tags [分数乘法, 分数乘整数, 分数乘分数, 面积模型]；cover “2/3×4/5”；related [decimal-times-decimal, fraction-divide, fraction-word-mult]；recommended
 - 舞台：800 × 450；params `a: 2`、`b: 3`、`c: 4`、`d: 5`（a/b × c/d）；explore b 滑块 2–5，a 滑块 1–`b - 1`，d 滑块 2–6，c 滑块 1–`d - 1`
 - 零件：
-  - `bar` = fraction-bar，parts 9，take 0，width 450，height 40，at [300, 60]（3 个 2/9）
-  - `e0` = text，`'[2/9](frac) × 3 = [2/9](frac) + [2/9](frac) + [2/9](frac) = [6/9](frac)'`，size 28，at [300, 120]
-  - `sq` = fraction-area，rows `{d}`，cols `{b}`，shadeRows 0，shadeCols 0，size 260，at [60, 170]
-  - `e1` = text，`'[{a}/{b}](frac) × [{c}/{d}](frac) = [{a * c}/{b * d}](frac blank)'`，size 34，at [560, 300]
+  - `bar` = fraction-bar，parts 9，take 0，width 450，height 40，at [400, 58]（3 个 2/9）
+  - `e0` = text，`'[2/9](frac) × 3 = [2/9](frac) + [2/9](frac) + [2/9](frac)'`，size 28，at [400, 118]
+  - `sq` = fraction-area，rows `{d}`，cols `{b}`，shadeRows 0，shadeCols 0，size 250，at [80, 175]
+  - `e1` = text，`'[ {a}/{b} ](frac) × [ {c}/{d} ](frac) = [{a * c}/{b * d}](frac blank)'`，size 34，at [560, 300]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 分数乘整数 | 2/9 × 3，就是 3 个 2/9 相加，等于 6/9。 | bar.take → 2；bar.take → 4；bar.take → 6（每步 0.6s） | — |
-| 2 | 分数乘分数 | {a}/{b} × {c}/{d}，就是求 {a}/{b} 的 {c}/{d} 是多少。 | 高亮 sq | — |
+| 1 | 分数乘整数 | 2/9 × 3，就是 3 个 2/9 相加，等于 6/9。 | bar.take → 2；bar.take → 4；bar.take → 6（每步 0.6s）；e0.text → `'[2/9](frac) × 3 = [2/9](frac) + [2/9](frac) + [2/9](frac) = [6/9](frac)'` | — |
+| 2 | 分数乘分数 | {a}/{b} × {c}/{d}，就是求 {a}/{b} 的 {c}/{d} 是多少。 | 高亮 sq ＋ 显示 e1 | — |
 | 3 | 先取 {a}/{b} | 竖着平均分成 {b} 份，取 {a} 份。 | sq.shadeCols → {a}（1s） | — |
 | 4 | 再取 {c}/{d} | 横着平均分成 {d} 份，取 {c} 份；重叠部分就是结果。 | sq.shadeRows → {c}（1s）；高亮 sq.overlap | — |
-| 5 | 数一数 | 一共 {b * d} 格，重叠 {a * c} 格，是 {a * c}/{b * d}。 | ‖ e1.text → `'[{a}/{b}](frac) × [{c}/{d}](frac) = [{a * c}/{b * d}](frac)'` | choose 答案 `{a * c}/{b * d}`（选项 `{a * c}/{b * d}`、`{a + c}/{b + d}`、`{a * d}/{b * c}`） |
+| 5 | 数一数 | 一共 {b * d} 格，重叠 {a * c} 格，是 {a * c}/{b * d}。 | ‖ e1.text → `'[{a}/{b}](frac) × [{c}/{d}](frac) = [{a * c}/{b * d}](frac)'` | choose 答案 `{a * c}/{b * d}`（带选项去重兜底） |
 
 - 要点：分数乘整数，用分子与整数相乘的积作分子，分母不变；分数乘分数，用分子相乘的积作分子，分母相乘的积作分母；能约分的先约分
 
@@ -554,11 +553,11 @@
 - 元信息：summary：乘积是 1 的两个数互为倒数；除以一个数（0 除外）等于乘它的倒数；tags [分数除法, 倒数, 除以分数]；cover “÷1/3=×3”；related [fraction-times, fraction-word-div]；recommended
 - 舞台：800 × 450；无参数
 - 零件：
-  - `t` = tape-diagram，lens [[1, 1]]，segLabels [['1', '1']]，ticks [6]，unit 240，at [100, 100]
-  - `e1` = text，`'2 ÷ [1/3](frac) = [6](blank)'`，size 34，at [400, 200]
+  - `t` = tape-diagram，lens [[1, 1]]，segLabels [['1', '1']]，ticks [6]，unit 240，at [160, 100]
+  - `e1` = text，`'2 ÷ [1/3](frac) = [6](blank)'`，size 34，at [400, 195]
   - `e2` = text，`'2 × 3 = 6'`，size 30，at [400, 260]，hidden
   - `rec` = text，`'[1/3](frac) 和 3 互为倒数：[1/3](frac) × 3 = 1'`，size 28，at [400, 330]，hidden
-  - `rule` = text，`'除以一个数（0 除外），等于乘这个数的倒数'`，size 26，color accent，at [400, 400]，hidden
+  - `rule` = text，`'除以一个数（0 除外），等于乘这个数的倒数'`，size 26，color accent，at [400, 398]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -575,7 +574,7 @@
 - 元信息：summary：分数混合运算顺序和整数一样，运算定律同样适用；tags [分数混合运算, 简便运算, 乘法分配律]；cover “(1/2+1/3)×6”；related [fraction-times, mixed-order]
 - 舞台：800 × 420；无参数
 - 零件：
-  - `x` = expr-steps，lines ['([1/2](frac) + [1/3](frac)) × 6', '[1/2](frac) × 6 + [1/3](frac) × 6', '3 + 2', '5']，notes ['', '乘法分配律', '', '']，show 1，at [100, 80]
+  - `x` = expr-steps，lines ['([1/2](frac) + [1/3](frac)) × 6', '[1/2](frac) × 6 + [1/3](frac) × 6', '3 + 2', '5']，notes ['', '乘法分配律', '', '']，show 1，size 36，at [130, 85]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|

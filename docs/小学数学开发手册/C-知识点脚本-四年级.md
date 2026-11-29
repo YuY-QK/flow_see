@@ -127,23 +127,23 @@
 ### `add-laws` 加法交换律、结合律
 - 位置：四上 · `operation-laws` · 3.6 · tape-diagram
 - 元信息：summary：交换加数位置和不变；先加前两个或后两个，和不变；tags [加法交换律, 加法结合律, 运算定律, 简便计算]；cover “a+b=b+a”；related [commute-add, mult-laws, simplify-calc]
-- 舞台：800 × 420；params `a: 88`、`b: 104`、`c: 96`；presets：`{88, 104, 96}`、`{45, 73, 27}`、`{125, 68, 75}`
+- 舞台：800 × 420；params `e: 1`；derived `a`、`b`、`c` 按 `e` 取值；explore `e` 按钮组“算式” `{88, 104, 96}` / `{45, 73, 27}` / `{125, 68, 75}`；presets 同步
 - 零件：
-  - `t` = tape-diagram，lens [[`{a / 20}`, `{b / 20}`]]，segLabels [[`'{a}'`, `'{b}'`]]，unit 20，at [100, 90]
-  - `f1` = text，`'{a} + {b} = {b} + {a}'`，size 30，at [400, 170]，hidden
-  - `law1` = text，`'a + b = b + a'`，size 28，color accent，at [400, 220]，hidden
-  - `f2` = text，`'({a} + {b}) + {c} = {a} + ({b} + {c})'`，size 30，at [400, 290]，hidden
-  - `law2` = text，`'(a + b) + c = a + (b + c)'`，size 28，color accent，at [400, 340]，hidden
+  - `t` = tape-diagram，lens [[`{a / 10}`, `{b / 10}`]]，segLabels [[`'{a}'`, `'{b}'`]]，segColors [[blue, orange]]，unit 20，at [110, 90]
+  - `f1` = text，`'{a} + {b} = {b} + {a}'`，size 30，at [400, 160]，hidden
+  - `law1` = text，`'a + b = b + a'`，size 28，color accent，at [400, 210]，hidden
+  - `f2` = text，`'({a} + {b}) + {c}'`，size 30，at [400, 280]，hidden
+  - `law2` = text，`'(a + b) + c = a + (b + c)'`，size 28，color accent，at [400, 335]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 两段路 | 先走 {a} 米，再走 {b} 米。 | 高亮 t | — |
-| 2 | 换个顺序 | 先走 {b} 米再走 {a} 米，总长一样。 | t.lens → [[`{b / 20}`, `{a / 20}`]] ＋ t.segLabels → [[`'{b}'`, `'{a}'`]]；显示 f1 | — |
+| 2 | 换个顺序 | 先走 {b} 米再走 {a} 米，总长一样。 | t.lens → [[`{b / 10}`, `{a / 10}`]]、t.segLabels → [[`'{b}'`, `'{a}'`]]、t.segColors → [[orange, blue]]；显示 f1 | — |
 | 3 | 交换律 | 两个数相加，交换位置，和不变，叫加法交换律。 | 显示 law1 | — |
-| 4 | 三段路 | 三个数相加，先加前两个或先加后两个，和不变。 | t.lens → [[`{a / 20}`, `{b / 20}`, `{c / 20}`]] ＋ t.segLabels → [[`'{a}'`, `'{b}'`, `'{c}'`]]；显示 f2 | — |
-| 5a（when `{a == 88}`） | 结合律 | 这叫加法结合律。104 和 96 能凑成 200，先加它们。 | 显示 law2 ‖ — | choose 答案 104 + 96（选项 88 + 104、104 + 96）“哪两个数先加更简便？” |
-| 5b（when `{a == 45}`） | 结合律 | 这叫加法结合律。73 和 27 能凑成 100，先加它们。 | 显示 law2 ‖ — | choose 答案 73 + 27（选项 45 + 73、73 + 27） |
-| 5c（when `{a == 125}`） | 结合律 | 这叫加法结合律。125 和 75 能凑成 200，先加它们。 | 显示 law2 ‖ — | choose 答案 125 + 75（选项 125 + 68、125 + 75） |
+| 4 | 三段路 | 三个数相加，先加前两个或先加后两个，和不变。 | t.lens → [[`{a / 10}`, `{b / 10}`, `{c / 10}`]]、t.segLabels → [[`'{a}'`, `'{b}'`, `'{c}'`]]、t.segColors → [[blue, orange, green]]；显示 f2 | — |
+| 5a（when `{e == 1}`） | 结合律 | 这叫加法结合律。104 和 96 能凑成 200，先加它们。 | 显示 law2 ‖ f2.text → `'({a} + {b}) + {c} = {a} + ({b} + {c}) = {a + b + c}'` | choose 答案 104 + 96（选项 88 + 104、104 + 96）“哪两个数先加更简便？” |
+| 5b（when `{e == 2}`） | 结合律 | 这叫加法结合律。73 和 27 能凑成 100，先加它们。 | 显示 law2 ‖ f2.text → `'({a} + {b}) + {c} = {a} + ({b} + {c}) = {a + b + c}'` | choose 答案 73 + 27（选项 45 + 73、73 + 27） |
+| 5c（when `{e == 3}`） | 结合律 | 这叫加法结合律。125 和 75 能凑成 200，先加它们。 | 显示 law2 ‖ f2.text → `'({a} + {b}) + {c} = ({a} + {c}) + {b} = {a + b + c}'` | choose 答案 125 + 75（选项 125 + 68、125 + 75） |
 
 - 要点：加法交换律：a + b = b + a；加法结合律：(a + b) + c = a + (b + c)；运用它们把能凑成整十、整百的数先加，计算更简便
 
@@ -349,9 +349,9 @@
 - 元信息：summary：连续减两个数等于减它们的和；连续除以两个数等于除以它们的积；tags [减法的性质, 除法的性质, 简便运算]；cover “a−b−c=a−(b+c)”；related [simplify-calc, add-laws]
 - 舞台：800 × 420；无参数
 - 零件：
-  - `t` = tape-diagram，lens [[5, 2, 3]]，segLabels [['', '76', '24']]，segColors [[blue, orange, green]]，braces [{ row: 1, from: 1, to: 3, label: '480', side: top }]，unit 50，at [100, 120]
-  - `f1` = text，`'480 − 76 − 24 = 480 − (76 + 24) = [380](blank)'`，size 28，at [400, 220]
-  - `law1` = text，`'a − b − c = a − (b + c)'`，size 26，color accent，at [400, 270]，hidden
+  - `t` = tape-diagram，lens [[5, 2, 3]]，segLabels [['', '76', '24']]，segColors [[blue, orange, green]]，braces [{ row: 1, from: 1, to: 3, label: '480', side: top }]，unit 50，at [150, 115]
+  - `f1` = text，`'480 − 76 − 24 = 480 − (76 + 24) = [380](blank)'`，size 28，at [400, 225]
+  - `law1` = text，`'a − b − c = a − (b + c)'`，size 26，color accent，at [400, 275]，hidden
   - `f2` = text，`'600 ÷ 25 ÷ 4 = 600 ÷ (25 × 4) = 6'`，size 28，at [400, 330]，hidden
   - `law2` = text，`'a ÷ b ÷ c = a ÷ (b × c)'`，size 26，color accent，at [400, 380]，hidden
 
@@ -373,15 +373,15 @@
 - 元信息：summary：字母可以表示任意的数，也可以表示运算律和公式；tags [用字母表示数, 含有字母的式子, 公式, 运算律]；cover “a+28”；related [add-laws, rect-perimeter, rect-area]；recommended
 - 舞台：800 × 450；params `a: 9`；explore a 滑块“小明几岁” 1–15
 - 零件：
-  - `t` = tape-diagram，lens [[`{a / 3}`], [`{a / 3}`, `{28 / 3}`]]，segLabels [[`'{a} 岁'`], [`'{a} 岁'`, '28 岁']]，rowLabels [小明, 爸爸]，unit 18，at [140, 100]
-  - `e1` = text，`'爸爸：{a} + 28 = {a + 28}（岁）'`，size 30，at [400, 210]
-  - `e2` = text，`'小明 a 岁，爸爸 [a + 28](blank) 岁'`，size 30，at [400, 270]，hidden
-  - `fs` = text，`'a + b = b + a　S = ab　C = 2(a + b)'`，size 28，color accent，at [400, 360]，hidden
+  - `t` = tape-diagram，lens [[`{(a + 3) / 2}`], [`{(a + 3) / 2}`, 14]]，segLabels [[`'{a} 岁'`], [`'{a} 岁'`, '28 岁']]，rowLabels [小明, 爸爸]，unit 24，at [140, 100]
+  - `e1` = text，`'爸爸：{a} + 28 = {a + 28}（岁）'`，size 30，at [400, 235]
+  - `e2` = text，`'小明 a 岁，爸爸 [a + 28](blank) 岁'`，size 30，at [400, 295]，hidden
+  - `fs` = text，`'a + b = b + a　S = ab　C = 2(a + b)'`，size 28，color accent，at [400, 370]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 年龄差 | 小明 {a} 岁，爸爸比他大 28 岁，爸爸 {a + 28} 岁。 | 高亮 t；高亮 e1 | — |
-| 2 | 年龄会变 | 每过一年都会变，可是爸爸总比小明大 28 岁。 | t.lens → [[`{(a + 3) / 3}`], [`{(a + 3) / 3}`, `{28 / 3}`]] ＋ e1.text → `'爸爸：{a + 3} + 28 = {a + 31}（岁）'`（2s） | — |
+| 2 | 年龄会变 | 每过一年都会变，可是爸爸总比小明大 28 岁。 | t.lens → [[`{(a + 6) / 2}`], [`{(a + 6) / 2}`, 14]] ＋ t.segLabels → [[`'{a + 3} 岁'`], [`'{a + 3} 岁'`, '28 岁']] ＋ e1.text → `'爸爸：{a + 3} + 28 = {a + 31}（岁）'`（2s） | — |
 | 3 | 用字母表示 | 小明的年龄用 a 表示，爸爸就是 a + 28。 | 显示 e2 ‖ e2.text → `'小明 a 岁，爸爸 a + 28 岁'` | choose 答案 a + 28（选项 a + 28、28a、a − 28）“小明 a 岁，爸爸几岁？” |
 | 4 | 表示规律 | 字母还能表示运算律和公式。 | 显示 fs | — |
 
@@ -506,13 +506,13 @@
 - 元信息：summary：两人相向而行，每分钟一起走“速度和”，路程 = 速度和 × 时间；tags [相遇问题, 行程问题, 速度和]；cover “相遇”；related [mixed-apply]；recommended
 - 舞台：800 × 450；params `v1: 60`、`v2: 40`、`t: 5`；derived `s: (v1 + v2) * t`；explore v1 滑块“小明速度” 40–80（步长 10），v2 滑块“小红速度” 30–70（步长 10），t 滑块“几分相遇” 3–8
 - 零件：
-  - `tr` = track，length 600，distance `{s}`，unitText 米，ends [小明家, 小红家]，movers [{ from: 0, speed: '{v1}', asset: boy, label: '{v1} 米/分' }, { from: 1, speed: '{v2}', asset: girl, label: '{v2} 米/分' }]，t 0，showGap true，at [100, 160]
-  - `eq` = expr-steps，lines [`'({v1} + {v2}) × {t}'`, `'{v1 + v2} × {t}'`, `'{s}（米）'`]，show 0，at [300, 330]
+  - `tr` = track，length 550，distance `{s}`，unitText 米，ends [小明家, 小红家]，movers [{ from: 0, speed: '{v1}', asset: boy, label: '{v1} 米/分' }, { from: 1, speed: '{v2}', asset: girl, label: '{v2} 米/分' }]，t 0，showGap true，at [125, 168]
+  - `eq` = expr-steps，lines [`'({v1} + {v2}) × {t}'`, `'{v1 + v2} × {t}'`, `'{s}（米）'`]，size 28，show 0，at [305, 338]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 同时出发 | 两人从两家同时出发，相向而行，{t} 分钟后相遇。 | 高亮 tr | — |
-| 2 | 走 1 分钟 | 1 分钟，两人一共走了 {v1} + {v2} = {v1 + v2} 米。 | tr.t → 1（2s，linear） | — |
+| 2 | 走 1 分钟 | 1 分钟，两人共走 {v1} + {v2} = {v1 + v2} 米。 | tr.t → 1（2s，linear） | — |
 | 3 | 越走越近 | 每过 1 分钟，两人之间就近 {v1 + v2} 米。 | tr.t → {t}（{t}s，linear） | — |
 | 4 | 相遇 | 相遇时，两人走的路合起来正好是全程。 | 高亮 tr ‖ eq.show → 99 | choose 答案 {s}（min 100，max 1200）“两家相距多少米？”；提示：速度和 × 时间。 |
 
@@ -523,10 +523,10 @@
 - 元信息：summary：先求什么、再求什么，分步列式后合成综合算式；tags [解决问题, 三步计算, 综合算式, 线段图]；cover “综合算式”；related [mixed-order, meeting-problem]
 - 舞台：800 × 450；无参数（题目：学校买了 3 箱水彩笔，每箱 12 盒，每盒 8 元，一共多少元？）
 - 零件：
-  - `t` = tape-diagram，lens [[4, 4, 4]]，segLabels [['12 盒', '12 盒', '12 盒']]，rowLabels [盒数]，unit 60，at [120, 90]
-  - `s1` = text，`'① 一共多少盒：12 × 3 = [36](blank)（盒）'`，size 26，at [400, 190]
-  - `s2` = text，`'② 一共多少元：36 × 8 = [288](blank)（元）'`，size 26，at [400, 240]，hidden
-  - `all` = text，`'综合算式：12 × 3 × 8 = 288（元）'`，size 28，color accent，at [400, 320]，hidden
+  - `t` = tape-diagram，lens [[4, 4, 4]]，segLabels [['12 盒', '12 盒', '12 盒']]，rowLabels [盒数]，unit 45，at [140, 100]
+  - `s1` = text，`'① 一共多少盒：12 × 3 = [36](blank)（盒）'`，size 28，at [400, 195]
+  - `s2` = text，`'② 一共多少元：36 × 8 = [288](blank)（元）'`，size 28，at [400, 255]，hidden
+  - `all` = text，`'综合算式：12 × 3 × 8 = 288（元）'`，size 30，color accent，at [400, 335]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|

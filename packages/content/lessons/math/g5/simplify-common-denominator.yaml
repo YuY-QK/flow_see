@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: simplify-common-denominator
+title: 约分与通分
+summary: 约分把份数合并（用最大公因数约到最简）；通分把两个分数细分到相同的份数（用最小公倍数）
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [约分, 通分, 最简分数, 公分母]
+cover: { text: 6/8=3/4 }
+related: [fraction-basic-property, gcf, lcm, fraction-add-sub-diff]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: b1
+    type: fraction-bar
+    parts: 8
+    take: 6
+    width: 480
+    height: 46
+    at: [400, 75]
+  - id: e1
+    type: text
+    text: '[6/8](frac) = [3/4](frac blank)'
+    size: 36
+    at: [400, 150]
+  - id: p
+    type: fraction-bar
+    parts: 2
+    take: 1
+    width: 480
+    height: 46
+    color: blue
+    at: [400, 240]
+    hidden: true
+  - id: q
+    type: fraction-bar
+    parts: 3
+    take: 1
+    width: 480
+    height: 46
+    color: green
+    at: [400, 310]
+    hidden: true
+  - id: e2
+    type: text
+    text: '[1/2](frac) = [3/6](frac)，[1/3](frac) = [2/6](frac blank)'
+    size: 32
+    at: [400, 395]
+    hidden: true
+
+steps:
+  - title: 约分
+    say: 6/8：每 2 份合成 1 份，变成 3/4，大小不变。
+    do:
+      - set: { target: b1, parts: 4, take: 3, duration: 1.5s }
+      - ask: true
+      - set: { target: e1, text: '[6/8](frac) = [3/4](frac)' }
+    try:
+      task: 6/8 约分后是多少？
+      choose:
+        answer: 3/4
+        options: [3/4, 6/4, 3/8]
+      hints:
+        - 分子分母同时除以 2。
+  - title: 最简分数
+    say: 3 和 4 只有公因数 1，3/4 就是最简分数。
+    do:
+      - highlight: e1
+  - title: 通分
+    say: 1/2 和 1/3 份不一样大，都细分成 6 份就能比了。
+    do:
+      - show: [p, q, e2]
+      - set: { target: p, subdivide: 3, duration: 1.5s }
+      - set: { target: q, subdivide: 2, duration: 1.5s, together: true }
+      - ask: true
+      - set: { target: e2, text: '[1/2](frac) = [3/6](frac)，[1/3](frac) = [2/6](frac)' }
+    try:
+      task: 1/3 通分后是几分之几？
+      choose:
+        answer: 2/6
+        options: [1/6, 2/6, 3/6]
+  - title: 公分母
+    say: 6 是 2 和 3 的最小公倍数，通分时用它作公分母。
+    do:
+      - highlight: [p, q]
+
+keyPoints:
+  - 把一个分数化成和它相等、分子分母都比较小的分数叫约分，约到分子分母只有公因数 1 为止
+  - 把异分母分数化成和原来相等的同分母分数叫通分，一般用最小公倍数作公分母

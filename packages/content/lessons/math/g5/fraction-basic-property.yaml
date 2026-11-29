@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: fraction-basic-property
+title: 分数的基本性质
+summary: 分子分母同时乘或除以相同的数（0 除外），分数大小不变
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [分数的基本性质, 分数大小不变]
+cover: { text: 1/2=2/4 }
+related: [simplify-common-denominator, fraction-unit-one]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  a: 1
+  b: 2
+  k: 2
+
+explore:
+  - { param: b, control: slider, label: 分母, min: 2, max: 5 }
+  - { param: a, control: slider, label: 分子, min: 1, max: 'b - 1' }
+  - { param: k, control: slider, label: 同乘几, min: 2, max: 4 }
+
+objects:
+  - id: bar
+    type: fraction-bar
+    parts: '{b}'
+    take: '{a}'
+    subdivide: 1
+    width: 560
+    height: 60
+    at: [400, 115]
+  - id: eq
+    type: text
+    text: '[{a}/{b}](frac)'
+    size: 40
+    at: [400, 240]
+  - id: rule
+    type: text
+    text: '分子、分母同时乘 {k}，大小不变'
+    size: 26
+    at: [400, 335]
+    hidden: true
+
+steps:
+  - title: 涂一涂
+    say: '一条纸条平均分成 {b} 份，涂 {a} 份，是 {a}/{b}。'
+    do:
+      - highlight: bar
+  - title: 再细分
+    say: '每一份再平均分成 {k} 份，涂色部分没变。'
+    do:
+      - set: { target: bar, subdivide: '{k}', duration: 1.5s }
+      - set: { target: eq, text: '[{a}/{b}](frac) = [{a * k}/{b * k}](frac blank)' }
+  - title: 现在是几分之几
+    say: '现在一共 {b * k} 份，涂了 {a * k} 份，是 {a * k}/{b * k}。'
+    do:
+      - ask: true
+      - set: { target: eq, text: '[{a}/{b}](frac) = [{a * k}/{b * k}](frac)' }
+    try:
+      task: 涂色部分现在是几分之几？
+      choose:
+        answer: '{a * k}/{b * k}'
+        options:
+          - '{a * k}/{b * k}'
+          - '{a}/{b * k}'
+          - '{a * k}/{b}'
+  - title: 基本性质
+    say: 分子、分母同时乘或除以相同的数，0 除外，大小不变。
+    do:
+      - show: rule
+
+keyPoints:
+  - 分数的分子和分母同时乘或者除以相同的数（0 除外），分数的大小不变
+  - 利用分数的基本性质，可以把一个分数化成分母不同而大小不变的分数

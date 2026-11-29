@@ -124,19 +124,19 @@
 - 元信息：summary：把一个数看作一份，另一个数有几个这样的一份就是几倍；tags [倍, 几倍, 求一个数的几倍, 线段图]；cover “3倍”；related [mult-meaning, divide-by-table]；recommended
 - 舞台：800 × 420；params `u: 2`、`k: 4`；derived `w: u * k`；explore u 滑块“胡萝卜几根” 2–5，k 滑块“几倍” 2–6
 - 零件：
-  - `carrot` = counters，count `{u}`，row，size 36，color orange，at [140, 60]
-  - `radish` = counters，count `{w}`，row，size 36，color blue，at [140, 140]
-  - `rl1` = label，`胡萝卜`，at [70, 78]；`rl2` = label，`白萝卜`，at [70, 158]
-  - `tape` = tape-diagram，lens `[['{u}'], ['{w}']]`，ticks `[1, '{k}']`（第一行不分，第二行等分 k 份），rowLabels [胡萝卜, 白萝卜]，unit 30，at [140, 260]，hidden
-  - `eq` = text，`'{w} ÷ {u} = [{k}](blank)'`，size 36，at [620, 300]
+  - `carrot` = counters，count `{u}`，row，size `{w > 20 ? 18 : w > 12 ? 24 : 32}`，color orange，at [142, 62]
+  - `radish` = counters，count `{w}`，row，size `{w > 20 ? 18 : w > 12 ? 24 : 32}`，color blue，at [142, 138]
+  - `rl1` = label，`胡萝卜`，size 22，at [58, 78]；`rl2` = label，`白萝卜`，size 22，at [58, 154]
+  - `tape` = tape-diagram，lens `[['{u}'], ['{w}']]`，ticks `[1, '{k}']`（第一行不分，第二行等分 k 份），rowLabels [胡萝卜, 白萝卜]，unit `{w > 18 ? 16 : w > 10 ? 22 : 32}`，at [140, 235]，hidden
+  - `eq` = text，`'{w} ÷ {u} = [{k}](blank)'`，size 36，at [400, 372]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 一份 | 胡萝卜 {u} 根，把 {u} 根看作一份。 | 高亮 carrot | — |
-| 2 | 圈一圈 | 白萝卜每 {u} 根圈一圈，圈出 {k} 份。 | 重复 k 次：从 radish 拆 {u} 个为 grp{i}（offset [`{(i - 1) * 8}`, 0]，每组之间留出 8 像素空隙） | — |
+| 2 | 圈一圈 | 白萝卜每 {u} 根圈一圈，圈出 {k} 份。 | 重复 k 次：从 radish 拆 {u} 个为 grp{i}（offset [`{(k - i) * 8}`, 0]，每组之间留出 8 像素空隙） | — |
 | 3 | 几倍 | 白萝卜有 {k} 个 {u} 根，是胡萝卜的 {k} 倍。 | ‖ 重复 k 次：高亮 grp{i}（together） | choose 答案 {k}（min 2，max 9）“白萝卜是胡萝卜的几倍？”；提示：数一数圈出了几份。 |
 | 4 | 线段图 | 画成线段图：一份是 {u}，白萝卜有 {k} 份。 | 显示 tape | — |
-| 5 | 列算式 | 求几倍用除法：{w} ÷ {u} = {k}。 | ‖ eq.text → `'{w} ÷ {u} = {k}'` | choose 答案 {k} |
+| 5 | 列算式 | 求几倍用除法：{w} ÷ {u} = {k}。 | 显示 eq ‖ eq.text → `'{w} ÷ {u} = {k}'` | choose 答案 {k} |
 
 - 要点：求一个数是另一个数的几倍，就是看它里面有几个另一个数，用除法；求一个数的几倍是多少，用乘法
 

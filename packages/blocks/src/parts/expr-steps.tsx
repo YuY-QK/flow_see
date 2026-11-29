@@ -3,7 +3,6 @@ import {
   color,
   num,
   pt,
-  textWidth,
   type Box,
   type PartContext,
   type PartDef,
@@ -11,6 +10,7 @@ import {
   type Props,
   type Subitem,
 } from '../base';
+import { RichLine, richSpans, textWidth } from './text';
 
 export type ExprTokenType =
   | 'num'
@@ -74,6 +74,8 @@ export interface ExprStepsLayoutResult {
 /* ───────────── 词法解析与 Tokenize ───────────── */
 
 const IS_OP = /^[+\-−×÷*/]$/;
+const RICH_MARKUP_RE = /\[([^\]]*)\]\(([^)]*)\)/;
+const RICH_TOKEN_AT_START = /^\[([^\]]*)\]\(([^)+−×÷*/]+)\)/;
 
 function normalizeOp(op: string): string {
   if (op === '-' || op === '−') return '−';
@@ -91,6 +93,14 @@ export function tokenizeExpr(expr: string): ExprToken[] {
     if (/\s/.test(ch)) {
       i++;
       continue;
+    }
+    if (ch === '[') {
+      const m = s.slice(i).match(RICH_TOKEN_AT_START);
+      if (m) {
+        tokens.push({ type: 'text', value: m[0] });
+        i += m[0].length;
+        continue;
+      }
     }
     if (ch === '(') {
       tokens.push({ type: 'lparen', value: '(' });
@@ -436,6 +446,19 @@ function cleanLineText(t: string): string {
   return trimmed;
 }
 
+/** 将下标对齐到富文本标记边界之外，防止切片破坏 [..](..) */
+function snapOutsideRich(str: string, idx: number, dir: 'start' | 'end'): number {
+  const re = new RegExp(RICH_MARKUP_RE.source, 'g');
+  for (const m of str.matchAll(re)) {
+    const mStart = m.index;
+    const mEnd = m.index + m[0].length;
+    if (idx > mStart && idx < mEnd) {
+      return dir === 'start' ? mStart : mEnd;
+    }
+  }
+  return idx;
+}
+
 /** 在 lines 模式下寻找两行差异推导下划线字符起止范围 */
 function findDiffRange(curr: string, next: string): { start: number; end: number } | undefined {
   if (!curr || !next) return undefined;
@@ -453,8 +476,8 @@ function findDiffRange(curr: string, next: string): { start: number; end: number
   ) {
     s++;
   }
-  const start = p;
-  const end = curr.length - s;
+  const start = snapOutsideRich(curr, p, 'start');
+  const end = snapOutsideRich(curr, curr.length - s, 'end');
   if (start < end) {
     return { start, end };
   }
@@ -584,7 +607,9 @@ export function exprStepsLayout(p: Props): ExprStepsLayoutResult {
     ];
   }
 
-  const lineGap = size * 1.5;
+  const hasRich = stepDatas.some((d) => RICH_MARKUP_RE.test(d.rawExpr));
+  const hasFrac = stepDatas.some((d) => richSpans(d.rawExpr).some((s) => !!s.frac));
+  const lineGap = hasFrac ? size * 2.1 : size * 1.5;
   const eqStr = '= ';
   const eqWidth = textWidth(eqStr, size);
 
@@ -596,6 +621,7 @@ export function exprStepsLayout(p: Props): ExprStepsLayoutResult {
     const isFirst = i === 0;
     const hasEquals = !isFirst;
     const yBaseline = y0 + i * lineGap;
+    const cy = yBaseline - size * 0.35;
 
     // 不透明度：根据 show 连续插值
     // show = 1: line 0 opacity = 1, line 1 opacity = 0
@@ -613,6 +639,8 @@ export function exprStepsLayout(p: Props): ExprStepsLayoutResult {
     const formatted = formatTokens(data.tokens);
     const lineExprText = formatted.text.length > 0 ? formatted.text : data.rawExpr;
     const fullText = isFirst ? lineExprText : `${eqStr}${lineExprText}`;
+    const lineHasFrac = richSpans(lineExprText).some((s) => !!s.frac);
+    const underlineY = lineHasFrac ? cy + size * 0.85 : yBaseline + size * 0.18;
 
     // 下划线计算
     let underline: { x1: number; x2: number; y: number } | undefined;
@@ -626,7 +654,7 @@ export function exprStepsLayout(p: Props): ExprStepsLayoutResult {
         underline = {
           x1: uX1,
           x2: uX2,
-          y: yBaseline + size * 0.18,
+          y: underlineY,
         };
       } else if (!isExprMode) {
         // lines 模式下对比当前行与下一行
@@ -638,7 +666,7 @@ export function exprStepsLayout(p: Props): ExprStepsLayoutResult {
           underline = {
             x1: uX1,
             x2: uX2,
-            y: yBaseline + size * 0.18,
+            y: underlineY,
           };
         }
       }
@@ -653,7 +681,7 @@ export function exprStepsLayout(p: Props): ExprStepsLayoutResult {
       note = {
         text: noteText,
         x: lineContentEndX + size * 0.8,
-        y: yBaseline,
+        y: hasRich ? cy : yBaseline,
       };
     }
 
@@ -669,11 +697,13 @@ export function exprStepsLayout(p: Props): ExprStepsLayoutResult {
       }
     }
 
+    const lineBoxTop = lineHasFrac ? cy - size * 0.85 : yBaseline - size * 0.85;
+    const lineBoxH = (lineHasFrac ? size * 1.7 : size * 1.1) + (underline ? size * 0.25 : 0);
     const lineBox: Box = {
       x: x0,
-      y: yBaseline - size * 0.85,
+      y: lineBoxTop,
       w: Math.max(1, lineMaxX - x0),
-      h: size * 1.1 + (underline ? size * 0.25 : 0),
+      h: lineBoxH,
     };
 
     lines.push({
@@ -770,39 +800,57 @@ export const exprStepsPart: PartDef = {
     const accentColor = color('accent', ctx.theme);
     const eqStr = '= ';
     const eqWidth = textWidth(eqStr, size);
+    const useRich = lines.some((l) => RICH_MARKUP_RE.test(l.rawExpr));
 
     return (
       <g className="flowsee-expr-steps" data-part="expr-steps">
         {lines.map((line) => {
           if (line.opacity <= 0) return null;
           const [bx, by] = line.baseline;
+          const cy = by - size * 0.35;
+          const exprStartX = line.hasEquals ? bx + eqWidth : bx;
+          const exprW = textWidth(line.rawExpr, size);
           return (
             <g key={line.index} opacity={line.opacity}>
               {/* 行首等号 */}
               {line.hasEquals && (
                 <text
                   x={bx}
+                  y={useRich ? cy : by}
+                  fontSize={size}
+                  fontFamily="sans-serif"
+                  fill={textColor}
+                  textAnchor="start"
+                  dominantBaseline={useRich ? 'central' : undefined}
+                >
+                  {eqStr}
+                </text>
+              )}
+
+              {/* 表达式文字（含富文本分数/空框/颜色标记时走 RichLine） */}
+              {useRich ? (
+                <RichLine
+                  p={p}
+                  text={line.rawExpr}
+                  theme={ctx.theme}
+                  x={exprStartX + exprW / 2}
+                  y={cy}
+                  size={size}
+                  fill={textColor}
+                  weight="normal"
+                />
+              ) : (
+                <text
+                  x={exprStartX}
                   y={by}
                   fontSize={size}
                   fontFamily="sans-serif"
                   fill={textColor}
                   textAnchor="start"
                 >
-                  {eqStr}
+                  {line.rawExpr}
                 </text>
               )}
-
-              {/* 表达式文字 */}
-              <text
-                x={line.hasEquals ? bx + eqWidth : bx}
-                y={by}
-                fontSize={size}
-                fontFamily="sans-serif"
-                fill={textColor}
-                textAnchor="start"
-              >
-                {line.rawExpr}
-              </text>
 
               {/* 下划线：先算的部分 */}
               {line.underline && (
@@ -826,6 +874,7 @@ export const exprStepsPart: PartDef = {
                   fontFamily="sans-serif"
                   fill={dimColor}
                   textAnchor="start"
+                  dominantBaseline={useRich ? 'central' : undefined}
                 >
                   {line.note.text}
                 </text>

@@ -25,7 +25,7 @@ units:
     term: 1
     domain: number
     lessons:
-      - { id: times-concept, title: 倍的认识与应用 }
+      - times-concept
   - id: fraction            # 已有
     title: 分数的初步认识
     term: 1

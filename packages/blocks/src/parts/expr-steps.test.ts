@@ -171,4 +171,38 @@ describe('expr-steps 零件', () => {
     expect(box.w).toBeGreaterThan(100);
     expect(box.h).toBeGreaterThan(36);
   });
+
+  it('lines 模式支持 [a/b](frac) 分数标记排版与加宽行距', () => {
+    const tokens = tokenizeExpr('([1/2](frac) + [1/3](frac)) × 6');
+    expect(tokens.map((t) => t.value)).toEqual([
+      '(',
+      '[1/2](frac)',
+      '+',
+      '[1/3](frac)',
+      ')',
+      '×',
+      '6',
+    ]);
+
+    const layout = exprStepsLayout({
+      lines: [
+        '([1/2](frac) + [1/3](frac)) × 6',
+        '[1/2](frac) × 6 + [1/3](frac) × 6',
+        '3 + 2',
+        '5',
+      ],
+      notes: ['', '乘法分配律', '', ''],
+      show: 4,
+      at: [100, 80],
+      size: 36,
+    });
+
+    expect(layout.lines[0].text).toBe('([1/2](frac) + [1/3](frac)) × 6');
+    expect(layout.lines[1].text).toBe('= [1/2](frac) × 6 + [1/3](frac) × 6');
+    // 含分数的行距为 size * 2.1，避免上下行分子分母碰撞
+    expect(layout.lines[1].baseline[1] - layout.lines[0].baseline[1]).toBeCloseTo(36 * 2.1, 1);
+    // 第 1 行有分数，下划线在分母下方而非穿行而过
+    expect(layout.lines[0].underline).toBeDefined();
+    expect(layout.lines[0].underline!.y).toBeGreaterThan(80);
+  });
 });

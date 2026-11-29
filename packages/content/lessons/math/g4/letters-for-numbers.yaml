@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: letters-for-numbers
+title: 用字母表示数与数量关系
+summary: 字母可以表示任意的数，也可以表示运算律和公式
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [用字母表示数, 含有字母的式子, 公式, 运算律]
+cover: { text: a+28 }
+related: [add-laws, rect-perimeter, rect-area]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  a: 9
+
+explore:
+  - { param: a, control: slider, label: 小明几岁, min: 1, max: 15 }
+
+objects:
+  - id: t
+    type: tape-diagram
+    lens:
+      - ['{(a + 3) / 2}']
+      - ['{(a + 3) / 2}', 14]
+    segLabels:
+      - ['{a} 岁']
+      - ['{a} 岁', '28 岁']
+    rowLabels: [小明, 爸爸]
+    unit: 24
+    at: [140, 100]
+  - id: e1
+    type: text
+    text: '爸爸：{a} + 28 = {a + 28}（岁）'
+    size: 30
+    at: [400, 235]
+  - id: e2
+    type: text
+    text: '小明 a 岁，爸爸 [a + 28](blank) 岁'
+    size: 30
+    at: [400, 295]
+    hidden: true
+  - id: fs
+    type: text
+    text: 'a + b = b + a　S = ab　C = 2(a + b)'
+    size: 28
+    color: accent
+    at: [400, 370]
+    hidden: true
+
+steps:
+  - title: 年龄差
+    say: '小明 {a} 岁，爸爸比他大 28 岁，爸爸 {a + 28} 岁。'
+    do:
+      - highlight: t
+      - highlight: e1
+  - title: 年龄会变
+    say: 每过一年都会变，可是爸爸总比小明大 28 岁。
+    do:
+      - set:
+          target: t
+          lens:
+            - ['{(a + 6) / 2}']
+            - ['{(a + 6) / 2}', 14]
+          segLabels:
+            - ['{a + 3} 岁']
+            - ['{a + 3} 岁', '28 岁']
+          duration: 2s
+      - set:
+          target: e1
+          text: '爸爸：{a + 3} + 28 = {a + 31}（岁）'
+          duration: 2s
+          together: true
+  - title: 用字母表示
+    say: 小明的年龄用 a 表示，爸爸就是 a + 28。
+    do:
+      - show: e2
+      - ask: true
+      - set: { target: e2, text: '小明 a 岁，爸爸 a + 28 岁' }
+    try:
+      task: 小明 a 岁，爸爸几岁？
+      choose:
+        answer: a + 28
+        options: [a + 28, 28a, a − 28]
+  - title: 表示规律
+    say: 字母还能表示运算律和公式。
+    do:
+      - show: fs
+
+keyPoints:
+  - 字母可以表示任意的数
+  - 含有字母的式子可以表示数量关系
+  - 字母和数相乘时，乘号可以写成“·”或省略，数写在字母前面

@@ -1,10 +1,9 @@
-# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
-# 小数乘小数：用百格面积模型理解 0.x × 0.y 的算理与积的小数位数规律。
-# 样板知识点（status: draft，任务卡 B23）
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
 id: decimal-times-decimal
 title: 小数乘小数
 summary: 0.3 × 0.4 是 1 的十分之三的十分之四，是 12 个 0.01；积的小数位数等于因数小数位数之和
-status: draft
+status: published
+reviewedAt: '2026-11-29'
 duration: 2分钟
 tags: [小数乘小数, 面积模型, 积的小数位数]
 cover: { step: 3, text: '0.3×0.4' }
