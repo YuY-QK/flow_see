@@ -12,6 +12,20 @@ related: [rect-perimeter, area-meaning]
 template: scene
 stage: { width: 800, height: 420 }
 
+params:
+  W: 4
+  H: 2
+  w: 1
+  h: 1
+derived:
+  P: 2 * (W + H)
+
+presets:
+  - { label: '图形一', params: { W: 4, H: 2, w: 1, h: 1 } }
+  - { label: '图形二', params: { W: 5, H: 3, w: 2, h: 1 } }
+  - { label: '图形三', params: { W: 6, H: 3, w: 2, h: 2 } }
+  - { label: '图形四', params: { W: 3, H: 2, w: 1, h: 1 } }
+
 objects:
   - id: grid
     type: coordinate-grid
@@ -22,18 +36,18 @@ objects:
     at: [40, 40]
   - id: shape
     type: polygon
-    points: [[120, 120], [240, 120], [240, 160], [280, 160], [280, 200], [120, 200]]
+    points: [[120, 120], ['{120 + 40 * (W - w)}', 120], ['{120 + 40 * (W - w)}', '{120 + 40 * h}'], ['{120 + 40 * W}', '{120 + 40 * h}'], ['{120 + 40 * W}', '{120 + 40 * H}'], [120, '{120 + 40 * H}']]
     color: blue
   - id: edge
     type: path
-    points: [[120, 120], [240, 120], [240, 160], [280, 160], [280, 200], [120, 200], [120, 120]]
+    points: [[120, 120], ['{120 + 40 * (W - w)}', 120], ['{120 + 40 * (W - w)}', '{120 + 40 * h}'], ['{120 + 40 * W}', '{120 + 40 * h}'], ['{120 + 40 * W}', '{120 + 40 * H}'], [120, '{120 + 40 * H}'], [120, 120]]
     closed: true
     draw: 0
     marker: dot
     width: 5
   - id: cnt
     type: text
-    text: '周长 = [12](blank) 个格子边长'
+    text: '周长 = [{P}](blank) 个格子边长'
     size: 28
     at: [615, 200]
 
@@ -47,15 +61,15 @@ steps:
     do:
       - set: { target: edge, draw: 1, duration: 6s, ease: linear }
   - title: 结果
-    say: 一共 12 段，周长是 12。
+    say: '一共 {P} 段，周长是 {P}。'
     do:
       - ask: true
-      - set: { target: cnt, text: 周长 = 12 个格子边长 }
+      - set: { target: cnt, text: '周长 = {P} 个格子边长' }
     try:
       task: 周长是几个小格边长？
       choose:
-        answer: '12'
-        options: ['6', '10', '12']
+        answer: '{P}'
+        options: ['{W * H - w * h}', '{P - 2}', '{P}']
       hints:
         - 数边，不是数格子。
 

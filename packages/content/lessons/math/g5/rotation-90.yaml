@@ -13,6 +13,17 @@ recommended: true
 template: scene
 stage: { width: 800, height: 450 }
 
+params:
+  a: 3
+  b: 1
+  c: 3
+
+presets:
+  - { label: '图形一', params: { a: 3, b: 1, c: 3 } }
+  - { label: '图形二', params: { a: 2, b: 1, c: 3 } }
+  - { label: '图形三', params: { a: 3, b: 2, c: 2 } }
+  - { label: '图形四', params: { a: 4, b: 1, c: 2 } }
+
 objects:
   - id: grid
     type: coordinate-grid
@@ -23,26 +34,26 @@ objects:
     at: [80, 40]
   - id: fig
     type: polygon
-    points: [[320, 240], [440, 240], [440, 200], [320, 120]]
+    points: [[320, 240], ['{320 + 40 * a}', 240], ['{320 + 40 * a}', '{240 - 40 * b}'], [320, '{240 - 40 * c}']]
     color: blue
     vertexLabels: [O, '', '', '']
   - id: r1
     type: polygon
-    points: [[320, 240], [320, 360], [360, 360], [440, 240]]
+    points: [[320, 240], [320, '{240 + 40 * a}'], ['{320 + 40 * b}', '{240 + 40 * a}'], ['{320 + 40 * c}', 240]]
     dashed: true
     fill: false
     color: green
     hidden: true
   - id: r2
     type: polygon
-    points: [[320, 240], [320, 120], [280, 120], [200, 240]]
+    points: [[320, 240], [320, '{240 - 40 * a}'], ['{320 - 40 * b}', '{240 - 40 * a}'], ['{320 - 40 * c}', 240]]
     dashed: true
     fill: false
     color: orange
     hidden: true
   - id: r3
     type: polygon
-    points: [[320, 240], [200, 240], [200, 280], [320, 360]]
+    points: [[320, 240], ['{320 - 40 * a}', 240], ['{320 - 40 * a}', '{240 + 40 * b}'], [320, '{240 + 40 * c}']]
     dashed: true
     fill: false
     color: purple
