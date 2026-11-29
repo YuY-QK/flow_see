@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: cuboid-surface
+title: 表面积
+summary: 6 个面的面积和；长方体表面积 = (长 × 宽 + 长 × 高 + 宽 × 高) × 2
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [表面积, 长方体表面积, 正方体表面积]
+cover: { step: 2, text: S=2(ab+ah+bh) }
+related: [cuboid-net, cylinder-surface]
+
+template: scene
+stage: { width: 900, height: 450 }
+
+params:
+  a: 5
+  b: 3
+  h: 2
+derived:
+  s: 2 * (a * b + a * h + b * h)
+  u: 'min(28, floor(380 / (2 * b + 2 * h)))'
+
+explore:
+  - { param: a, control: slider, label: 长, min: 3, max: 6 }
+  - { param: b, control: slider, label: 宽, min: 2, max: '{a}' }
+  - { param: h, control: slider, label: 高, min: 1, max: 4 }
+
+presets:
+  - { label: 5 × 3 × 2, params: { a: 5, b: 3, h: 2 } }
+  - { label: 4 × 3 × 2, params: { a: 4, b: 3, h: 2 } }
+  - { label: 6 × 4 × 3, params: { a: 6, b: 4, h: 3 } }
+
+objects:
+  - id: box
+    type: solid
+    kind: cuboid
+    a: '{a}'
+    b: '{b}'
+    h: '{h}'
+    unit: '{u}'
+    view: 0.5
+    unfold: 0
+    edgeLabels:
+      a: '长 {a}'
+      b: '宽 {b}'
+      h: '高 {h}'
+    at: [250, '{225 + b * u}']
+  - id: eq
+    type: expr-steps
+    lines:
+      - '({a} × {b} + {a} × {h} + {b} × {h}) × 2'
+      - '({a * b} + {a * h} + {b * h}) × 2'
+      - '{a * b + a * h + b * h} × 2'
+      - '{s}'
+    show: 0
+    size: 28
+    at: [430, 110]
+
+steps:
+  - title: 表面积
+    say: 长方体 6 个面的总面积，叫它的表面积。
+    do:
+      - highlight: box
+  - title: 展开
+    say: 展开后 6 个面分成 3 组，每组两个一样大。
+    do:
+      - set: { target: box, unfold: 1, duration: 3s }
+  - title: 三组
+    say: 上下两个面 {a} × {b}，前后两个面 {a} × {h}，左右两个面 {b} × {h}。
+    do:
+      - highlight: box.face.top
+      - highlight: { target: box.face.bottom, together: true }
+      - highlight: box.face.front
+      - highlight: { target: box.face.back, together: true }
+      - highlight: box.face.left
+      - highlight: { target: box.face.right, together: true }
+  - title: 算一算
+    say: 三组面积相加再乘 2。
+    do:
+      - set: { target: eq, show: 3, duration: 1.2s }
+      - ask: true
+      - set: { target: eq, show: 4, duration: 0.6s }
+    try:
+      task: 表面积是多少？
+      choose:
+        answer: '{s}'
+        min: 20
+        max: 200
+      hints:
+        - 先把三组面积加起来，再乘 2。
+
+keyPoints:
+  - 长方体的表面积 = (长 × 宽 + 长 × 高 + 宽 × 高) × 2
+  - 正方体的表面积 = 棱长 × 棱长 × 6

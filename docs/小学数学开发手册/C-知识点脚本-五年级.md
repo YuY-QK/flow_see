@@ -586,13 +586,13 @@
 - 元信息：summary：6 个面、12 条棱、8 个顶点；相对的面完全相同，相对的棱长度相等；tags [长方体, 正方体, 面, 棱, 顶点, 长宽高]；cover “6面12棱8顶点”；related [solids-intro, cuboid-net, cuboid-surface]；recommended
 - 舞台：800 × 450；params `a: 5`、`b: 3`、`h: 2`；explore a 滑块 3–6，b 滑块 2–`a`，h 滑块 1–4
 - 零件：
-  - `box` = solid，kind cuboid，a `{a}`，b `{b}`，h `{h}`，unit 40，view 0.5，edgeLabels { a: '长 {a}', b: '宽 {b}', h: '高 {h}' }，at [300, 360]
-  - `cnt` = table，rows [[面, 棱, 顶点], ['[6](blank)', '[12](blank)', '[8](blank)']]，colWidth 90，at [560, 80]
+  - `box` = solid，kind cuboid，a `{a}`，b `{b}`，h `{h}`，unit 36，view 0.5，edgeLabels { a: '长 {a}', b: '宽 {b}', h: '高 {h}' }，at [240, 360]
+  - `cnt` = table，rows [[面, 棱, 顶点], ['[6](blank)', '[12](blank)', '[8](blank)']]，colWidth 90，at [500, 70]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 面 | 长方体有 6 个面，相对的面完全相同。 | 依次高亮 box.face.front、face.back、face.top、face.bottom、face.left、face.right；cnt.rows → [[面, 棱, 顶点], ['6', '[12](blank)', '[8](blank)']] | — |
-| 2 | 棱 | 两个面相交的线段是棱，一共 12 条，分成 3 组，每组 4 条长度相等。 | ‖ 重复 12 次：高亮 box.edge.{i}（0.2s） ＋ cnt.rows → [[面, 棱, 顶点], ['6', '12', '[8](blank)']] | choose 答案 12（选项 6 8 12）“长方体有几条棱？”；提示：上面 4 条、下面 4 条，竖着的还有几条？ |
+| 1 | 面 | 长方体有 6 个面，相对的面完全相同。 | 成对高亮并取消高亮：front＋back、top＋bottom、left＋right；cnt.rows → [[面, 棱, 顶点], ['6', '[12](blank)', '[8](blank)']] | — |
+| 2 | 棱 | 两个面相交的线段是棱，一共 12 条，分成 3 组，每组 4 条长度相等。 | ‖ 重复 12 次：高亮 box.edge.{i}（0.2s）；cnt.rows → [[面, 棱, 顶点], ['6', '12', '[8](blank)']] | choose 答案 12（选项 6 8 12）“长方体有几条棱？”；提示：上面 4 条、下面 4 条，竖着的还有几条？ |
 | 3 | 顶点 | 三条棱相交的点是顶点，一共 8 个。 | 重复 8 次：高亮 box.v{i}（0.2s）；cnt.rows → [[面, 棱, 顶点], ['6', '12', '8']] | — |
 | 4 | 长宽高 | 相交于一个顶点的三条棱，分别叫长、宽、高；竖着的这条是高。 | ‖ 高亮 box.edge.9 | tap 答案 box.edge.9（可点 box.edge.*）“点出前面左边那条表示高的棱。”；提示：竖着的棱是高。 |
 | 5 | 正方体 | 长、宽、高都相等的长方体是正方体，12 条棱都相等。 | box.a → {a} ＋ box.b → {a} ＋ box.h → {a}（1.5s） | — |
@@ -604,8 +604,8 @@
 - 元信息：summary：沿棱剪开、展开铺平就是展开图；正方体展开图中相对的面不相邻；tags [展开图, 正方体展开图, 长方体展开图]；cover “展开图”；related [cuboid-features, cuboid-surface]；recommended
 - 舞台：900 × 450；无参数
 - 零件：
-  - `cube` = solid，kind cube，a 2，unit 60，view 0.5，net 1，unfold 0，faces { front: blue, back: blue, top: orange, bottom: orange, left: green, right: green }，faceLabels { front: 前, back: 后, top: 上, bottom: 下, left: 左, right: 右 }，at [250, 380]
-  - `bad1`…`bad6` = shape rect，width 60，height 60，color gray，at 依次 [630, 210]、[690, 210]、[630, 270]、[690, 270]、[750, 210]、[750, 270]（两行三列，左边四格是“田”字），hidden
+  - `cube` = solid，kind cube，a 2，unit 50，view 0.5，net 1，unfold 0，faces { front: blue, back: blue, top: orange, bottom: orange, left: green, right: green }，faceLabels { front: 前, back: 后, top: 上, bottom: 下, left: 左, right: 右 }，at [240, 330]
+  - `bad1`…`bad6` = shape rect，width 60，height 60，color gray，at 依次 [600, 180]、[660, 180]、[600, 240]、[660, 240]、[720, 180]、[720, 240]（两行三列，左边四格是“田”字），`badBox` = shape rect 120×120 fill false stroke false at [630, 210]，均 hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -613,18 +613,18 @@
 | 2 | 展开 | 把各个面展开铺平，就得到展开图。 | cube.unfold → 1（3s） | — |
 | 3 | 相对的面 | 同色的是相对的面，展开后它们不挨着。 | 高亮 cube.face.top ＋ 高亮 cube.face.bottom | — |
 | 4 | 折回去 | 再折回去，又是一个正方体。 | cube.unfold → 0（2s） | — |
-| 5 | 能折成吗 | 这个“田”字形的能折成正方体吗？有 4 个面挤在一起，折不成。 | 显示 bad1 ＋ bad2 ＋ bad3 ＋ bad4 ＋ bad5 ＋ bad6 ‖ — | choose 答案 不能（选项 能 不能）“这个图形能折成正方体吗？”；提示：展开图里不能有“田”字形。 |
-| 6 | 其他展开图 | 正方体的展开图有 11 种，这是其中几种。 | cube.net → 7；cube.unfold → 1（2s） | — |
+| 5 | 能折成吗 | 这个“田”字形的能折成正方体吗？有 4 个面挤在一起，折不成。 | 显示 bad1…bad6、badBox ‖ 高亮 badBox | choose 答案 不能（选项 能 不能）“这个图形能折成正方体吗？”；提示：展开图里不能有“田”字形。 |
+| 6 | 其他展开图 | 正方体的展开图有 11 种，这是其中几种。 | 隐藏 bad1…badBox；cube.net → 7；cube.unfold → 1（2s） | — |
 
 - 要点：长方体（正方体）沿棱剪开、展开得到的平面图形叫展开图；正方体展开图有 11 种，展开图中相对的面不相邻，不能出现“田”字形
 
 ### `cuboid-surface` 长方体、正方体的表面积
 - 位置：五下 · `cuboid` · 3.7 · solid（unfold）
 - 元信息：summary：6 个面的面积和；长方体表面积 = (长 × 宽 + 长 × 高 + 宽 × 高) × 2；tags [表面积, 长方体表面积, 正方体表面积]；cover “S=2(ab+ah+bh)”；related [cuboid-net, cylinder-surface]
-- 舞台：900 × 450；params `a: 5`、`b: 3`、`h: 2`；derived `s: 2 * (a * b + a * h + b * h)`；explore a 滑块 3–6，b 滑块 2–`a`，h 滑块 1–4
+- 舞台：900 × 450；params `a: 5`、`b: 3`、`h: 2`；derived `s: 2 * (a * b + a * h + b * h)`、`u: min(28, floor(380 / (2 * b + 2 * h)))`；explore a 滑块 3–6，b 滑块 2–`a`，h 滑块 1–4
 - 零件：
-  - `box` = solid，kind cuboid，a `{a}`，b `{b}`，h `{h}`，unit 30，view 0.5，unfold 0，at [260, 380]
-  - `eq` = expr-steps，lines [`'({a} × {b} + {a} × {h} + {b} × {h}) × 2'`, `'({a * b} + {a * h} + {b * h}) × 2'`, `'{a * b + a * h + b * h} × 2'`, `'{s}'`]，show 0，at [560, 120]
+  - `box` = solid，kind cuboid，a `{a}`，b `{b}`，h `{h}`，unit `{u}`，view 0.5，unfold 0，edgeLabels { a: '长 {a}', b: '宽 {b}', h: '高 {h}' }，at [250, `{225 + b * u}`]
+  - `eq` = expr-steps，lines [`'({a} × {b} + {a} × {h} + {b} × {h}) × 2'`, `'({a * b} + {a * h} + {b * h}) × 2'`, `'{a * b + a * h + b * h} × 2'`, `'{s}'`]，show 0，size 28，at [430, 110]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -641,17 +641,17 @@
 - 舞台：800 × 450；无参数
 - 零件：
   - `tank` = solid，kind cuboid，a 4，b 2，h 4，unit 40，view 0.4，water 0.5，at [200, 380]
-  - `stone` = image asset stone，width 70，height 50，at [200, 60]
+  - `stone` = image asset stone，width 70，height 50，at [200, 110]
   - `cube1` = solid，kind cube，a 1，unit 40，at [520, 200]；`l1` = label，`'1 cm[3](sup)'`，at [520, 240]
-  - `big` = cube-stack，fill [10, 10, 10]，unit 12，count 0，at [600, 400]，hidden
-  - `eq` = text，`'1 dm[3](sup) = [1000](blank) cm[3](sup) = 1 L'`，size 30，at [560, 80]，hidden
+  - `big` = cube-stack，fill [10, 10, 10]，unit 13，count 0，at [520, 390]，hidden
+  - `eq` = text，`'1 dm[3](sup) = [1000](blank) cm[3](sup) = 1 L'`，size 28，at [560, 90]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 放进石头 | 把石头放进水里，水面升高了，石头占了空间。 | stone 移到 [200, 300]；tank.water → 0.62（1s） | — |
+| 1 | 放进石头 | 把石头放进水里，水面升高了，石头占了空间。 | stone 移到 [200, 330]；tank.water → 0.62（1s） | — |
 | 2 | 体积 | 物体所占空间的大小，叫物体的体积；容器能装多少，叫容积。 | 高亮 tank | — |
 | 3 | 1 立方厘米 | 棱长 1 厘米的正方体，体积是 1 立方厘米。 | 高亮 cube1；高亮 l1 | — |
-| 4 | 1 立方分米 | 棱长 1 分米的正方体里，能摆 10 × 10 × 10 个 1 立方厘米。 | 显示 big；big.count → 1000（4s） ‖ 显示 eq | choose 答案 1000（选项 10 100 1000）“1 立方分米等于多少立方厘米？”；提示：一层 100 个，有 10 层。 |
+| 4 | 1 立方分米 | 棱长 1 分米的正方体里，能摆 10 × 10 × 10 个 1 立方厘米。 | 隐藏 [cube1, l1]；显示 big；big.count → 1000（3.5s）；显示 eq ‖ eq 填入 1000 | choose 答案 1000（选项 10 100 1000）“1 立方分米等于多少立方厘米？”；提示：一层 100 个，有 10 层。 |
 | 5 | 升 | 1 升也是 1 立方分米，1 毫升是 1 立方厘米。 | 高亮 eq | — |
 
 - 说明：`big` 有 1000 个小方块；B25 规定渲染前剔除被完全挡住的小正方体，铺满时实际只画外层约 270 个，手机上也能流畅播放。
@@ -662,9 +662,9 @@
 - 元信息：summary：一层摆几个，摆几层：体积 = 长 × 宽 × 高 = 底面积 × 高；tags [长方体体积, 正方体体积, 底面积乘高]；cover “V=abh”；related [volume-meaning, cylinder-volume]；recommended
 - 舞台：800 × 450；params `a: 4`、`b: 3`、`h: 2`；explore a 滑块 2–6，b 滑块 2–5，h 滑块 1–4
 - 零件：
-  - `st` = cube-stack，fill [`{a}`, `{b}`, `{h}`]，unit 40，count 0，at [160, 380]
-  - `eq` = text，`'{a} × {b} × {h} = [{a * b * h}](blank)（cm[3](sup)）'`，size 30，at [580, 120]
-  - `f` = text，`'V = abh = Sh'`，size 30，color accent，at [580, 220]，hidden
+  - `st` = cube-stack，fill [`{a}`, `{b}`, `{h}`]，unit 40，count 0，at [90, 380]
+  - `eq` = text，`'{a} × {b} × {h} = [{a * b * h}](blank)（cm[3](sup)）'`，size 30，at [600, 120]
+  - `f` = text，`'V = abh = Sh'`，size 30，color accent，at [600, 220]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|

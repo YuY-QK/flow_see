@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: cuboid-volume
+title: 长方体、正方体的体积
+summary: 一层摆几个，摆几层：体积 = 长 × 宽 × 高 = 底面积 × 高
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [长方体体积, 正方体体积, 底面积乘高]
+cover: { step: 2, text: V=abh }
+related: [volume-meaning, cylinder-volume]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  a: 4
+  b: 3
+  h: 2
+derived:
+  v: a * b * h
+
+explore:
+  - { param: a, control: slider, label: 长, min: 2, max: 6 }
+  - { param: b, control: slider, label: 宽, min: 2, max: 5 }
+  - { param: h, control: slider, label: 高, min: 1, max: 4 }
+
+presets:
+  - { label: 4 × 3 × 2, params: { a: 4, b: 3, h: 2 } }
+  - { label: 3 × 3 × 3, params: { a: 3, b: 3, h: 3 } }
+  - { label: 6 × 5 × 4, params: { a: 6, b: 5, h: 4 } }
+
+objects:
+  - { id: st, type: cube-stack, fill: ['{a}', '{b}', '{h}'], unit: 40, count: 0, at: [90, 380] }
+  - { id: eq, type: text, text: '{a} × {b} × {h} = [{v}](blank)（cm[3](sup)）', size: 30, at: [600, 120] }
+  - { id: f, type: text, text: V = abh = Sh, size: 30, color: accent, at: [600, 220], hidden: true }
+
+steps:
+  - title: 摆一层
+    say: 用 1 立方厘米的小正方体摆，一层摆 {a} × {b} = {a * b} 个。
+    do:
+      - set: { target: st, count: '{a * b}', duration: 2s }
+  - title: 摆几层
+    say: 高是 {h}，就摆 {h} 层。
+    do:
+      - set: { target: st, count: '{v}', duration: 2s }
+  - title: 一共几个
+    say: 一共 {a} × {b} × {h} = {v} 个，体积是 {v} 立方厘米。
+    do:
+      - ask: true
+      - set: { target: eq, text: '{a} × {b} × {h} = {v}（cm[3](sup)）' }
+    try:
+      task: 体积是多少立方厘米？
+      choose:
+        answer: '{v}'
+        min: 4
+        max: 120
+      hints:
+        - 一层 {a * b} 个，一共 {h} 层。
+  - title: 公式
+    say: 长方体体积 = 长 × 宽 × 高，也就是底面积 × 高。
+    do:
+      - show: f
+
+keyPoints:
+  - 长方体的体积 = 长 × 宽 × 高，V = abh
+  - 正方体的体积 = 棱长 × 棱长 × 棱长，V = a³
+  - 长方体（正方体）的体积 = 底面积 × 高，V = Sh

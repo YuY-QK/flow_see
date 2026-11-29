@@ -90,11 +90,11 @@ units:
     term: 2
     domain: geometry
     lessons:
-      - { id: cuboid-features, title: 长方体、正方体的特征 }
-      - { id: cuboid-net, title: 展开图 }
-      - { id: cuboid-surface, title: 表面积 }
-      - { id: volume-meaning, title: 体积、容积与单位换算 }
-      - { id: cuboid-volume, title: 长方体、正方体的体积 }
+      - cuboid-features
+      - cuboid-net
+      - cuboid-surface
+      - volume-meaning
+      - cuboid-volume
   - id: rotation-2
     title: 图形的运动（三）
     term: 2

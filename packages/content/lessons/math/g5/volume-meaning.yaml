@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: volume-meaning
+title: 体积、容积与单位换算
+summary: 物体所占空间的大小叫体积；1 立方分米 = 1000 立方厘米，1 升 = 1 立方分米
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [体积, 容积, 立方厘米, 立方分米, 升, 毫升]
+cover: { step: 4, text: 1dm³=1000cm³ }
+related: [cuboid-volume, area-unit-convert]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - { id: tank, type: solid, kind: cuboid, a: 4, b: 2, h: 4, unit: 40, view: 0.4, water: 0.5, at: [200, 380] }
+  - { id: stone, type: image, asset: stone, width: 70, height: 50, at: [200, 110] }
+  - { id: cube1, type: solid, kind: cube, a: 1, unit: 40, at: [520, 200] }
+  - { id: l1, type: label, text: '1 cm[3](sup)', at: [520, 240] }
+  - { id: big, type: cube-stack, fill: [10, 10, 10], unit: 13, count: 0, at: [520, 390], hidden: true }
+  - { id: eq, type: text, text: '1 dm[3](sup) = [1000](blank) cm[3](sup) = 1 L', size: 28, at: [560, 90], hidden: true }
+
+steps:
+  - title: 放进石头
+    say: 把石头放进水里，水面升高了，石头占了空间。
+    do:
+      - move: { target: stone, to: [200, 330], duration: 0.8s }
+      - set: { target: tank, water: 0.62, duration: 1s }
+  - title: 体积
+    say: 物体所占空间的大小，叫物体的体积；容器能装多少，叫容积。
+    do:
+      - highlight: tank
+  - title: 1 立方厘米
+    say: 棱长 1 厘米的正方体，体积是 1 立方厘米。
+    do:
+      - highlight: cube1
+      - highlight: { target: l1, together: true }
+  - title: 1 立方分米
+    say: 棱长 1 分米的正方体里，能摆 10 × 10 × 10 个 1 立方厘米。
+    do:
+      - hide: [cube1, l1]
+      - show: big
+      - set: { target: big, count: 1000, duration: 3.5s }
+      - show: eq
+      - ask: true
+      - set: { target: eq, text: '1 dm[3](sup) = 1000 cm[3](sup) = 1 L' }
+    try:
+      task: 1 立方分米等于多少立方厘米？
+      choose:
+        answer: 1000
+        options: [10, 100, 1000]
+      hints:
+        - 一层 100 个，有 10 层。
+  - title: 升
+    say: 1 升也是 1 立方分米，1 毫升是 1 立方厘米。
+    do:
+      - highlight: eq
+
+keyPoints:
+  - 物体所占空间的大小叫作物体的体积；容器所能容纳物体的体积叫作容积
+  - 1 立方分米 = 1000 立方厘米
+  - 1 升 = 1 立方分米，1 毫升 = 1 立方厘米
