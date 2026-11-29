@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: decimal-point-move
+title: 小数点移动引起大小变化
+summary: 小数点向右移一位，数扩大到原来的 10 倍；向左移一位，缩小到原来的 1/10
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [小数点移动, 扩大, 缩小, 10倍]
+cover: { text: ×10 }
+related: [decimal-meaning, decimal-times-int]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  n: 0.35
+
+presets:
+  - { label: '0.35', params: { n: 0.35 } }
+  - { label: '2.4', params: { n: 2.4 } }
+  - { label: '0.006', params: { n: 0.006 } }
+
+objects:
+  - id: pv
+    type: place-value
+    value: '{n}'
+    places: 2
+    decimals: 3
+    style: chart
+    at: [400, 150]
+  - id: res
+    type: text
+    text: '{n} × 10 = [{n * 10}](blank)'
+    size: 34
+    at: [400, 300]
+
+steps:
+  - title: 看数位
+    say: '{n} 在数位表里是这样的。'
+    do:
+      - highlight: pv
+  - title: 扩大到 10 倍
+    say: 乘 10，每个数字都向左移动一位，就是小数点向右移动一位。
+    do:
+      - ask: true
+      - set: { target: pv, value: '{n * 10}', places: 2, decimals: 3, duration: 1.5s }
+      - set: { target: res, text: '{n} × 10 = {n * 10}', together: true }
+    try:
+      task: '{n} × 10 等于多少？'
+      choose:
+        answer: '{n * 10}'
+        options: ['{n * 10}', '{n * 100}', '{n / 10}']
+  - title: 再扩大
+    say: 再乘 10，又移一位，一共扩大到 100 倍。
+    do:
+      - set: { target: pv, value: '{n * 100}', places: 2, decimals: 3, duration: 1.5s }
+  - title: 反过来
+    say: 除以 10、100，小数点就向左移动一位、两位。
+    do:
+      - set: { target: pv, value: '{n}', places: 2, decimals: 3, duration: 1.5s }
+
+keyPoints:
+  - 小数点向右移动一位、两位、三位，小数就扩大到原数的 10 倍、100 倍、1000 倍
+  - 小数点向左移动一位、两位、三位，小数就缩小到原数的 1/10、1/100、1/1000

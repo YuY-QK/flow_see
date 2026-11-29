@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: decimal-property
+title: 小数的性质与大小比较
+summary: 小数末尾添上或去掉 0，大小不变；比较时从整数部分比起
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [小数的性质, 小数比较, 小数大小]
+cover: { text: 0.3=0.30 }
+related: [decimal-meaning, decimal-point-move]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  a: 2.35
+  b: 2.4
+
+presets:
+  - { label: '2.35 和 2.4', params: { a: 2.35, b: 2.4 } }
+  - { label: '0.8 和 0.78', params: { a: 0.8, b: 0.78 } }
+  - { label: '5.06 和 5.1', params: { a: 5.06, b: 5.1 } }
+
+objects:
+  - id: g1
+    type: grid
+    rows: 10
+    cols: 10
+    cell: 16
+    filled: 30
+    at: [60, 60]
+  - id: l1
+    type: label
+    text: '0.3'
+    at: [140, 250]
+  - id: g2
+    type: grid
+    rows: 10
+    cols: 10
+    cell: 16
+    filled: 30
+    at: [260, 60]
+  - id: l2
+    type: label
+    text: '0.30'
+    at: [340, 250]
+  - id: cmp
+    type: text
+    text: '{a} [>](blank) {b}'
+    size: 36
+    at: [600, 120]
+  - id: pa
+    type: place-value
+    value: '{a}'
+    places: 0
+    decimals: 2
+    style: chart
+    at: [600, 235]
+  - id: pb
+    type: place-value
+    value: '{b}'
+    places: 0
+    decimals: 2
+    style: chart
+    at: [600, 360]
+
+steps:
+  - title: 一样多
+    say: 0.3 是 3 个 0.1，0.30 是 30 个 0.01，涂的一样多。
+    do:
+      - highlight: g1
+      - highlight: g2
+  - title: 小数的性质
+    say: 小数的末尾添上 0 或去掉 0，大小不变。
+    do:
+      - highlight: l1
+      - highlight: { target: l2, together: true }
+  - title: 比大小
+    say: 先比整数部分，再比十分位、百分位。
+    do:
+      - highlight: pa
+      - highlight: { target: pb, together: true }
+  - title: 比一比
+    say: '{a} 和 {b} 比。'
+    do:
+      - ask: true
+      - set: { target: cmp, text: "{a} {sel(a > b, '>', sel(a < b, '<', '='))} {b}" }
+    try:
+      task: '{a} 和 {b}，中间填哪个符号？'
+      choose:
+        answer: "{sel(a > b, '>', sel(a < b, '<', '='))}"
+        options: ['>', '=', '<']
+      hints:
+        - 位数多的不一定大，从高位一位一位比。
+
+keyPoints:
+  - 小数的末尾添上“0”或去掉“0”，小数的大小不变
+  - 比较小数大小，先比整数部分，整数部分相同再依次比十分位、百分位……

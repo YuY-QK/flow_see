@@ -96,9 +96,9 @@ units:
     term: 2
     domain: number
     lessons:
-      - { id: decimal-meaning, title: 小数的意义（十分之几、百分之几、千分之几） }
-      - { id: decimal-property, title: 小数的性质与大小比较 }
-      - { id: decimal-point-move, title: 小数点移动引起大小变化 }
+      - decimal-meaning
+      - decimal-property
+      - decimal-point-move
   - id: decimal-add-sub
     title: 小数加减法
     term: 2

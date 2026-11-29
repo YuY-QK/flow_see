@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: decimal-div-int
+title: 除数是整数的小数除法
+summary: 商的小数点要和被除数的小数点对齐；除到末尾还有余数，添 0 继续除
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [小数除法, 除数是整数, 商的小数点]
+cover: { text: 22.4÷4 }
+related: [decimal-div-decimal, div-column-1]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  a: 22.4
+  d: 4
+
+presets:
+  - { label: '22.4 ÷ 4', params: { a: 22.4, d: 4 } }
+  - { label: '9.6 ÷ 3', params: { a: 9.6, d: 3 } }
+  - { label: '1 ÷ 4', params: { a: 1, d: 4 } }
+
+objects:
+  - id: cash
+    type: money
+    items: ['20n', 1, 1, 0.1, 0.1, 0.1, 0.1]
+    layout: row
+    size: 0.8
+    at: [40, 42]
+    opacity: '{a == 22.4}'
+  - id: calc
+    type: column-calc
+    a: '{a}'
+    b: '{d}'
+    op: ÷
+    show: 0
+    at: [300, 285]
+  - id: res
+    type: text
+    text: '{a} ÷ {d} = [{a / d}](blank)'
+    size: 34
+    at: [580, 400]
+
+steps:
+  - title: 先除整数部分
+    say: 先按整数除法去除整数部分。
+    do:
+      - highlight: calc
+      - set: { target: calc, show: 4 }
+  - title: 点上小数点
+    say: 除到被除数的小数点时，商也点上小数点，和它对齐。
+    do:
+      - highlight: calc
+  - title: 接着除
+    say: "余下的数和下一位合起来接着除{sel(a == 1, '；不够除就添 0 继续', '')}。"
+    do:
+      - ask: true
+      - set: { target: calc, show: 99 }
+      - set: { target: res, text: '{a} ÷ {d} = {a / d}', together: true }
+    try:
+      task: '{a} ÷ {d} 等于多少？'
+      choose:
+        answer: '{a / d}'
+        options: ['{a / d}', '{a / d * 10}', '{a / d / 10}']
+
+keyPoints:
+  - 除数是整数的小数除法，按整数除法去除，商的小数点要和被除数的小数点对齐
+  - 如果有余数，在余数后面添 0 继续除

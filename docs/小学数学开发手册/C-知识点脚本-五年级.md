@@ -67,9 +67,9 @@
 - 元信息：summary：商的小数点要和被除数的小数点对齐；除到末尾还有余数，添 0 继续除；tags [小数除法, 除数是整数, 商的小数点]；cover “22.4÷4”；related [decimal-div-decimal, div-column-1]；recommended
 - 舞台：800 × 450；params `a: 22.4`、`d: 4`；presets `22.4 ÷ 4`、`9.6 ÷ 3`、`1 ÷ 4`（添 0）
 - 零件：
-  - `cash` = money，items ['20n', 1, 1, 0.1, 0.1, 0.1, 0.1]，layout row，size 0.8，at [40, 50]，opacity `{a == 22.4}`
-  - `calc` = column-calc，a `{a}`，b `{d}`，op ÷，show 0，at [300, 250]
-  - `res` = text，`'{a} ÷ {d} = [{a / d}](blank)'`，size 34，at [600, 400]
+  - `cash` = money，items ['20n', 1, 1, 0.1, 0.1, 0.1, 0.1]，layout row，size 0.8，at [40, 42]，opacity `{a == 22.4}`
+  - `calc` = column-calc，a `{a}`，b `{d}`，op ÷，show 0，at [300, 285]
+  - `res` = text，`'{a} ÷ {d} = [{a / d}](blank)'`，size 34，at [580, 400]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|

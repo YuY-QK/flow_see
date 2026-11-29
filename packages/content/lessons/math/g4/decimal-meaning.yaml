@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: decimal-meaning
+title: 小数的意义（十分之几、百分之几、千分之几）
+summary: 十分之几、百分之几、千分之几可以写成一位、两位、三位小数
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [小数的意义, 十分位, 百分位, 计数单位]
+cover: { text: '0.01' }
+related: [decimal-intro, decimal-property]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: r
+    type: ruler
+    from: 0
+    to: 1
+    unit: m
+    length: 400
+    minor: 100
+    zoomAt: 0.25
+    zoomScale: 1
+    at: [110, 160]
+  - id: g
+    type: grid
+    rows: 10
+    cols: 10
+    cell: 18
+    filled: 0
+    at: [110, 245]
+  - id: pv
+    type: place-value
+    value: 0.35
+    places: 0
+    decimals: 3
+    style: chart
+    at: [560, 325]
+    hidden: true
+  - id: t1
+    type: text
+    text: '[1/10](frac) 米 = 0.1 米'
+    size: 26
+    at: [650, 120]
+  - id: t2
+    type: text
+    text: '[1/100](frac) 米 = 0.01 米'
+    size: 26
+    at: [650, 185]
+    hidden: true
+
+steps:
+  - title: 十分之一
+    say: 1 米平均分成 10 份，1 份是 1/10 米，写成 0.1 米。
+    do:
+      - highlight: r
+      - highlight: t1
+  - title: 百分之一
+    say: 再把 1 分米平均分成 10 份，1 份是 1/100 米，写成 0.01 米。
+    do:
+      - set: { target: r, zoomScale: 8, duration: 1.5s }
+      - show: t2
+  - title: 百格图
+    say: 一个正方形平均分成 100 份，涂 35 份，是 35/100，写成 0.35。
+    do:
+      - set: { target: g, filled: 35, duration: 2s }
+      - ask: true
+    try:
+      task: 涂色部分用小数表示是多少？
+      choose:
+        answer: 0.35
+        options: [0.35, 3.5, 0.035]
+  - title: 数位
+    say: 小数点右边依次是十分位、百分位、千分位，计数单位是 0.1、0.01、0.001。
+    do:
+      - show: pv
+      - highlight: pv
+
+keyPoints:
+  - 分母是 10、100、1000 的分数可以写成一位、两位、三位小数
+  - 小数的计数单位是十分之一、百分之一、千分之一……，写作 0.1、0.01、0.001
+  - 每相邻两个计数单位之间的进率是 10

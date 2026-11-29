@@ -17,7 +17,7 @@ units:
     term: 1
     domain: number
     lessons:
-      - { id: decimal-div-int, title: 除数是整数的小数除法 }
+      - decimal-div-int
       - decimal-div-decimal
       - quotient-round-repeating
   - id: decimal-mixed

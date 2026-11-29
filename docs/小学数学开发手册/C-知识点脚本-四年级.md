@@ -432,18 +432,18 @@
 - 元信息：summary：十分之几、百分之几、千分之几可以写成一位、两位、三位小数；tags [小数的意义, 十分位, 百分位, 计数单位]；cover “0.01”；related [decimal-intro, decimal-property]；recommended
 - 舞台：800 × 450；无参数
 - 零件：
-  - `r` = ruler，from 0，to 1，unit m，length 600，minor 10，zoomAt 0.05，zoomScale 1，at [100, 60]
-  - `g` = grid，rows 10，cols 10，cell 18，filled 0，at [100, 200]
-  - `pv` = place-value，value 0.35，places 0，decimals 3，style chart，at [560, 280]
-  - `t1` = text，`'[1/10](frac) 米 = 0.1 米'`，size 28，at [560, 120]
-  - `t2` = text，`'[1/100](frac) 米 = 0.01 米'`，size 28，at [560, 170]，hidden
+  - `r` = ruler，from 0，to 1，unit m，length 400，minor 100，zoomAt 0.25，zoomScale 1，at [110, 160]
+  - `g` = grid，rows 10，cols 10，cell 18，filled 0，at [110, 245]
+  - `pv` = place-value，value 0.35，places 0，decimals 3，style chart，at [560, 325]，hidden
+  - `t1` = text，`'[1/10](frac) 米 = 0.1 米'`，size 26，at [650, 120]
+  - `t2` = text，`'[1/100](frac) 米 = 0.01 米'`，size 26，at [650, 185]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 十分之一 | 1 米平均分成 10 份，1 份是 1/10 米，写成 0.1 米。 | 高亮 r；高亮 t1 | — |
 | 2 | 百分之一 | 再把 1 分米平均分成 10 份，1 份是 1/100 米，写成 0.01 米。 | r.zoomScale → 8（1.5s）；显示 t2 | — |
 | 3 | 百格图 | 一个正方形平均分成 100 份，涂 35 份，是 35/100，写成 0.35。 | g.filled → 35（2s） ‖ — | choose 答案 0.35（选项 0.35 3.5 0.035）“涂色部分用小数表示是多少？” |
-| 4 | 数位 | 小数点右边依次是十分位、百分位、千分位，计数单位是 0.1、0.01、0.001。 | 高亮 pv | — |
+| 4 | 数位 | 小数点右边依次是十分位、百分位、千分位，计数单位是 0.1、0.01、0.001。 | 显示 pv；高亮 pv | — |
 
 - 要点：分母是 10、100、1000 的分数可以写成一位、两位、三位小数；小数的计数单位是十分之一、百分之一、千分之一……，写作 0.1、0.01、0.001；每相邻两个计数单位之间的进率是 10
 
@@ -452,10 +452,10 @@
 - 元信息：summary：小数末尾添上或去掉 0，大小不变；比较时从整数部分比起；tags [小数的性质, 小数比较, 小数大小]；cover “0.3=0.30”；related [decimal-meaning, decimal-point-move]
 - 舞台：800 × 450；params `a: 2.35`、`b: 2.4`；presets `{2.35, 2.4}`、`{0.8, 0.78}`、`{5.06, 5.1}`
 - 零件：
-  - `g1` = grid，rows 10，cols 10，cell 16，filled 30，at [60, 60]；`l1` = label，`0.3`，at [140, 240]
-  - `g2` = grid，rows 10，cols 10，cell 16，filled 30，at [280, 60]；`l2` = label，`0.30`，at [360, 240]
-  - `cmp` = text，`'{a} [>](blank) {b}'`，size 36，at [600, 140]
-  - `pa` = place-value，value `{a}`，places 0，decimals 2，style chart，at [600, 260]；`pb` 同 value `{b}`，at [600, 340]
+  - `g1` = grid，rows 10，cols 10，cell 16，filled 30，at [60, 60]；`l1` = label，`0.3`，at [140, 250]
+  - `g2` = grid，rows 10，cols 10，cell 16，filled 30，at [260, 60]；`l2` = label，`0.30`，at [340, 250]
+  - `cmp` = text，`'{a} [>](blank) {b}'`，size 36，at [600, 120]
+  - `pa` = place-value，value `{a}`，places 0，decimals 2，style chart，at [600, 235]；`pb` 同 value `{b}`，at [600, 360]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
