@@ -147,14 +147,14 @@
 - 元信息：summary：两种量相对应的两个数的比值一定，就成正比例；图像是一条过原点的直线；tags [正比例, 比值一定, 正比例图像]；cover “y/x=k”；related [proportion-meaning, inverse-proportion]；recommended
 - 舞台：800 × 450；params `k: 2`（单价，元）；explore k 滑块“单价” 1–5
 - 零件：
-  - `tbl` = table，rows [[数量/支, 1, 2, 3, 4, 5], [总价/元, '{k}', '{2 * k}', '{3 * k}', '{4 * k}', '{5 * k}']]，headerCol true，colWidth 70，size 20，at [40, 40]
-  - `ch` = chart，kind xy，xs [1, 2, 3, 4, 5]，values [`{k}`, `{2 * k}`, `{3 * k}`, `{4 * k}`, `{5 * k}`]，unit `{k}`，max `{6 * k}`，axisNames [数量, 总价]，line true，width 360，height 260，show 0，at [80, 400]
-  - `ratio` = text，`'总价 ÷ 数量 = 单价 {k}（一定）'`，size 26，at [600, 200]，hidden
+  - `tbl` = table，rows [[数量/支, 1, 2, 3, 4, 5], [总价/元, '{k}', '{2 * k}', '{3 * k}', '{4 * k}', '{5 * k}']]，headerCol true，colWidth 70，size 20，at [160, 48]
+  - `ch` = chart，kind xy，xs [1, 2, 3, 4, 5]，values [`{k}`, `{2 * k}`, `{3 * k}`, `{4 * k}`, `{5 * k}`]，unit `{k}`，max `{6 * k}`，axisNames [数量, 总价]，line true，width 340，height 220，show 0，at [80, 412]
+  - `ratio` = text，`'总价 ÷ 数量 = {k}'`，size 26，at [625, 225]，hidden；`ratioNote` = text，`'单价一定'`，size 24，at [625, 265]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 买铅笔 | 铅笔每支 {k} 元，买的数量变，总价也跟着变。 | 高亮 tbl | — |
-| 2 | 比值一定 | 总价 ÷ 数量都等于 {k}，比值一定。 | 显示 ratio | — |
+| 2 | 比值一定 | 总价 ÷ 数量都等于 {k}，比值一定。 | 显示 ratio、ratioNote | — |
 | 3 | 正比例 | 两种相关联的量，比值一定，就叫成正比例的量。 | ‖ — | choose 答案 成正比例（选项 成正比例、不成比例）“总价和数量成什么关系？” |
 | 4 | 画图像 | 把表里的数描成点，连起来是一条经过原点的直线。 | ch.show → 1（2s） | — |
 
@@ -318,15 +318,16 @@
 - 元信息：summary：用整个圆表示总数，用扇形表示各部分占总数的百分比；tags [扇形统计图, 百分数, 统计图]；cover “饼图”；related [sector-intro, percent-meaning, bar-chart]；recommended
 - 舞台：800 × 450；无参数（某班 40 人最喜欢的运动：跳绳 14、跑步 10、踢毽 8、其他 8）
 - 零件：
-  - `ch` = chart，kind pie，categories [跳绳, 跑步, 踢毽, 其他]，values [14, 10, 8, 8]，width 320，height 320，show 0，at [100, 400]
-  - `q` = text，`'跳绳占 [35%](blank)'`，size 28，at [600, 150]
-  - `cmp` = table，rows [[条形图, 看多少], [折线图, 看变化], [扇形图, 看部分与整体]]，size 20，colWidth 120，at [520, 260]，hidden
+  - `tbl` = table，rows [[跳绳, 跑步, 踢毽, 其他], [14, 10, 8, 8]]，colWidth 76，size 20，at [455, 45]
+  - `ch` = chart，kind pie，categories [跳绳, 跑步, 踢毽, 其他]，values [14, 10, 8, 8]，blank [slice.1]，width 300，height 300，show 0，at [80, 390]
+  - `q` = text，`'跳绳：14 ÷ 40 = [35%](blank)'`，size 26，at [605, 190]
+  - `cmp` = table，rows [[条形图, 看多少], [折线图, 看变化], [扇形图, 看部分与整体]]，header false，headerCol true，size 20，colWidth [110, 165]，at [465, 240]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 整个圆是全班 | 整个圆表示全班 40 人。 | ch.show → 1（3s） | — |
 | 2 | 每一块 | 每个扇形表示一部分人数占全班的百分之几。 | 高亮 ch.slice.1 | — |
-| 3 | 跳绳占多少 | 14 ÷ 40 = 35%。 | ‖ q.text → `'跳绳占 35%'` | choose 答案 35%（选项 14%、35%、40%）“喜欢跳绳的占全班的百分之几？” |
+| 3 | 跳绳占多少 | 14 ÷ 40 = 35%。 | 高亮 ch.slice.1 ‖ ch.blank → [] ＋ q.text → `'跳绳：14 ÷ 40 = 35%'` | choose 答案 35%（选项 14%、35%、40%）“喜欢跳绳的占全班的百分之几？” |
 | 4 | 三种统计图 | 条形图看多少，折线图看变化，扇形图看部分和整体的关系。 | 显示 cmp | — |
 
 - 要点：扇形统计图用整个圆表示总数，用圆内各个扇形表示各部分占总数的百分比；能清楚地看出各部分与总数的关系
@@ -378,8 +379,8 @@
 - 舞台：800 × 450；无参数（面积 24 的长方形）
 - 零件：
   - `rect` = grid，rows 2，cols 12，cell 20，filled 24，at [60, 60]
-  - `tbl` = table，rows [[长, 12, 8, 6, 4, 3, 2], [宽, 2, 3, 4, 6, 8, 12]]，headerCol true，colWidth 56，size 20，at [360, 50]
-  - `ch` = chart，kind xy，xs [2, 3, 4, 6, 8, 12]，values [12, 8, 6, 4, 3, 2]，unit 2，max 14，axisNames [长, 宽]，line true，width 300，height 240，show 0，at [420, 400]
+  - `tbl` = table，rows [[长, 12, 8, 6, 4, 3, 2], [宽, 2, 3, 4, 6, 8, 12]]，headerCol true，colWidth 56，size 20，at [360, 35]
+  - `ch` = chart，kind xy，xs [2, 3, 4, 6, 8, 12]，values [12, 8, 6, 4, 3, 2]，unit 2，max 14，axisNames [长, 宽]，line true，width 300，height 210，show 0，at [420, 412]
   - `prod` = text，`'长 × 宽 = 24（一定）'`，size 26，at [200, 300]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |

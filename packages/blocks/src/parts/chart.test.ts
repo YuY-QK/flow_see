@@ -187,6 +187,19 @@ describe('B19 chart 统计图零件', () => {
       expect(tinySlice.leaderLine).toHaveLength(3);
       // 包围盒应包含圆外文字
       expect(smallPie.box.x).toBeLessThanOrEqual(tinySlice.labelBox.x);
+
+      // blank 遮住指定扇形的百分比文字（提问前不提前暴露答案）
+      const blankPie = chartLayout({
+        kind: 'pie',
+        at: [100, 400],
+        width: 320,
+        height: 320,
+        categories: ['跳绳', '跑步', '踢毽', '其他'],
+        values: [14, 10, 8, 8],
+        blank: ['slice.1'],
+      });
+      expect(blankPie.pie!.slices[0].labelText).toBe('跳绳');
+      expect(blankPie.pie!.slices[1].labelText).toBe('跑步 25%');
     });
 
     it('picto：每类一列从底向上排列，支持按类别图标与半个图标裁切（clipRatio = 0.5）', () => {

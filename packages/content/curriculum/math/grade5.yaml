@@ -54,9 +54,9 @@ units:
     term: 1
     domain: stats
     lessons:
-      - { id: possibility-certain, title: 一定、可能、不可能 }
-      - { id: possibility-size, title: 可能性的大小 }
-      - { id: fair-game, title: 游戏规则的公平性 }
+      - possibility-certain
+      - possibility-size
+      - fair-game
   # ───── 下册 ─────
   - id: factors-multiples
     title: 因数与倍数
@@ -106,4 +106,4 @@ units:
     term: 2
     domain: stats
     lessons:
-      - { id: line-chart-double, title: 复式折线统计图 }
+      - line-chart-double

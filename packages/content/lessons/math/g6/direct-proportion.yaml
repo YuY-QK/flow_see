@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: direct-proportion
+title: 正比例
+summary: 两种量相对应的两个数的比值一定，就成正比例；图像是一条过原点的直线
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [正比例, 比值一定, 正比例图像]
+cover: { text: y/x=k }
+related: [proportion-meaning, inverse-proportion]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  k: 2
+
+explore:
+  - { param: k, control: slider, label: 单价, min: 1, max: 5 }
+
+objects:
+  - id: tbl
+    type: table
+    rows:
+      - [数量/支, 1, 2, 3, 4, 5]
+      - [总价/元, '{k}', '{2 * k}', '{3 * k}', '{4 * k}', '{5 * k}']
+    headerCol: true
+    colWidth: 70
+    size: 20
+    at: [160, 48]
+  - id: ch
+    type: chart
+    kind: xy
+    xs: [1, 2, 3, 4, 5]
+    values: ['{k}', '{2 * k}', '{3 * k}', '{4 * k}', '{5 * k}']
+    unit: '{k}'
+    max: '{6 * k}'
+    axisNames: [数量, 总价]
+    line: true
+    width: 340
+    height: 220
+    show: 0
+    at: [80, 412]
+  - id: ratio
+    type: text
+    text: '总价 ÷ 数量 = {k}'
+    size: 26
+    at: [625, 225]
+    hidden: true
+  - id: ratioNote
+    type: text
+    text: 单价一定
+    size: 24
+    at: [625, 265]
+    hidden: true
+
+steps:
+  - title: 买铅笔
+    say: '铅笔每支 {k} 元，买的数量变，总价也跟着变。'
+    do:
+      - highlight: tbl
+  - title: 比值一定
+    say: '总价 ÷ 数量都等于 {k}，比值一定。'
+    do:
+      - show: [ratio, ratioNote]
+  - title: 正比例
+    say: 两种相关联的量，比值一定，就叫成正比例的量。
+    do:
+      - ask: true
+    try:
+      task: 总价和数量成什么关系？
+      choose:
+        answer: 成正比例
+        options: [成正比例, 不成比例]
+      hints:
+        - 总价 ÷ 数量 = 单价（一定）。
+  - title: 画图像
+    say: 把表里的数描成点，连起来是一条经过原点的直线。
+    do:
+      - set: { target: ch, show: 1, duration: 2s }
+
+keyPoints:
+  - 两种相关联的量，一种量变化，另一种量也随着变化，如果这两种量中相对应的两个数的比值一定，这两种量就叫作成正比例的量
+  - 正比例的图像是一条经过原点的直线

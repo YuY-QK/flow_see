@@ -1,10 +1,11 @@
-# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
 # 一定、可能、不可能：认识随机现象的三种结果（确定性与不确定性）。
 # 样板知识点（status: draft，任务卡 B20）
 id: possibility-certain
 title: 一定、可能、不可能
 summary: 事情的发生有一定、可能、不可能三种情况
-status: draft
+status: published
+reviewedAt: '2026-11-29'
 duration: 2分钟
 tags: [可能性, 一定, 可能, 不可能, 摸球]
 cover: { step: 2, text: '摸球' }

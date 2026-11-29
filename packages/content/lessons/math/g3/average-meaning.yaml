@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: average-meaning
+title: 平均数的意义与计算
+summary: 移多补少，让每份一样多，这个数就是平均数
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [平均数, 移多补少, 先合后分]
+cover: { text: 平均数 }
+related: [average-apply, data-analysis-1]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  g: 1
+
+derived:
+  x1: 'g == 1 ? 7 : (g == 2 ? 9 : 2)'
+  x2: 'g == 1 ? 4 : (g == 2 ? 5 : 6)'
+  x3: 'g == 1 ? 6 : (g == 2 ? 6 : 4)'
+  x4: 'g == 1 ? 3 : (g == 2 ? 8 : 4)'
+  sum: x1 + x2 + x3 + x4
+  avg: sum / 4
+
+explore:
+  - param: g
+    control: buttons
+    label: 一组数据
+    options:
+      - { value: 1, label: '7, 4, 6, 3' }
+      - { value: 2, label: '9, 5, 6, 8' }
+      - { value: 3, label: '2, 6, 4, 4' }
+
+presets:
+  - { label: '7, 4, 6, 3（平均 5）', params: { g: 1 } }
+  - { label: '9, 5, 6, 8（平均 7）', params: { g: 2 } }
+  - { label: '2, 6, 4, 4（平均 4）', params: { g: 3 } }
+
+objects:
+  - { id: s1, type: counters, count: '{x1}', layout: column, shape: square, size: 32, color: blue, at: [70, '{400 - x1 * 32}'] }
+  - { id: s2, type: counters, count: '{x2}', layout: column, shape: square, size: 32, color: blue, at: [155, '{400 - x2 * 32}'] }
+  - { id: s3, type: counters, count: '{x3}', layout: column, shape: square, size: 32, color: blue, at: [240, '{400 - x3 * 32}'] }
+  - { id: s4, type: counters, count: '{x4}', layout: column, shape: square, size: 32, color: blue, at: [325, '{400 - x4 * 32}'] }
+  - { id: e1, type: counters, count: 2, layout: column, shape: square, size: 32, color: accent, at: [70, '{400 - x1 * 32}'], hidden: true }
+  - { id: e2, type: counters, count: 2, layout: column, shape: square, size: 32, color: accent, at: [155, '{400 - x2 * 32}'], hidden: true }
+  - { id: e3, type: counters, count: 1, layout: column, shape: square, size: 32, color: accent, at: [240, '{400 - x3 * 32}'], hidden: true }
+  - { id: e4, type: counters, count: 1, layout: column, shape: square, size: 32, color: accent, at: [325, '{400 - x4 * 32}'], hidden: true }
+  - { id: line, type: line, from: [50, '{400 - avg * 32}'], to: [380, '{400 - avg * 32}'], dashed: true, color: accent, hidden: true }
+  - id: eq
+    type: expr-steps
+    lines:
+      - '({x1} + {x2} + {x3} + {x4}) ÷ 4'
+      - '{sum} ÷ 4'
+      - '{avg}'
+    show: 0
+    size: 28
+    at: [425, 160]
+
+steps:
+  - title: 四个人收集瓶子
+    say: '四个人收集的瓶子：{x1}、{x2}、{x3}、{x4} 个，不一样多。'
+    do:
+      - highlight: s1
+      - highlight: s2
+      - highlight: s3
+      - highlight: s4
+  - when: '{g == 1}'
+    title: 移多补少
+    say: 从多的拿给少的，直到一样多。
+    do:
+      - show: line
+      - set: { target: s1, count: 5, at: [70, 240], duration: 0.01s }
+      - show: { target: e1, duration: 0.3s, together: true }
+      - move: { target: e1, to: [325, 240], duration: 0.8s }
+      - set: { target: s3, count: 5, at: [240, 240], duration: 0.01s }
+      - show: { target: e3, duration: 0.3s, together: true }
+      - move: { target: e3, to: [155, 240], duration: 0.8s }
+  - when: '{g == 2}'
+    title: 移多补少
+    say: 从多的拿给少的，直到一样多。
+    do:
+      - show: line
+      - set: { target: s1, count: 7, at: [70, 176], duration: 0.01s }
+      - show: { target: e1, duration: 0.3s, together: true }
+      - move: { target: e1, to: [155, 176], duration: 0.8s }
+      - set: { target: s4, count: 7, at: [325, 176], duration: 0.01s }
+      - show: { target: e4, duration: 0.3s, together: true }
+      - move: { target: e4, to: [240, 176], duration: 0.8s }
+  - when: '{g == 3}'
+    title: 移多补少
+    say: 从多的拿给少的，直到一样多。
+    do:
+      - show: line
+      - set: { target: s2, count: 4, at: [155, 272], duration: 0.01s }
+      - show: { target: e2, duration: 0.3s, together: true }
+      - move: { target: e2, to: [70, 272], duration: 0.8s }
+  - title: 一样多了
+    say: '每人都是 {avg} 个，{avg} 就是平均数。'
+    do:
+      - ask: true
+      - highlight: line
+    try:
+      task: 现在每摞有几个？
+      choose:
+        answer: '{avg}'
+        min: 1
+        max: 9
+        show: [line]
+      hints:
+        - 数一数虚线下面每摞有几个方块。
+  - title: 先合后分
+    say: '先合起来再平均分，{sum} ÷ 4 = {avg}。'
+    do:
+      - set: { target: eq, show: 3, duration: 2s }
+  - title: 平均数的位置
+    say: 平均数在最大数和最小数之间。
+    do:
+      - highlight: line
+
+keyPoints:
+  - 平均数可以用“移多补少”找到
+  - 也可以先求总数，再除以份数
+  - 平均数在最大数和最小数之间

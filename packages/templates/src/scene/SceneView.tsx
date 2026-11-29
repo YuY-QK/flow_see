@@ -605,18 +605,24 @@ export function SceneView({
         ? objects.map((o) => {
             const part = getPart(o.type);
             if (!part) return null;
-            const subs: Subitem[] = part.subitems
-              ? part.subitems(o.props)
-              : [
-                  {
-                    name: '',
-                    box: part.bbox(o.props),
-                    label: (o.props.label as string) ?? o.id,
-                    value: (o.props.value as number) ?? (o.props.val as number) ?? undefined,
-                  },
-                ];
+            const opacity = Math.max(0, Math.min(1, num(o.props.opacity, 1)));
+            if (opacity <= 0.001) return null;
             const tapSpec = typeof tryIt?.tap === 'object' ? tryIt.tap : spec?.tap;
             const among = tapSpec?.among;
+            const wholeInAmong = Boolean(
+              among?.includes(o.id) && !among.some((pat) => pat.startsWith(`${o.id}.`)),
+            );
+            const subs: Subitem[] =
+              part.subitems && !wholeInAmong
+                ? part.subitems(o.props)
+                : [
+                    {
+                      name: '',
+                      box: part.bbox(o.props),
+                      label: (o.props.label as string) ?? o.id,
+                      value: (o.props.value as number) ?? (o.props.val as number) ?? undefined,
+                    },
+                  ];
             const pad = sceneStyle().tryIt.tapPadding;
             return subs.map((sub) => {
               const fullName = sub.name ? `${o.id}.${sub.name}` : o.id;

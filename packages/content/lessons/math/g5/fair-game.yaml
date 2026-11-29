@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: fair-game
+title: 游戏规则的公平性
+summary: 双方获胜的可能性相等，游戏才公平
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [公平, 游戏规则, 可能性]
+cover: { text: 公平吗 }
+related: [possibility-size]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params: {}
+
+objects:
+  - id: sp1
+    type: chance
+    kind: spinner
+    items:
+      - { color: red, count: 3 }
+      - { color: yellow, count: 1 }
+    at: [220, 240]
+  - id: sp2
+    type: chance
+    kind: spinner
+    items:
+      - { color: red, count: 2 }
+      - { color: yellow, count: 2 }
+    at: [580, 240]
+    hidden: true
+  - id: rule
+    type: text
+    text: 停在红色小明赢，停在黄色小红赢
+    size: 26
+    at: [400, 60]
+
+steps:
+  - title: 规则
+    say: 停在红色小明赢，停在黄色小红赢。
+    do:
+      - highlight: rule
+      - highlight: sp1
+  - title: 公平吗
+    say: 红色占 3 份，黄色只占 1 份，小明赢的可能性大，不公平。
+    do:
+      - ask: true
+    try:
+      task: 这个游戏公平吗？
+      choose:
+        answer: 不公平
+        options: [公平, 不公平]
+      hints:
+        - 两种颜色占的地方一样大吗？
+  - title: 改一改
+    say: 改成红黄各 2 份，两人赢的可能性一样，就公平了。
+    do:
+      - show: sp2
+      - ask: true
+      - highlight: sp2
+    try:
+      task: 点出公平的转盘。
+      tap:
+        answer: sp2
+        among: [sp1, sp2]
+      hints:
+        - 哪一个转盘上红色和黄色占的地方一样大？
+
+keyPoints:
+  - 游戏规则公平，就是参与双方获胜的可能性相等
+  - 不公平时可以修改规则使它公平

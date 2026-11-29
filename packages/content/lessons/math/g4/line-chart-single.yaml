@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: line-chart-single
+title: 单式折线统计图
+summary: 描点连线，折线升降表示数量的增减变化
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [折线统计图, 统计图, 变化趋势]
+cover: { text: 折线 }
+related: [bar-chart, line-chart-double]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params: {}
+
+objects:
+  - id: ch
+    type: chart
+    kind: line
+    categories: [1月, 2月, 3月, 4月, 5月, 6月]
+    values: [2, 5, 11, 17, 22, 26]
+    unit: 5
+    max: 30
+    showValues: true
+    axisNames: [月份, 气温/℃]
+    width: 400
+    height: 290
+    show: 0
+    at: [80, 380]
+  - id: qLabel
+    type: text
+    text: 上升得最快的是
+    size: 24
+    at: [645, 130]
+  - id: q
+    type: text
+    text: '[3 月到 4 月](blank)'
+    size: 26
+    at: [645, 175]
+
+steps:
+  - title: 描点
+    say: 按每个月的气温，在图上描点。
+    do:
+      - set: { target: ch, show: 0.5, duration: 2s }
+  - title: 连线
+    say: 把点按顺序连起来，就是折线统计图。
+    do:
+      - set: { target: ch, show: 1, duration: 2s }
+  - title: 看变化
+    say: 线往上走表示升高，越陡升得越快。
+    do:
+      - highlight: ch
+  - title: 找一找
+    say: 3 月到 4 月和 2 到 3 月都升了 6 ℃，升得最快。
+    do:
+      - ask: true
+      - highlight: [ch.pt.3, ch.pt.4]
+      - set: { target: q, text: 3 月到 4 月, together: true }
+    try:
+      task: 哪一段上升得快？
+      choose:
+        answer: 3 月到 4 月
+        options: [1 月到 2 月, 3 月到 4 月, 5 月到 6 月]
+      hints:
+        - 看哪两个点之间的折线最陡。
+  - title: 和条形图比
+    say: 条形图看多少，折线图还能看出变化趋势。
+    do:
+      - highlight: ch
+
+keyPoints:
+  - 折线统计图用点表示数量多少，用折线的起伏表示数量的增减变化
+  - 线段越陡，变化越大

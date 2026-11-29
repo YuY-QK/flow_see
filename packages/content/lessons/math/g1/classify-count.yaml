@@ -2,7 +2,8 @@
 id: classify-count
 title: 分类后数一数
 summary: 分好的东西排整齐，哪类多一眼看出来
-status: draft
+status: published
+reviewedAt: '2026-11-29'
 duration: 1分钟
 tags: [分类, 统计, 比多少, 象形]
 cover: { text: ▮▮▯ }

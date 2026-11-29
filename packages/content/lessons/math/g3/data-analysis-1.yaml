@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: data-analysis-1
+title: 复式统计表
+summary: 两张单式表合成一张复式表，比较更方便
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [复式统计表, 统计表, 数据分析]
+cover: { text: 复式表 }
+related: [survey-table, bar-chart]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params: {}
+
+objects:
+  - id: t1
+    type: table
+    rows:
+      - ['三(1)班', 跳绳, 踢毽, 跑步]
+      - [人数, 12, 8, 15]
+    headerCol: true
+    colWidth: 90
+    at: [30, 50]
+  - id: t2
+    type: table
+    rows:
+      - ['三(2)班', 跳绳, 踢毽, 跑步]
+      - [人数, 10, 13, 11]
+    headerCol: true
+    colWidth: 90
+    at: [410, 50]
+  - id: t3
+    type: table
+    rows:
+      - ['', 跳绳, 踢毽, 跑步]
+      - ['三(1)班', 12, 8, 15]
+      - ['三(2)班', 10, 13, 11]
+    diagonal: [项目, 班级]
+    headerCol: true
+    colWidth: [120, 100, 100, 100]
+    rowHeight: 56
+    at: [190, 195]
+    hidden: true
+
+steps:
+  - title: 两张表
+    say: 两个班各有一张统计表。
+    do:
+      - highlight: t1
+      - highlight: t2
+  - title: 合成一张
+    say: 把两张表合成一张，叫复式统计表。
+    do:
+      - set:
+          target: t1
+          opacity: 0.25
+      - set:
+          target: t2
+          opacity: 0.25
+          together: true
+      - show: t3
+  - title: 读表头
+    say: 左上角斜线：右上写项目，左下写班级。
+    do:
+      - highlight: t3.cell.1.1
+  - title: 比一比
+    say: 喜欢踢毽的，三(2)班多 5 人。
+    do:
+      - highlight: t3.col.3
+      - ask: true
+    try:
+      task: 喜欢踢毽的，三(2)班比三(1)班多几人？
+      choose:
+        answer: 5
+        min: 1
+        max: 9
+        show: [t3.col.3]
+      hints:
+        - 看“踢毽”这一列，用 13 减 8。
+
+keyPoints:
+  - 复式统计表能把几组数据放在一起比较
+  - 读表时先看表头的项目和类别

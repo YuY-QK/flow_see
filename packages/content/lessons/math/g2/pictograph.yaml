@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: pictograph
+title: 象形统计
+summary: 一个图标代表几个，排齐了比多少
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [象形统计图, 统计, 数据整理]
+cover: { text: 🍎×5 }
+related: [classify-count, bar-chart]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  a: 6
+  b: 4
+  c: 8
+
+derived:
+  most: 'a > b && a > c ? 1 : (b > c ? 2 : 3)'
+
+presets:
+  - { label: '6, 4, 8', params: { a: 6, b: 4, c: 8 } }
+  - { label: '5, 3, 9', params: { a: 5, b: 3, c: 9 } }
+  - { label: '7, 2, 6', params: { a: 7, b: 2, c: 6 } }
+
+objects:
+  - id: pic
+    type: chart
+    kind: picto
+    categories: [苹果, 香蕉, 草莓]
+    values: ['{a}', '{b}', '{c}']
+    icon: [apple, banana, strawberry]
+    unit: 1
+    width: 330
+    height: 260
+    show: 0
+    at: [60, 375]
+  - id: pic2
+    type: chart
+    kind: picto
+    categories: [苹果, 香蕉, 草莓]
+    values: ['{a}', '{b}', '{c}']
+    icon: [apple, banana, strawberry]
+    unit: 2
+    width: 330
+    height: 260
+    show: 0
+    at: [430, 375]
+    hidden: true
+  - id: q
+    type: text
+    text: '草莓比香蕉多 [{c - b}](blank) 个'
+    size: 28
+    at: [595, 55]
+
+steps:
+  - title: 排一排
+    say: 每个图标代表 1 个，一种排一列。
+    do:
+      - set:
+          target: pic
+          show: 1
+          duration: 2s
+  - title: 底下对齐
+    say: 底下对齐，最高的一列最多。
+    do:
+      - highlight: 'pic.col.{most}'
+  - title: 多几个
+    say: '草莓比香蕉多 {c - b} 个。'
+    do:
+      - highlight: [pic.col.3, pic.col.2]
+      - ask: true
+      - set:
+          target: q
+          text: '草莓比香蕉多 {c - b} 个'
+    try:
+      task: 草莓比香蕉多几个？
+      choose:
+        answer: '{c - b}'
+        min: 1
+        max: 9
+        show: [pic.col.3, pic.col.2]
+      hints:
+        - 数一数草莓那一列比香蕉多出几个图标。
+  - title: 一个代表 2
+    say: 一个图标也可以代表 2 个，半个就是 1 个。
+    do:
+      - show: pic2
+      - set:
+          target: pic2
+          show: 1
+          duration: 2s
+
+keyPoints:
+  - 用图标表示数量，一种排一列、底下对齐，就能比出多少
+  - 一个图标可以代表 1 个，也可以代表几个
