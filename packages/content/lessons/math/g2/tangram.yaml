@@ -17,6 +17,8 @@ params:
   rot: 90
   tx: 610
   ty: 200
+  mx: 390
+  my: -70
   q1x: 580
   q1y: 140
   q2x: 640
@@ -27,9 +29,9 @@ params:
   q4y: 200
 
 presets:
-  - { label: '拼正方形', params: { g: 1, rot: 90, tx: 610, ty: 200, q1x: 580, q1y: 140, q2x: 640, q2y: 200, q3x: 580, q3y: 260, q4x: 520, q4y: 200 } }
-  - { label: '拼三角形', params: { g: 2, rot: 0, tx: 520, ty: 230, q1x: 580, q1y: 140, q2x: 580, q2y: 260, q3x: 460, q3y: 260, q4x: 520, q4y: 200 } }
-  - { label: '拼平行四边形', params: { g: 3, rot: 90, tx: 550, ty: 140, q1x: 520, q1y: 80, q2x: 580, q2y: 140, q3x: 580, q3y: 260, q4x: 520, q4y: 200 } }
+  - { label: '拼正方形', params: { g: 1, rot: 90, tx: 610, ty: 200, mx: 390, my: -70, q1x: 580, q1y: 140, q2x: 640, q2y: 200, q3x: 580, q3y: 260, q4x: 520, q4y: 200 } }
+  - { label: '拼三角形', params: { g: 2, rot: 0, tx: 520, ty: 230, mx: 300, my: -40, q1x: 580, q1y: 140, q2x: 580, q2y: 260, q3x: 460, q3y: 260, q4x: 520, q4y: 200 } }
+  - { label: '拼平行四边形', params: { g: 3, rot: 90, tx: 550, ty: 140, mx: 330, my: -130, q1x: 520, q1y: 80, q2x: 580, q2y: 140, q3x: 580, q3y: 260, q4x: 520, q4y: 200 } }
 
 objects:
   - id: big1
@@ -94,8 +96,8 @@ steps:
       - show: goal
       - set: { target: small1, points: [[520, 200], [580, 140], [580, 260]], duration: 0.8s }
       - ask: true
-      - rotate: { target: small2, by: '{rot}' }
-      - move: { target: small2, to: ['{tx}', '{ty}'] }
+      - rotate: { target: small2, by: '{rot}', around: [220, 270] }
+      - move: { target: small2, by: ['{mx}', '{my}'] }
     try:
       task: '把紫色小三角形拼进来，拼成{sel(g == 1, "正方形", sel(g == 2, "三角形", "平行四边形"))}。'
       place:
