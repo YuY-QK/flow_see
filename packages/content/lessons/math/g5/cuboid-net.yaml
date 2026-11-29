@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: cuboid-net
+title: 展开图
+summary: 沿棱剪开、展开铺平就是展开图；正方体展开图中相对的面不相邻
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [展开图, 正方体展开图, 长方体展开图]
+cover: { step: 2, text: 展开图 }
+related: [cuboid-features, cuboid-surface]
+recommended: true
+
+template: scene
+stage: { width: 900, height: 450 }
+
+objects:
+  - id: cube
+    type: solid
+    kind: cube
+    a: 2
+    unit: 50
+    view: 0.5
+    net: 1
+    unfold: 0
+    faces: { front: blue, back: blue, top: orange, bottom: orange, left: green, right: green }
+    faceLabels: { front: 前, back: 后, top: 上, bottom: 下, left: 左, right: 右 }
+    at: [240, 330]
+  - { id: bad1, type: shape, shape: rect, width: 60, height: 60, color: gray, at: [600, 180], hidden: true }
+  - { id: bad2, type: shape, shape: rect, width: 60, height: 60, color: gray, at: [660, 180], hidden: true }
+  - { id: bad3, type: shape, shape: rect, width: 60, height: 60, color: gray, at: [600, 240], hidden: true }
+  - { id: bad4, type: shape, shape: rect, width: 60, height: 60, color: gray, at: [660, 240], hidden: true }
+  - { id: bad5, type: shape, shape: rect, width: 60, height: 60, color: gray, at: [720, 180], hidden: true }
+  - { id: bad6, type: shape, shape: rect, width: 60, height: 60, color: gray, at: [720, 240], hidden: true }
+  - { id: badBox, type: shape, shape: rect, width: 120, height: 120, fill: false, stroke: false, at: [630, 210], hidden: true }
+
+steps:
+  - title: 一个正方体盒子
+    say: 把正方体盒子沿棱剪开。
+    do:
+      - highlight: cube
+  - title: 展开
+    say: 把各个面展开铺平，就得到展开图。
+    do:
+      - set: { target: cube, unfold: 1, duration: 3s }
+  - title: 相对的面
+    say: 同色的是相对的面，展开后它们不挨着。
+    do:
+      - highlight: cube.face.top
+      - highlight: { target: cube.face.bottom, together: true }
+  - title: 折回去
+    say: 再折回去，又是一个正方体。
+    do:
+      - set: { target: cube, unfold: 0, duration: 2s }
+  - title: 能折成吗
+    say: 这个“田”字形的能折成正方体吗？有 4 个面挤在一起，折不成。
+    do:
+      - show: bad1
+      - show: { target: bad2, together: true }
+      - show: { target: bad3, together: true }
+      - show: { target: bad4, together: true }
+      - show: { target: bad5, together: true }
+      - show: { target: bad6, together: true }
+      - show: { target: badBox, together: true }
+      - ask: true
+      - highlight: badBox
+    try:
+      task: 这个图形能折成正方体吗？
+      choose:
+        answer: 不能
+        options: [能, 不能]
+      hints:
+        - 展开图里不能有“田”字形。
+  - title: 其他展开图
+    say: 正方体的展开图有 11 种，这是其中几种。
+    do:
+      - hide: [bad1, bad2, bad3, bad4, bad5, bad6, badBox]
+      - set: { target: cube, net: 7, duration: 0.1s }
+      - set: { target: cube, unfold: 1, duration: 2s }
+
+keyPoints:
+  - 长方体（正方体）沿棱剪开、展开得到的平面图形叫展开图
+  - 正方体展开图有 11 种，展开图中相对的面不相邻，不能出现“田”字形

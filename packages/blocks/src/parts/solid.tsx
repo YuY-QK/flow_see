@@ -141,14 +141,16 @@ export interface SolidLayoutResult {
     bottomCenter: Point;
     topCenter: Point;
     unfoldedRect?: { x: number; y: number; w: number; h: number };
-    topCircle?: { cx: number; cy: number; r: number };
-    bottomCircle?: { cx: number; cy: number; r: number };
+    topCircle?: { cx: number; cy: number; rx: number; ry: number; r: number };
+    bottomCircle?: { cx: number; cy: number; rx: number; ry: number; r: number };
+    unfoldStrips?: { pts: Point[]; cosMid: number }[];
   };
   cone?: {
     rx: number;
     ry: number;
     bottomCenter: Point;
     apex: Point;
+    waterSurface?: { center: Point; rx: number; ry: number };
   };
   sphere?: {
     r: number;
@@ -527,8 +529,8 @@ export function solidLayout(p: Props): SolidLayoutResult {
         bboxParts.push(lBox);
       }
       if (rawEdgeLabels.b) {
-        const lx = view >= 0 ? (v2[0] + v3[0]) / 2 + 28 : (v1[0] + v4[0]) / 2 - 28;
-        const ly = view >= 0 ? (v2[1] + v3[1]) / 2 + 16 : (v1[1] + v4[1]) / 2 + 16;
+        const lx = view >= 0 ? (v2[0] + v3[0]) / 2 + 34 : (v1[0] + v4[0]) / 2 - 34;
+        const ly = view >= 0 ? (v2[1] + v3[1]) / 2 + 20 : (v1[1] + v4[1]) / 2 + 20;
         const lBox = boxAround(lx, ly, estimateLabelWidth(rawEdgeLabels.b, labelSize), labelSize + 4);
         items.push({ key: 'b', text: rawEdgeLabels.b, x: lx, y: ly, box: lBox });
         bboxParts.push(lBox);
@@ -603,7 +605,8 @@ export function solidLayout(p: Props): SolidLayoutResult {
       { name: 'height', box: heightBox },
     );
 
-    // 展开长方形与底面圆
+    // 展开长方形与底面圆（支持 0..1 连续展开）
+    const u = unfold;
     const rectW = 2 * Math.PI * R;
     const rectH = H;
     cylinderInfo.unfoldedRect = {
@@ -612,8 +615,35 @@ export function solidLayout(p: Props): SolidLayoutResult {
       w: rectW,
       h: rectH,
     };
-    cylinderInfo.topCircle = { cx: atX, cy: atY - rectH - R, r: R };
-    cylinderInfo.bottomCircle = { cx: atX, cy: atY + R, r: R };
+    const topCy = (atY - ry - H) * (1 - u) + (atY - rectH - R) * u;
+    const botCy = (atY - ry) * (1 - u) + (atY + R) * u;
+    const circRy = ry * (1 - u) + R * u;
+    cylinderInfo.topCircle = { cx: atX, cy: topCy, rx: R, ry: circRy, r: R };
+    cylinderInfo.bottomCircle = { cx: atX, cy: botCy, rx: R, ry: circRy, r: R };
+
+    if (u > 0 && u < 1) {
+      const nStrips = Math.max(8, cutParts);
+      const strips: { pts: Point[]; cosMid: number }[] = [];
+      for (let i = 0; i < nStrips; i++) {
+        const a0 = -Math.PI + (2 * Math.PI * i) / nStrips;
+        const a1 = -Math.PI + (2 * Math.PI * (i + 1)) / nStrips;
+        const x0 = (atX + R * Math.sin(a0)) * (1 - u) + (atX + R * a0) * u;
+        const y0 = (atY - ry + ry * Math.cos(a0)) * (1 - u) + atY * u;
+        const x1 = (atX + R * Math.sin(a1)) * (1 - u) + (atX + R * a1) * u;
+        const y1 = (atY - ry + ry * Math.cos(a1)) * (1 - u) + atY * u;
+        strips.push({
+          pts: [
+            [x0, y0],
+            [x1, y1],
+            [x1, y1 - H],
+            [x0, y0 - H],
+          ],
+          cosMid: Math.cos((a0 + a1) / 2),
+        });
+      }
+      strips.sort((sa, sb) => sa.cosMid - sb.cosMid);
+      cylinderInfo.unfoldStrips = strips;
+    }
 
     // 切拼
     if (cutParts >= 2) {
@@ -626,13 +656,29 @@ export function solidLayout(p: Props): SolidLayoutResult {
       };
     }
 
-    if (unfold >= 1) {
+    if (u >= 1) {
       const unfoldBoxes: Box[] = [
         cylinderInfo.unfoldedRect,
         boxAround(atX, atY - rectH - R, R * 2, R * 2),
         boxAround(atX, atY + R, R * 2, R * 2),
       ];
       bbox = unionBoxes(unfoldBoxes, 8);
+    } else if (u > 0) {
+      const curW = R * 2 * (1 - u) + rectW * u;
+      const unfoldBoxes: Box[] = [
+        { x: atX - curW / 2, y: topCy - circRy, w: curW, h: botCy + circRy - (topCy - circRy) },
+        boxAround(atX, topCy, R * 2, circRy * 2),
+        boxAround(atX, botCy, R * 2, circRy * 2),
+      ];
+      bbox = unionBoxes(unfoldBoxes, 8);
+    } else if (cutT > 0 && cylinderCutInfo) {
+      const cutW = Math.max(R * 2, cylinderCutInfo.stripW * cutT + R * 2 * (1 - cutT));
+      bbox = {
+        x: atX - cutW / 2 - 8,
+        y: topCenter[1] - ry - 8,
+        w: cutW + 16,
+        h: H + ry * 2 + 16,
+      };
     } else {
       bbox = unionBoxes([bottomBox, topBox, sideBox], 8);
     }
@@ -660,6 +706,21 @@ export function solidLayout(p: Props): SolidLayoutResult {
       bottomCenter,
       apex,
     };
+    if (water > 0) {
+      const wrx = rx * (1 - water);
+      const wry = ry * (1 - water);
+      coneInfo.waterSurface = {
+        center: [atX, bottomCenter[1] - waterHeight],
+        rx: wrx,
+        ry: wry,
+      };
+      waterSurface = {
+        kind: 'ellipse',
+        center: coneInfo.waterSurface.center,
+        rx: wrx,
+        ry: wry,
+      };
+    }
 
     const bottomBox = boxAround(bottomCenter[0], bottomCenter[1], rx * 2 + 8, ry * 2 + 8);
     const sideBox: Box = {
@@ -871,23 +932,21 @@ const SolidRender: ComponentType<{ p: Props; ctx: PartContext }> = ({ p, ctx }) 
           ? ['bottom', 'back', 'left', 'front', 'top', 'right']
           : ['bottom', 'back', 'right', 'front', 'top', 'left'];
 
+    // 水体填充顶点（闭合且有装水时，从底面到水面的前侧面/右侧面）
+    const waterFillPolys: Point[][] = [];
+    if (L.water > 0 && L.unfold === 0 && L.waterSurface?.points && L.vertices.length >= 8) {
+      const [v1, v2, v3, v4] = L.vertices;
+      const [w1, w2, w3, w4] = L.waterSurface.points;
+      waterFillPolys.push([v1, v2, w2, w1]);
+      if (L.view > 0) {
+        waterFillPolys.push([v2, v3, w3, w2]);
+      } else if (L.view < 0) {
+        waterFillPolys.push([v4, v1, w1, w4]);
+      }
+    }
+
     return (
       <g className="part-solid">
-        {/* 隐藏棱 */}
-        {hiddenEdges.map((e) => (
-          <line
-            key={`hidden-${e.index}`}
-            x1={e.from[0]}
-            y1={e.from[1]}
-            x2={e.to[0]}
-            y2={e.to[1]}
-            stroke={line}
-            strokeWidth={2}
-            strokeDasharray={hiddenDash}
-            strokeLinecap="round"
-          />
-        ))}
-
         {/* 面的填充与轮廓 */}
         {faceRenderOrder.map((fName) => {
           const fDef = L.faces[fName];
@@ -910,6 +969,44 @@ const SolidRender: ComponentType<{ p: Props; ctx: PartContext }> = ({ p, ctx }) 
           );
         })}
 
+        {/* 水体填充与水面 */}
+        {waterFillPolys.map((pts, idx) => (
+          <polygon
+            key={`water-fill-${idx}`}
+            points={pts.map((pt) => `${pt[0]},${pt[1]}`).join(' ')}
+            fill={color('blue', theme)}
+            fillOpacity={0.32}
+          />
+        ))}
+        {L.waterSurface?.points && (
+          <g>
+            <polygon
+              points={L.waterSurface.points.map((pt) => `${pt[0]},${pt[1]}`).join(' ')}
+              fill={color('blue', theme)}
+              fillOpacity={0.48}
+              stroke={color('blue', theme)}
+              strokeWidth={1.5}
+            />
+          </g>
+        )}
+
+        {/* 隐藏棱（虚线，画在面填充之上以保证遮挡棱清晰可见） */}
+        {L.unfold === 0 &&
+          hiddenEdges.map((e) => (
+            <line
+              key={`hidden-${e.index}`}
+              x1={e.from[0]}
+              y1={e.from[1]}
+              x2={e.to[0]}
+              y2={e.to[1]}
+              stroke={ink}
+              strokeOpacity={0.48}
+              strokeWidth={2}
+              strokeDasharray={hiddenDash}
+              strokeLinecap="round"
+            />
+          ))}
+
         {/* 可见棱描边加强 */}
         {L.unfold === 0 &&
           visibleEdges.map((e) => {
@@ -928,19 +1025,6 @@ const SolidRender: ComponentType<{ p: Props; ctx: PartContext }> = ({ p, ctx }) 
               />
             );
           })}
-
-        {/* 水体渲染 */}
-        {L.waterSurface?.points && (
-          <g>
-            <polygon
-              points={L.waterSurface.points.map((pt) => `${pt[0]},${pt[1]}`).join(' ')}
-              fill={color('blue', theme)}
-              fillOpacity={0.4}
-              stroke={color('blue', theme)}
-              strokeWidth={1.5}
-            />
-          </g>
-        )}
 
         {/* 面文字标签 */}
         {Object.entries(faceLabels).map(([fName, text]) => {
@@ -980,10 +1064,20 @@ const SolidRender: ComponentType<{ p: Props; ctx: PartContext }> = ({ p, ctx }) 
 
   // 2. 圆柱渲染
   if (L.kind === 'cylinder' && L.cylinder) {
-    const { rx, ry, bottomCenter, topCenter, unfoldedRect, topCircle, bottomCircle } = L.cylinder;
+    const {
+      rx,
+      ry,
+      bottomCenter,
+      topCenter,
+      unfoldedRect,
+      topCircle,
+      bottomCircle,
+      unfoldStrips,
+    } = L.cylinder;
     const bodyCol = getFaceColor('front', 'blue');
     const topCol = getFaceColor('top', 'orange');
     const strokeCol = mixColor(bodyCol, ink, counterDarken);
+    const topStrokeCol = mixColor(topCol, ink, counterDarken);
 
     if (L.unfold >= 1 && unfoldedRect && topCircle && bottomCircle) {
       // 完全展开状态：长方形 + 两个底面圆
@@ -1005,7 +1099,7 @@ const SolidRender: ComponentType<{ p: Props; ctx: PartContext }> = ({ p, ctx }) 
             r={topCircle.r}
             fill={topCol}
             fillOpacity={0.85}
-            stroke={mixColor(topCol, ink, counterDarken)}
+            stroke={topStrokeCol}
             strokeWidth={strokeW}
           />
           <circle
@@ -1014,33 +1108,135 @@ const SolidRender: ComponentType<{ p: Props; ctx: PartContext }> = ({ p, ctx }) 
             r={bottomCircle.r}
             fill={topCol}
             fillOpacity={0.85}
-            stroke={mixColor(topCol, ink, counterDarken)}
+            stroke={topStrokeCol}
             strokeWidth={strokeW}
           />
         </g>
       );
     }
 
-    // 圆柱切拼
+    // 圆柱展开过渡过程（0 < unfold < 1）
+    if (L.unfold > 0 && unfoldStrips && topCircle && bottomCircle) {
+      return (
+        <g className="part-solid-cylinder-unfolding">
+          <ellipse
+            cx={bottomCircle.cx}
+            cy={bottomCircle.cy}
+            rx={bottomCircle.rx}
+            ry={bottomCircle.ry}
+            fill={topCol}
+            fillOpacity={0.85}
+            stroke={topStrokeCol}
+            strokeWidth={strokeW}
+          />
+          {unfoldStrips.map((st, idx) => (
+            <polygon
+              key={`strip-${idx}`}
+              points={st.pts.map((pt) => `${pt[0]},${pt[1]}`).join(' ')}
+              fill={bodyCol}
+              fillOpacity={0.85}
+              stroke={strokeCol}
+              strokeWidth={1}
+              strokeLinejoin="round"
+            />
+          ))}
+          <ellipse
+            cx={topCircle.cx}
+            cy={topCircle.cy}
+            rx={topCircle.rx}
+            ry={topCircle.ry}
+            fill={topCol}
+            fillOpacity={0.85}
+            stroke={topStrokeCol}
+            strokeWidth={strokeW}
+          />
+        </g>
+      );
+    }
+
+    // 圆柱切拼（3D 扇形柱交错拼合）
     if (L.cutT > 0 && L.cylinderCut) {
       const cutL = L.cylinderCut.layout;
       const t = L.cutT;
       const c1 = bodyCol;
       const c2 = topCol;
+      const H = L.h * L.unit;
+      const ryScale = rx > 0 ? ry / rx : 0.4;
+      const half = cutL.angle / 2;
+      const unwrapAngle = (from: number, to: number) =>
+        to + 360 * Math.round((from - to) / 360);
+
+      const wedges = cutL.sectors.map((s, i) => {
+        const ax = bottomCenter[0] + s.stripAt[0] * t;
+        const ay = bottomCenter[1] + s.stripAt[1] * t * ryScale;
+        const head =
+          s.circleHeading + (unwrapAngle(s.circleHeading, s.stripHeading) - s.circleHeading) * t;
+        const ptArc = (deg: number): Point => {
+          const rad = (deg * Math.PI) / 180;
+          return [ax + Math.sin(rad) * rx, ay - Math.cos(rad) * rx * ryScale];
+        };
+        const p1 = ptArc(head - half);
+        const p2 = ptArc(head + half);
+        const depthY = (ay + p1[1] + p2[1]) / 3;
+        return { i, ax, ay, p1, p2, depthY };
+      });
+      wedges.sort((wa, wb) => wa.depthY - wb.depthY);
+
       return (
         <g className="part-solid-cylinder-cut">
-          {cutL.sectors.map((s, i) => {
-            const ax = bottomCenter[0] + s.stripAt[0] * t;
-            const ay = bottomCenter[1] + s.stripAt[1] * t;
+          {wedges.map(({ i, ax, ay, p1, p2 }) => {
+            const fillCol = i % 2 === 0 ? c1 : c2;
+            const topLight = mixColor(fillCol, color('white', theme), 0.3);
+            const wStroke = mixColor(fillCol, ink, counterDarken);
+            const topPts: Point[] = [
+              [ax, ay - H],
+              [p1[0], p1[1] - H],
+              [p2[0], p2[1] - H],
+            ];
+            const wallA: Point[] = [
+              [ax, ay],
+              [p1[0], p1[1]],
+              [p1[0], p1[1] - H],
+              [ax, ay - H],
+            ];
+            const wallB: Point[] = [
+              [ax, ay],
+              [p2[0], p2[1]],
+              [p2[0], p2[1] - H],
+              [ax, ay - H],
+            ];
+            const wallArc: Point[] = [
+              [p1[0], p1[1]],
+              [p2[0], p2[1]],
+              [p2[0], p2[1] - H],
+              [p1[0], p1[1] - H],
+            ];
+            const walls = [
+              { pts: wallA, y: (ay + p1[1]) / 2 },
+              { pts: wallB, y: (ay + p2[1]) / 2 },
+              { pts: wallArc, y: (p1[1] + p2[1]) / 2 },
+            ].sort((a, b) => a.y - b.y);
+
             return (
               <g key={i}>
-                <line
-                  x1={ax}
-                  y1={ay}
-                  x2={ax}
-                  y2={ay - L.h * L.unit}
-                  stroke={i % 2 === 0 ? c1 : c2}
+                {walls.map((w, wi) => (
+                  <polygon
+                    key={wi}
+                    points={w.pts.map((pt) => `${pt[0]},${pt[1]}`).join(' ')}
+                    fill={fillCol}
+                    fillOpacity={0.85}
+                    stroke={wStroke}
+                    strokeWidth={1.5}
+                    strokeLinejoin="round"
+                  />
+                ))}
+                <polygon
+                  points={topPts.map((pt) => `${pt[0]},${pt[1]}`).join(' ')}
+                  fill={topLight}
+                  fillOpacity={0.9}
+                  stroke={wStroke}
                   strokeWidth={1.5}
+                  strokeLinejoin="round"
                 />
               </g>
             );
@@ -1049,22 +1245,66 @@ const SolidRender: ComponentType<{ p: Props; ctx: PartContext }> = ({ p, ctx }) 
       );
     }
 
-    // 旋转扫出
+    // 旋转扫出（0 <= sweep < 1，动态扫出扇柱面）
     if (L.sweep < 1) {
       const rectW = L.r * L.unit;
       const rectH = L.h * L.unit;
+      const angle = L.sweep * Math.PI * 2;
+      const endX = bottomCenter[0] + rx * Math.cos(angle);
+      const endDy = ry * Math.sin(angle);
+      const sweptRightEdgeX = endX;
+      const sweptBotY = bottomCenter[1] + endDy;
+      const sweptTopY = topCenter[1] + endDy;
+      const largeArc = L.sweep > 0.5 ? 1 : 0;
+
       return (
         <g className="part-solid-cylinder-sweep">
+          {L.sweep > 0.01 && (
+            <>
+              <path
+                d={`M${bottomCenter[0]},${bottomCenter[1]} L${bottomCenter[0] + rx},${bottomCenter[1]} A${rx},${ry} 0 ${largeArc},1 ${sweptRightEdgeX},${sweptBotY} Z`}
+                fill={topCol}
+                fillOpacity={0.45}
+                stroke={topStrokeCol}
+                strokeWidth={2}
+              />
+              <path
+                d={`M${topCenter[0]},${topCenter[1]} L${topCenter[0] + rx},${topCenter[1]} A${rx},${ry} 0 ${largeArc},1 ${sweptRightEdgeX},${sweptTopY} L${sweptRightEdgeX},${sweptBotY} L${bottomCenter[0] + rx},${bottomCenter[1]} Z`}
+                fill={bodyCol}
+                fillOpacity={0.3}
+              />
+              <path
+                d={`M${topCenter[0]},${topCenter[1]} L${topCenter[0] + rx},${topCenter[1]} A${rx},${ry} 0 ${largeArc},1 ${sweptRightEdgeX},${sweptTopY} Z`}
+                fill={topCol}
+                fillOpacity={0.6}
+                stroke={topStrokeCol}
+                strokeWidth={2}
+              />
+            </>
+          )}
+          {/* 起始矩形 */}
           <rect
             x={bottomCenter[0]}
             y={topCenter[1]}
             width={rectW}
             height={rectH}
             fill={bodyCol}
-            fillOpacity={0.85}
+            fillOpacity={L.sweep > 0.05 ? 0.35 : 0.85}
             stroke={strokeCol}
             strokeWidth={strokeW}
           />
+          {/* 当前旋转到的矩形截面 */}
+          {L.sweep > 0.01 && (
+            <polygon
+              points={`${bottomCenter[0]},${bottomCenter[1]} ${sweptRightEdgeX},${sweptBotY} ${sweptRightEdgeX},${sweptTopY} ${topCenter[0]},${topCenter[1]}`}
+              fill={bodyCol}
+              fillOpacity={0.75}
+              stroke={strokeCol}
+              strokeWidth={strokeW}
+              strokeLinejoin="round"
+            />
+          )}
+          {/* 旋转轴 */}
           <line
             x1={bottomCenter[0]}
             y1={bottomCenter[1] + 16}
@@ -1081,17 +1321,6 @@ const SolidRender: ComponentType<{ p: Props; ctx: PartContext }> = ({ p, ctx }) 
     // 正常圆柱立体
     return (
       <g className="part-solid-cylinder">
-        {/* 后半个底椭圆（虚线） */}
-        {L.hiddenEdges && (
-          <path
-            d={`M${bottomCenter[0] - rx},${bottomCenter[1]} A${rx},${ry} 0 0,1 ${bottomCenter[0] + rx},${bottomCenter[1]}`}
-            fill="none"
-            stroke={line}
-            strokeWidth={2}
-            strokeDasharray={hiddenDash}
-          />
-        )}
-
         {/* 侧面曲面主体 */}
         <path
           d={`M${bottomCenter[0] - rx},${bottomCenter[1]} L${topCenter[0] - rx},${topCenter[1]} A${rx},${ry} 0 0,0 ${topCenter[0] + rx},${topCenter[1]} L${bottomCenter[0] + rx},${bottomCenter[1]} A${rx},${ry} 0 0,1 ${bottomCenter[0] - rx},${bottomCenter[1]} Z`}
@@ -1101,6 +1330,56 @@ const SolidRender: ComponentType<{ p: Props; ctx: PartContext }> = ({ p, ctx }) 
           strokeWidth={strokeW}
           strokeLinejoin="round"
         />
+
+        {/* 水体填充与水面 */}
+        {L.waterSurface?.center && (
+          <g>
+            <path
+              d={`M${bottomCenter[0] - rx},${bottomCenter[1]} L${bottomCenter[0] - rx},${L.waterSurface.center[1]} A${rx},${ry} 0 0,0 ${bottomCenter[0] + rx},${L.waterSurface.center[1]} L${bottomCenter[0] + rx},${bottomCenter[1]} A${rx},${ry} 0 0,1 ${bottomCenter[0] - rx},${bottomCenter[1]} Z`}
+              fill={color('blue', theme)}
+              fillOpacity={0.32}
+            />
+            <ellipse
+              cx={L.waterSurface.center[0]}
+              cy={L.waterSurface.center[1]}
+              rx={rx}
+              ry={ry}
+              fill={color('blue', theme)}
+              fillOpacity={0.48}
+              stroke={color('blue', theme)}
+              strokeWidth={1.5}
+            />
+          </g>
+        )}
+
+        {/* 后半个底椭圆（虚线，画在主体之上保证遮挡线清晰可见） */}
+        {L.hiddenEdges && (
+          <path
+            d={`M${bottomCenter[0] - rx},${bottomCenter[1]} A${rx},${ry} 0 0,1 ${bottomCenter[0] + rx},${bottomCenter[1]}`}
+            fill="none"
+            stroke={ink}
+            strokeOpacity={0.48}
+            strokeWidth={2}
+            strokeDasharray={hiddenDash}
+          />
+        )}
+
+        {/* 中心高虚线 */}
+        {L.hiddenEdges && (
+          <g>
+            <line
+              x1={topCenter[0]}
+              y1={topCenter[1]}
+              x2={bottomCenter[0]}
+              y2={bottomCenter[1]}
+              stroke={ink}
+              strokeOpacity={0.45}
+              strokeWidth={2}
+              strokeDasharray={hiddenDash}
+            />
+            <circle cx={bottomCenter[0]} cy={bottomCenter[1]} r={3} fill={ink} fillOpacity={0.55} />
+          </g>
+        )}
 
         {/* 前半个底椭圆轮廓（实线） */}
         <path
@@ -1118,45 +1397,68 @@ const SolidRender: ComponentType<{ p: Props; ctx: PartContext }> = ({ p, ctx }) 
           ry={ry}
           fill={topCol}
           fillOpacity={0.85}
-          stroke={mixColor(topCol, ink, counterDarken)}
+          stroke={topStrokeCol}
           strokeWidth={strokeW}
         />
-
-        {/* 水面 */}
-        {L.waterSurface?.center && (
-          <ellipse
-            cx={L.waterSurface.center[0]}
-            cy={L.waterSurface.center[1]}
-            rx={rx}
-            ry={ry}
-            fill={color('blue', theme)}
-            fillOpacity={0.4}
-            stroke={color('blue', theme)}
-            strokeWidth={1.5}
-          />
-        )}
       </g>
     );
   }
 
   // 3. 圆锥渲染
   if (L.kind === 'cone' && L.cone) {
-    const { rx, ry, bottomCenter, apex } = L.cone;
+    const { rx, ry, bottomCenter, apex, waterSurface: coneWater } = L.cone;
     const bodyCol = getFaceColor('front', 'blue');
+    const topCol = getFaceColor('top', 'orange');
     const strokeCol = mixColor(bodyCol, ink, counterDarken);
+    const topStrokeCol = mixColor(topCol, ink, counterDarken);
 
-    // 旋转扫出
+    // 旋转扫出（0 <= sweep < 1，动态扫出圆锥面）
     if (L.sweep < 1) {
       const rw = L.r * L.unit;
+      const angle = L.sweep * Math.PI * 2;
+      const endX = bottomCenter[0] + rx * Math.cos(angle);
+      const endDy = ry * Math.sin(angle);
+      const sweptBotY = bottomCenter[1] + endDy;
+      const largeArc = L.sweep > 0.5 ? 1 : 0;
+
       return (
         <g className="part-solid-cone-sweep">
+          {L.sweep > 0.01 && (
+            <>
+              <path
+                d={`M${bottomCenter[0]},${bottomCenter[1]} L${bottomCenter[0] + rx},${bottomCenter[1]} A${rx},${ry} 0 ${largeArc},1 ${endX},${sweptBotY} Z`}
+                fill={topCol}
+                fillOpacity={0.45}
+                stroke={topStrokeCol}
+                strokeWidth={2}
+              />
+              <path
+                d={`M${apex[0]},${apex[1]} L${bottomCenter[0] + rx},${bottomCenter[1]} A${rx},${ry} 0 ${largeArc},1 ${endX},${sweptBotY} Z`}
+                fill={bodyCol}
+                fillOpacity={0.35}
+              />
+            </>
+          )}
+          {/* 起始直角三角形 */}
           <polygon
             points={`${bottomCenter[0]},${apex[1]} ${bottomCenter[0]},${bottomCenter[1]} ${bottomCenter[0] + rw},${bottomCenter[1]}`}
             fill={bodyCol}
-            fillOpacity={0.85}
+            fillOpacity={L.sweep > 0.05 ? 0.35 : 0.85}
             stroke={strokeCol}
             strokeWidth={strokeW}
           />
+          {/* 当前旋转到的直角三角形截面 */}
+          {L.sweep > 0.01 && (
+            <polygon
+              points={`${apex[0]},${apex[1]} ${bottomCenter[0]},${bottomCenter[1]} ${endX},${sweptBotY}`}
+              fill={bodyCol}
+              fillOpacity={0.75}
+              stroke={strokeCol}
+              strokeWidth={strokeW}
+              strokeLinejoin="round"
+            />
+          )}
+          {/* 旋转轴 */}
           <line
             x1={bottomCenter[0]}
             y1={bottomCenter[1] + 16}
@@ -1172,17 +1474,6 @@ const SolidRender: ComponentType<{ p: Props; ctx: PartContext }> = ({ p, ctx }) 
 
     return (
       <g className="part-solid-cone">
-        {/* 后半个底椭圆（虚线） */}
-        {L.hiddenEdges && (
-          <path
-            d={`M${bottomCenter[0] - rx},${bottomCenter[1]} A${rx},${ry} 0 0,1 ${bottomCenter[0] + rx},${bottomCenter[1]}`}
-            fill="none"
-            stroke={line}
-            strokeWidth={2}
-            strokeDasharray={hiddenDash}
-          />
-        )}
-
         {/* 侧面曲面锥体 */}
         <path
           d={`M${apex[0]},${apex[1]} L${bottomCenter[0] - rx},${bottomCenter[1]} A${rx},${ry} 0 0,0 ${bottomCenter[0] + rx},${bottomCenter[1]} Z`}
@@ -1192,6 +1483,66 @@ const SolidRender: ComponentType<{ p: Props; ctx: PartContext }> = ({ p, ctx }) 
           strokeWidth={strokeW}
           strokeLinejoin="round"
         />
+
+        {/* 水体填充与水面 */}
+        {coneWater && L.water > 0 && (
+          <g>
+            {L.water >= 0.999 ? (
+              <path
+                d={`M${apex[0]},${apex[1]} L${bottomCenter[0] - rx},${bottomCenter[1]} A${rx},${ry} 0 0,0 ${bottomCenter[0] + rx},${bottomCenter[1]} Z`}
+                fill={color('blue', theme)}
+                fillOpacity={0.38}
+              />
+            ) : (
+              <>
+                <path
+                  d={`M${bottomCenter[0] - rx},${bottomCenter[1]} L${coneWater.center[0] - coneWater.rx},${coneWater.center[1]} A${coneWater.rx},${coneWater.ry} 0 0,0 ${coneWater.center[0] + coneWater.rx},${coneWater.center[1]} L${bottomCenter[0] + rx},${bottomCenter[1]} A${rx},${ry} 0 0,1 ${bottomCenter[0] - rx},${bottomCenter[1]} Z`}
+                  fill={color('blue', theme)}
+                  fillOpacity={0.35}
+                />
+                <ellipse
+                  cx={coneWater.center[0]}
+                  cy={coneWater.center[1]}
+                  rx={coneWater.rx}
+                  ry={coneWater.ry}
+                  fill={color('blue', theme)}
+                  fillOpacity={0.5}
+                  stroke={color('blue', theme)}
+                  strokeWidth={1.5}
+                />
+              </>
+            )}
+          </g>
+        )}
+
+        {/* 后半个底椭圆（虚线，画在主体之上保证遮挡线清晰可见） */}
+        {L.hiddenEdges && (
+          <path
+            d={`M${bottomCenter[0] - rx},${bottomCenter[1]} A${rx},${ry} 0 0,1 ${bottomCenter[0] + rx},${bottomCenter[1]}`}
+            fill="none"
+            stroke={ink}
+            strokeOpacity={0.48}
+            strokeWidth={2}
+            strokeDasharray={hiddenDash}
+          />
+        )}
+
+        {/* 圆锥的高（顶点到底面圆心的虚线） */}
+        {L.hiddenEdges && (
+          <g>
+            <line
+              x1={apex[0]}
+              y1={apex[1]}
+              x2={bottomCenter[0]}
+              y2={bottomCenter[1]}
+              stroke={ink}
+              strokeOpacity={0.55}
+              strokeWidth={2}
+              strokeDasharray={hiddenDash}
+            />
+            <circle cx={bottomCenter[0]} cy={bottomCenter[1]} r={3} fill={ink} fillOpacity={0.65} />
+          </g>
+        )}
 
         {/* 前半个底椭圆轮廓（实线） */}
         <path

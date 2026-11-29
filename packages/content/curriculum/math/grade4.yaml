@@ -63,7 +63,7 @@ units:
     term: 1
     domain: geometry
     lessons:
-      - { id: observe-cubes, title: 小正方体组合的三视图 }
+      - observe-cubes
   - id: bar-chart
     title: 平均数与条形统计图
     term: 1
@@ -136,7 +136,7 @@ units:
     term: 2
     domain: geometry
     lessons:
-      - { id: observe-reconstruct, title: 根据视图搭立体图形 }
+      - observe-reconstruct
   - id: line-chart-1
     title: 折线统计图
     term: 2

@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: observe-reconstruct
+title: 根据视图搭立体图形
+summary: 根据从前面、上面看到的图，搭一搭，想最少、最多用几个
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [观察物体, 三视图, 搭积木, 最少最多]
+cover: { step: 3, text: 搭一搭 }
+related: [observe-cubes]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: vf
+    type: cube-stack
+    cubes: [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 0, 1]]
+    view: front
+    unit: 36
+    at: [460, 150]
+  - id: l_vf
+    type: label
+    text: 从前面看
+    size: 22
+    at: [514, 180]
+  - id: vt
+    type: cube-stack
+    cubes: [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 0, 1]]
+    view: top
+    unit: 36
+    at: [630, 150]
+  - id: l_vt
+    type: label
+    text: 从上面看
+    size: 22
+    at: [684, 180]
+  - id: build
+    type: cube-stack
+    cubes: [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 0, 1]]
+    view: iso
+    count: 0
+    unit: 52
+    at: [140, 330]
+  - id: q
+    type: text
+    text: 最少用 [4](blank) 个
+    size: 30
+    at: [600, 320]
+
+steps:
+  - title: 看两张图
+    say: 从前面看和从上面看的样子给出来了，怎么搭？
+    do:
+      - highlight: vf
+      - highlight: vt
+  - title: 先铺底层
+    say: 从上面看是一排 3 个，先在底层摆 3 个。
+    do:
+      - set: { target: build, count: 3, duration: 1.5s }
+  - title: 再加一层
+    say: 从前面看左边有 2 层，在左边上面再放 1 个。
+    do:
+      - ask: true
+      - set: { target: build, count: 4, duration: 0.8s }
+      - set: { target: q, text: 最少用 4 个, together: true }
+    try:
+      task: 最少用几个小正方体？
+      choose:
+        answer: 4
+        options: [3, 4, 5]
+      hints:
+        - 底层 3 个，左边再加 1 个。
+  - title: 还能多放吗
+    say: 从上面看只有一排，后面不能放，所以只能是 4 个。
+    do:
+      - highlight: build
+
+keyPoints:
+  - 根据从不同方向看到的图形，可以先摆底层，再按前面或侧面看到的层数往上加
+  - 要检查每个方向看到的图形都对得上
