@@ -458,9 +458,9 @@
 - 元信息：summary：长方形绕一边旋转一周成圆柱，直角三角形绕直角边旋转一周成圆锥；tags [圆柱, 圆锥, 底面, 侧面, 高]；cover “圆柱 圆锥”；related [solids-intro, cylinder-surface, cone-volume]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `cy` = solid，kind cylinder，r 2，h 3，unit 40，sweep 0，at [220, 380]
-  - `co` = solid，kind cone，r 2，h 3，unit 40，sweep 0，at [560, 380]
-  - `t` = table，rows [['', 圆柱, 圆锥], [底面, '两个相同的圆', '一个圆'], [侧面, '曲面', '曲面'], [高, '无数条', '[一条](blank)']]，headerCol true，size 20，colWidth 130，at [220, 40]
+  - `cy` = solid，kind cylinder，r 2，h 3，unit 40，sweep 0，at [220, 410]
+  - `co` = solid，kind cone，r 2，h 3，unit 40，sweep 0，at [560, 410]
+  - `t` = table，rows [['', 圆柱, 圆锥], [底面, '两个相同的圆', '一个圆'], [侧面, '曲面', '曲面'], [高, '无数条', '[一条](blank)']]，headerCol true，size 20，colWidth [90, 180, 140]，at [195, 30]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -474,12 +474,12 @@
 ### `cylinder-surface` 圆柱的表面积
 - 位置：六下 · `cylinder-cone` · 3.7 · solid（unfold）
 - 元信息：summary：侧面展开是长方形，长 = 底面周长，宽 = 高；表面积 = 侧面积 + 两个底面积；tags [圆柱表面积, 侧面积, 展开图]；cover “2πrh+2πr²”；related [cuboid-surface, cylinder-volume]；recommended
-- 舞台：900 × 450；params `r: 2`、`h: 5`；derived `side: round(2 * 3.14 * r * h * 100) / 100`、`base: round(3.14 * r * r * 100) / 100`、`s: round((side + 2 * base) * 100) / 100`；presets：`{2, 5}`、`{1, 4}`、`{3, 2}`
+- 舞台：900 × 450；params `r: 2`、`h: 5`；derived `side: round(2 * 3.14 * r * h * 100) / 100`、`base: round(3.14 * r * r * 100) / 100`、`s: round((side + 2 * base) * 100) / 100`、`u: min(30, min(floor(390 / (h + 4 * r)), floor(440 / (6.29 * r))))`；presets：`{2, 5}`、`{1, 4}`、`{3, 2}`
 - 零件：
-  - `cy` = solid，kind cylinder，r `{r}`，h `{h}`，unit 30，unfold 0，at [240, 400]
-  - `l1` = text，`'长 = 底面周长 = 2 × 3.14 × {r}'`，size 24，at [640, 120]，hidden
-  - `l2` = text，`'宽 = 高 = {h}'`，size 24，at [640, 170]，hidden
-  - `eq` = expr-steps，lines [`'侧面积 + 底面积 × 2'`, `'{side} + {base} × 2'`, `'{s}'`]，show 0，at [600, 260]
+  - `cy` = solid，kind cylinder，r `{r}`，h `{h}`，unit `{u}`，unfold 0，at [240, `{225 + h * u / 2}`]
+  - `l1` = text，`'长 = 底面周长 = 2 × 3.14 × {r}'`，size 24，at [680, 110]，hidden
+  - `l2` = text，`'宽 = 高 = {h}'`，size 24，at [680, 165]，hidden
+  - `eq` = expr-steps，lines [`'侧面积 + 底面积 × 2'`, `'{side} + {base} × 2'`, `'{s}'`]，show 0，underline false，size 30，at [520, 245]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -495,9 +495,9 @@
 - 元信息：summary：把圆柱切拼成近似长方体：体积 = 底面积 × 高；tags [圆柱体积, 转化, 底面积乘高]；cover “V=Sh”；related [circle-area, cuboid-volume, cone-volume]；recommended
 - 舞台：800 × 450；params `r: 2`、`h: 4`；derived `v: round(3.14 * r * r * h * 100) / 100`；presets：`{2, 4}`、`{3, 2}`、`{1, 5}`
 - 零件：
-  - `cy` = solid，kind cylinder，r `{r}`，h `{h}`，unit 30，cutParts 16，cutT 0，at [260, 380]
-  - `l` = text，`'长方体的长 ≈ 底面周长的一半，宽 = 半径，高不变'`，size 22，at [560, 100]，hidden
-  - `eq` = text，`'3.14 × {r}[2](sup) × {h} = [{v}](blank)'`，size 30，at [560, 200]
+  - `cy` = solid，kind cylinder，r `{r}`，h `{h}`，unit 30，cutParts 16，cutT 0，at [220, 360]
+  - `l` = text，`'长方体的长 ≈ 底面周长的一半，宽 = 半径，高不变'`，size 22，at [420, 75]，hidden
+  - `eq` = text，`'3.14 × {r}[2](sup) × {h} = [{v}](blank)'`，size 30，at [580, 240]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -513,18 +513,18 @@
 - 元信息：summary：等底等高的圆锥装满水倒进圆柱，3 次正好倒满：V = Sh ÷ 3；tags [圆锥体积, 等底等高, 三分之一]；cover “V=Sh/3”；related [cylinder-volume]；recommended
 - 舞台：800 × 450；params `r: 2`、`h: 3`；derived `v: round(3.14 * r * r * h / 3 * 100) / 100`；presets：`{2, 3}`、`{3, 4}`、`{1, 6}`
 - 零件：
-  - `co` = solid，kind cone，r `{r}`，h `{h}`，unit 30，water 1，at [200, 380]
-  - `cy` = solid，kind cylinder，r `{r}`，h `{h}`，unit 30，water 0，at [520, 380]
-  - `cnt` = text，`'倒了 0 次'`，size 26，at [520, 80]
-  - `eq` = text，`'[1/3](frac) × 3.14 × {r}[2](sup) × {h} = [{v}](blank)'`，size 28，at [400, 420]
+  - `co` = solid，kind cone，r `{r}`，h `{h}`，unit 30，water 1，at [200, 340]
+  - `cy` = solid，kind cylinder，r `{r}`，h `{h}`，unit 30，water 0，at [520, 340]
+  - `cnt` = text，`'倒了 0 次'`，size 26，at [520, 75]
+  - `eq` = text，`'[1/3](frac) × 3.14 × {r}[2](sup) × {h} = [{v}](blank)'`，size 28，at [360, 405]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 等底等高 | 一个圆锥和一个圆柱，底面一样大，高也一样。 | 高亮 co ＋ 高亮 cy | — |
 | 2 | 倒一次 | 圆锥装满水，倒进圆柱，水面升到三分之一。 | co.water → 0 ＋ cy.water → 0.333（1.5s）；cnt.text → `'倒了 1 次'` | — |
-| 3 | 倒三次 | 再装满、再倒，一共倒了 3 次，正好倒满。 | co.water → 1（0.5s）；co.water → 0 ＋ cy.water → 0.667（1s）；co.water → 1；co.water → 0 ＋ cy.water → 1（1s） ‖ cnt.text → `'倒了 3 次'` | choose 答案 3（选项 2 3 4）“倒了几次正好倒满？” |
-| 4 | 公式 | 圆锥的体积是等底等高圆柱的 1/3。 | ‖ eq.text → `'[1/3](frac) × 3.14 × {r}[2](sup) × {h} = {v}'` | choose 答案 {v}（min 1，max 100）“这个圆锥的体积是多少？” |
-| 5 | 必须等底等高 | 不等底等高时，就不是 1/3 了。 | 高亮 co | — |
+| 3 | 倒三次 | 再装满、再倒，一共倒了 3 次，正好倒满。 | co.water → 1（0.5s）；co.water → 0 ＋ cy.water → 0.667（1s）；cnt.text → `'倒了 2 次'`；co.water → 1；co.water → 0 ＋ cy.water → 1（1s）；cnt.text → `'倒了 [3](blank) 次'` ‖ cnt.text → `'倒了 3 次'` | choose 答案 3（选项 2 3 4）“倒了几次正好倒满？” |
+| 4 | 公式 | 圆锥的体积是等底等高圆柱的 1/3。 | 显示 eq ‖ eq.text → `'[1/3](frac) × 3.14 × {r}[2](sup) × {h} = {v}'` | choose 答案 {v}（选项 `{v}`、`{round(3.14 * r * r * h * 100) / 100}`、`{round(3.14 * r * r * h / 2 * 100) / 100}`）“这个圆锥的体积是多少？” |
+| 5 | 必须等底等高 | 不等底等高时，就不是 1/3 了。 | co.h → `{h * 0.6}`；高亮 co | — |
 
 - 说明：第 3 步提问在倒完之后（`‖` 之后只改文字），孩子看着三次倒水回答。
 - 要点：圆锥的体积等于和它等底等高的圆柱体积的 1/3，V = Sh ÷ 3 = πr²h ÷ 3；必须是等底等高才成立

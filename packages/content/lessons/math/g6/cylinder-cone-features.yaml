@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: cylinder-cone-features
+title: 圆柱、圆锥的特征
+summary: 长方形绕一边旋转一周成圆柱，直角三角形绕直角边旋转一周成圆锥
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [圆柱, 圆锥, 底面, 侧面, 高]
+cover: { step: 3, text: 圆柱 圆锥 }
+related: [solids-intro, cylinder-surface, cone-volume]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - { id: cy, type: solid, kind: cylinder, r: 2, h: 3, unit: 40, sweep: 0, at: [220, 410] }
+  - { id: co, type: solid, kind: cone, r: 2, h: 3, unit: 40, sweep: 0, at: [560, 410] }
+  - id: t
+    type: table
+    rows:
+      - ['', 圆柱, 圆锥]
+      - [底面, 两个相同的圆, 一个圆]
+      - [侧面, 曲面, 曲面]
+      - [高, 无数条, '[一条](blank)']
+    headerCol: true
+    size: 20
+    colWidth: [90, 180, 140]
+    at: [195, 30]
+
+steps:
+  - title: 转出圆柱
+    say: 长方形绕着一条边旋转一周，就成了圆柱。
+    do:
+      - set: { target: cy, sweep: 1, duration: 3s }
+  - title: 转出圆锥
+    say: 直角三角形绕着一条直角边旋转一周，就成了圆锥。
+    do:
+      - set: { target: co, sweep: 1, duration: 3s }
+  - title: 圆柱的特征
+    say: 圆柱上下两个底面是相同的圆，两个底面之间的距离是高，有无数条。
+    do:
+      - highlight: cy.face.top
+      - highlight: { target: cy.face.bottom, together: true }
+      - highlight: cy.height
+  - title: 圆锥的高
+    say: 圆锥只有一个底面，从顶点到底面圆心的距离是高，只有一条。
+    do:
+      - ask: true
+      - highlight: co.height
+      - set:
+          target: t
+          rows:
+            - ['', 圆柱, 圆锥]
+            - [底面, 两个相同的圆, 一个圆]
+            - [侧面, 曲面, 曲面]
+            - [高, 无数条, 一条]
+          together: true
+    try:
+      task: 点出圆锥的高。
+      tap:
+        answer: co.height
+        among: [co.height, co.face.side]
+      hints:
+        - 从尖尖的顶点到底面圆心。
+
+keyPoints:
+  - 圆柱有两个相同的圆形底面，侧面是曲面，有无数条高
+  - 圆锥有一个圆形底面，侧面是曲面，只有一条高

@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: cylinder-surface
+title: 圆柱的表面积
+summary: 侧面展开是长方形，长 = 底面周长，宽 = 高；表面积 = 侧面积 + 两个底面积
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [圆柱表面积, 侧面积, 展开图]
+cover: { step: 2, text: 2πrh+2πr² }
+related: [cuboid-surface, cylinder-volume]
+recommended: true
+
+template: scene
+stage: { width: 900, height: 450 }
+
+params:
+  r: 2
+  h: 5
+derived:
+  side: round(2 * 3.14 * r * h * 100) / 100
+  base: round(3.14 * r * r * 100) / 100
+  s: round((side + 2 * base) * 100) / 100
+  u: 'min(30, min(floor(390 / (h + 4 * r)), floor(440 / (6.29 * r))))'
+
+presets:
+  - { label: 'r = 2, h = 5', params: { r: 2, h: 5 } }
+  - { label: 'r = 1, h = 4', params: { r: 1, h: 4 } }
+  - { label: 'r = 3, h = 2', params: { r: 3, h: 2 } }
+
+objects:
+  - id: cy
+    type: solid
+    kind: cylinder
+    r: '{r}'
+    h: '{h}'
+    unit: '{u}'
+    unfold: 0
+    at: [240, '{225 + h * u / 2}']
+  - id: l1
+    type: text
+    text: '长 = 底面周长 = 2 × 3.14 × {r}'
+    size: 24
+    at: [680, 110]
+    hidden: true
+  - id: l2
+    type: text
+    text: '宽 = 高 = {h}'
+    size: 24
+    at: [680, 165]
+    hidden: true
+  - id: eq
+    type: expr-steps
+    lines:
+      - 侧面积 + 底面积 × 2
+      - '{side} + {base} × 2'
+      - '{s}'
+    show: 0
+    underline: false
+    size: 30
+    at: [520, 245]
+
+steps:
+  - title: 沿高剪开
+    say: 把圆柱的侧面沿一条高剪开。
+    do:
+      - highlight: cy.height
+  - title: 展开
+    say: 侧面展开是一个长方形，两个底面翻到两边。
+    do:
+      - set: { target: cy, unfold: 1, duration: 3s }
+  - title: 长和宽
+    say: 长方形的长是底面周长，宽是圆柱的高。
+    do:
+      - show: l1
+      - show: l2
+  - title: 表面积
+    say: 表面积 = 侧面积 + 两个底面积。
+    do:
+      - set: { target: eq, show: 2, duration: 1s }
+      - ask: true
+      - set: { target: eq, show: 3, duration: 0.6s }
+    try:
+      task: 表面积是多少？
+      choose:
+        answer: '{s}'
+        options:
+          - '{s}'
+          - '{side}'
+          - '{round((side + base) * 100) / 100}'
+      hints:
+        - 表面积包括 1 个侧面和 2 个底面。
+
+keyPoints:
+  - 圆柱的侧面沿高展开是一个长方形，长等于底面周长，宽等于高
+  - 圆柱的侧面积 = 底面周长 × 高
+  - 圆柱的表面积 = 侧面积 + 两个底面积

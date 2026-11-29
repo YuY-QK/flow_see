@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: cylinder-volume
+title: 圆柱的体积
+summary: 把圆柱切拼成近似长方体：体积 = 底面积 × 高
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [圆柱体积, 转化, 底面积乘高]
+cover: { step: 2, text: V=Sh }
+related: [circle-area, cuboid-volume, cone-volume]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  r: 2
+  h: 4
+derived:
+  v: round(3.14 * r * r * h * 100) / 100
+
+presets:
+  - { label: 'r = 2, h = 4', params: { r: 2, h: 4 } }
+  - { label: 'r = 3, h = 2', params: { r: 3, h: 2 } }
+  - { label: 'r = 1, h = 5', params: { r: 1, h: 5 } }
+
+objects:
+  - id: cy
+    type: solid
+    kind: cylinder
+    r: '{r}'
+    h: '{h}'
+    unit: 30
+    cutParts: 16
+    cutT: 0
+    at: [220, 360]
+  - id: l
+    type: text
+    text: 长方体的长 ≈ 底面周长的一半，宽 = 半径，高不变
+    size: 22
+    at: [420, 75]
+    hidden: true
+  - id: eq
+    type: text
+    text: '3.14 × {r}[2](sup) × {h} = [{v}](blank)'
+    size: 30
+    at: [580, 240]
+
+steps:
+  - title: 切开
+    say: 把圆柱的底面平均分成 16 份，沿高切开。
+    do:
+      - highlight: cy
+  - title: 拼一拼
+    say: 拼起来，近似一个长方体；份数越多，越接近长方体。
+    do:
+      - set: { target: cy, cutT: 1, duration: 3s }
+  - title: 对应关系
+    say: 长方体的底面积就是圆柱的底面积，高就是圆柱的高。
+    do:
+      - show: l
+  - title: 体积
+    say: 圆柱的体积 = 底面积 × 高。
+    do:
+      - ask: true
+      - set: { target: eq, text: '3.14 × {r}[2](sup) × {h} = {v}' }
+    try:
+      task: 圆柱的体积是多少？
+      choose:
+        answer: '{v}'
+        options:
+          - '{v}'
+          - '{round(3.14 * 2 * r * h * 100) / 100}'
+          - '{round(3.14 * r * h * 100) / 100}'
+      hints:
+        - 先算底面积 3.14 × {r}²，再乘高 {h}。
+
+keyPoints:
+  - 圆柱的体积 = 底面积 × 高，V = Sh = πr²h
+  - 推导方法是把圆柱切拼成近似的长方体

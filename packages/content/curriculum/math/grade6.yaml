@@ -84,10 +84,10 @@ units:
     term: 2
     domain: geometry
     lessons:
-      - { id: cylinder-cone-features, title: 圆柱、圆锥的特征 }
-      - { id: cylinder-surface, title: 圆柱的表面积 }
-      - { id: cylinder-volume, title: 圆柱的体积 }
-      - { id: cone-volume, title: 圆锥的体积 }
+      - cylinder-cone-features
+      - cylinder-surface
+      - cylinder-volume
+      - cone-volume
   - id: review-number
     title: 总复习·数与代数
     term: 2
