@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: tangram
+title: 七巧板与平面图形拼组
+summary: 七块拼成正方形，也能拼出别的图形
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [七巧板, 拼图, 平面图形, 三角形]
+cover: { text: 七巧板 }
+related: [shapes-compose]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: big1
+    type: polygon
+    points: [[100, 80], [340, 80], [220, 200]]
+    color: red
+  - id: big2
+    type: polygon
+    points: [[100, 80], [220, 200], [100, 320]]
+    color: orange
+  - id: mid
+    type: polygon
+    points: [[340, 200], [340, 320], [220, 320]]
+    color: yellow
+  - id: small1
+    type: polygon
+    points: [[280, 140], [340, 80], [340, 200]]
+    color: green
+  - id: sq
+    type: polygon
+    points: [[220, 200], [280, 140], [340, 200], [280, 260]]
+    color: blue
+  - id: small2
+    type: polygon
+    points: [[160, 260], [220, 200], [280, 260]]
+    color: purple
+  - id: para
+    type: polygon
+    points: [[100, 320], [160, 260], [280, 260], [220, 320]]
+    color: pink
+  - id: goal
+    type: polygon
+    points: [[580, 140], [640, 200], [580, 260], [520, 200]]
+    dashed: true
+    fill: false
+    hidden: true
+
+steps:
+  - title: 七块板
+    say: 一个正方形分成七块，就是七巧板。
+    do:
+      - highlight: big1
+      - highlight: big2
+      - highlight: mid
+      - highlight: small1
+      - highlight: sq
+      - highlight: small2
+      - highlight: para
+  - title: 拆开
+    say: 拆开看看：5 个三角形、1 个正方形、1 个平行四边形。
+    do:
+      - set: { target: big1, points: [[100, 40], [340, 40], [220, 160]], duration: 0.8s }
+      - set: { target: big2, points: [[60, 80], [180, 200], [60, 320]], together: true, duration: 0.8s }
+      - set: { target: mid, points: [[390, 240], [390, 360], [270, 360]], together: true, duration: 0.8s }
+      - set: { target: small1, points: [[330, 110], [390, 50], [390, 170]], together: true, duration: 0.8s }
+      - set: { target: sq, points: [[260, 200], [320, 140], [380, 200], [320, 260]], together: true, duration: 0.8s }
+      - set: { target: small2, points: [[160, 300], [220, 240], [280, 300]], together: true, duration: 0.8s }
+      - set: { target: para, points: [[80, 370], [140, 310], [260, 310], [200, 370]], together: true, duration: 0.8s }
+  - title: 两个小三角形
+    say: 两个小三角形，能拼成一个正方形。
+    do:
+      - show: goal
+      - set: { target: small1, points: [[520, 200], [580, 140], [580, 260]], duration: 0.8s }
+      - ask: true
+      - rotate: { target: small2, by: 90, around: [220, 270] }
+      - move: { target: small2, by: [390, -70] }
+    try:
+      task: 把紫色小三角形拼进来，拼成正方形。
+      place:
+        target: small2
+        to: [610, 200]
+        rotate: 90
+        showGoal: true
+      hints:
+        - 转一转，斜边贴着斜边。
+  - title: 小的拼出大的
+    say: 两个小三角形也能拼成中三角形那么大。
+    do:
+      - highlight: mid
+  - title: 拼回去
+    say: 七块拼回去，又是一个大正方形。
+    do:
+      - hide: goal
+      - set: { target: big1, points: [[100, 80], [340, 80], [220, 200]], duration: 0.8s }
+      - set: { target: big2, points: [[100, 80], [220, 200], [100, 320]], together: true, duration: 0.8s }
+      - set: { target: mid, points: [[340, 200], [340, 320], [220, 320]], together: true, duration: 0.8s }
+      - set: { target: small1, points: [[280, 140], [340, 80], [340, 200]], together: true, duration: 0.8s }
+      - set: { target: sq, points: [[220, 200], [280, 140], [340, 200], [280, 260]], together: true, duration: 0.8s }
+      - set: { target: small2, at: [0, 0], points: [[160, 260], [220, 200], [280, 260]], together: true, duration: 0.8s }
+      - set: { target: para, points: [[100, 320], [160, 260], [280, 260], [220, 320]], together: true, duration: 0.8s }
+
+keyPoints:
+  - 七巧板由 5 个三角形、1 个正方形、1 个平行四边形组成
+  - 两个小三角形能拼成一个正方形或中三角形
+  - 七块能拼出很多图形

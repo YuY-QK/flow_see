@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/lesson.schema.json
 # 图形的拼组：两个同样的三角形拼成正方形、大三角形。
-# 样板知识点（status: draft）
 id: shapes-compose
 title: 图形的拼组
 summary: 两个同样的三角形能拼成新图形
-status: draft
-duration: 1分钟
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
 tags: [图形拼组, 拼一拼, 三角形, 正方形]
 cover: { text: △+△ }
 related: [tangram, shapes-2d-intro]
@@ -16,15 +16,15 @@ stage: { width: 800, height: 420 }
 objects:
   - id: t1
     type: polygon
-    points: [[100, 300], [260, 300], [100, 140]]
+    points: [[260, 300], [100, 300], [260, 140]]
     color: blue
   - id: t2
     type: polygon
-    points: [[420, 300], [580, 300], [420, 140]]
+    points: [[580, 300], [420, 300], [580, 140]]
     color: orange
   - id: goal
     type: polygon
-    points: [[260, 300], [260, 140], [100, 140]]
+    points: [[100, 300], [260, 140], [100, 140]]
     dashed: true
     fill: false
     hidden: true
@@ -39,13 +39,23 @@ steps:
     say: 转一转、拼一拼，拼成一个正方形。
     do:
       - show: goal
+      - ask: true
       - rotate: { target: t2, by: 180, around: [500, 220] }
-      - set: { target: t2, points: [[260, 140], [100, 140], [260, 300]], duration: 0.8s }
+      - move: { target: t2, by: [-320, 0] }
       - hide: goal
+    try:
+      task: 把橙色三角形转一转，拼成正方形。
+      place:
+        target: t2
+        to: [180, 220]
+        rotate: 180
+        showGoal: true
+      hints:
+        - 转半圈再放上去。
   - title: 拼成大三角形
     say: 换一种拼法，拼成一个大三角形。
     do:
-      - set: { target: t2, points: [[260, 300], [420, 300], [260, 140]], duration: 0.8s }
+      - set: { target: t2, at: [0, 0], points: [[260, 300], [420, 300], [260, 140]], duration: 0.8s }
   - title: 数一数
     say: 大三角形里有 3 个三角形。
     do:

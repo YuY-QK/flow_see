@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: rect-square-features
+title: 长方形、正方形的特征
+summary: 对边相等，四个角都是直角；正方形四条边都相等
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [长方形, 正方形, 对边, 直角]
+cover: { text: ▭ }
+related: [shapes-2d-intro, rect-perimeter]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  l: 6
+  w: 4
+explore:
+  - { param: l, control: slider, label: 长, min: 4, max: 8 }
+  - { param: w, control: slider, label: 宽, min: 2, max: 'l - 1' }
+
+objects:
+  - id: rect
+    type: polygon
+    points: [[100, 100], ['{100 + l * 40}', 100], ['{100 + l * 40}', '{100 + w * 40}'], [100, '{100 + w * 40}']]
+    color: blue
+    sideLabels: ['{l}', '{w}', '{l}', '{w}']
+  - id: copy
+    type: polygon
+    points: [[100, 100], ['{100 + l * 40}', 100], ['{100 + l * 40}', '{100 + w * 40}'], [100, '{100 + w * 40}']]
+    color: orange
+    opacity: 0.6
+    hidden: true
+  - id: sq
+    type: polygon
+    points: [[540, 100], [700, 100], [700, 260], [540, 260]]
+    color: green
+    sideLabels: ['4', '4', '4', '4']
+    hidden: true
+
+steps:
+  - title: 长方形
+    say: 这是一个长方形。
+    do:
+      - highlight: rect
+  - title: 上下对折
+    say: 上下对折，上下两条边完全重合，相等。
+    do:
+      - show: copy
+      - flip: { target: copy, axis: [[80, '{100 + w * 20}'], [460, '{100 + w * 20}']] }
+  - title: 左右对折
+    say: 左右对折，左右两条边也相等。
+    do:
+      - flip: { target: copy, axis: [['{100 + l * 20}', 60], ['{100 + l * 20}', 400]] }
+      - hide: copy
+  - title: 对边相等
+    say: 长方形对边相等。点出和上面这条边一样长的边。
+    do:
+      - highlight: rect.e1
+      - ask: true
+      - highlight: rect.e3
+    try:
+      task: 点出和上边一样长的边。
+      tap:
+        answer: rect.e3
+        among: [rect.e2, rect.e3, rect.e4]
+      hints:
+        - 上下两条边相对，一样长。
+  - title: 四个直角
+    say: 四个角都是直角。
+    do:
+      - set: { target: rect, rightAngles: [1, 2, 3, 4] }
+  - title: 正方形
+    say: 正方形四条边都相等，四个角也都是直角。
+    do:
+      - show: sq
+      - set: { target: sq, rightAngles: [1, 2, 3, 4] }
+
+keyPoints:
+  - 长方形对边相等，四个角都是直角
+  - 正方形四条边都相等，四个角都是直角
+  - 正方形是特殊的长方形

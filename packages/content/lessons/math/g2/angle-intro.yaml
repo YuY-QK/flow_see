@@ -1,9 +1,10 @@
-# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
 id: angle-intro
 title: 角的初步认识
 summary: 角有一个顶点两条边，大小和边长无关；比直角小是锐角，大是钝角
-status: draft
-duration: 1.5分钟
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
 tags: [角, 直角, 锐角, 钝角, 顶点]
 cover: { text: ∠ }
 related: [line-ray-segment, protractor-use]
@@ -28,27 +29,27 @@ objects:
     type: angle
     from: 0
     size: '{g}'
-    length: 160
+    length: 140
     arc: true
-    at: [200, 300]
+    at: [240, 300]
   - id: name
     type: label
     text: 角
-    at: [200, 340]
+    at: [240, 345]
   - id: tri
     type: image
     asset: set-square
-    width: 140
-    height: 140
-    at: [560, 220]
+    width: 130
+    height: 130
+    at: [585, 115]
     hidden: true
   - id: right
     type: angle
     from: 0
     size: 90
-    length: 140
+    length: 130
     kindLabel: true
-    at: [500, 330]
+    at: [520, 330]
     hidden: true
 
 steps:
@@ -65,8 +66,34 @@ steps:
   - title: 边长不影响
     say: 把边画长，角的大小不变。
     do:
-      - set: { target: ang, length: 240, duration: 1s }
+      - set: { target: ang, length: 210, duration: 1s }
       - highlight: ang
+  - title: 直角
+    say: 三角尺上有一个直角。
+    do:
+      - show: tri
+      - show: right
+  - title: 开到直角
+    say: 把角开到直角。
+    do:
+      - ask: true
+      - set: { target: ang, size: 90, duration: 0.8s }
+    try:
+      task: 拖动角的一条边，把它变成直角。
+      turn:
+        target: ang
+        prop: size
+        answer: 90
+        tolerance: 0
+        step: 15
+      hints:
+        - 和三角尺的直角一样大。
+  - title: 锐角和钝角
+    say: 比直角小的是锐角，比直角大的是钝角。
+    do:
+      - set: { target: ang, size: 45, duration: 0.8s }
+      - set: { target: ang, kindLabel: true, duration: 0.4s }
+      - set: { target: ang, size: 135, duration: 1s }
 
 keyPoints:
   - 角有一个顶点和两条边

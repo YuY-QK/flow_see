@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: compare-height-length
+title: 比高矮、比长短
+summary: 一端对齐，再看另一端
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [比长短, 比高矮, 对齐, 起点]
+cover: { text: 长 短 }
+related: [measure-length]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  la: 7
+  lb: 5
+explore:
+  - { param: la, control: slider, label: 红色长度, min: 4, max: 10 }
+  - { param: lb, control: slider, label: 绿色长度, min: 3, max: 'la - 1' }
+
+objects:
+  - id: start
+    type: line
+    from: [100, 70]
+    to: [100, 260]
+    dashed: true
+    color: line
+    hidden: true
+  - id: ground
+    type: line
+    from: [180, 360]
+    to: [460, 360]
+    dashed: true
+    color: line
+    hidden: true
+  - id: ra
+    type: shape
+    shape: rect
+    width: '{la * 30}'
+    height: 28
+    color: red
+    at: ['{100 + la * 15}', 120]
+  - id: rb
+    type: shape
+    shape: rect
+    width: '{lb * 30}'
+    height: 28
+    color: green
+    at: ['{220 + lb * 15}', 210]
+
+steps:
+  - title: 哪根长
+    say: 红色和绿色，哪根长？
+    do:
+      - highlight: ra
+      - highlight: rb
+  - title: 没对齐会看错
+    say: 两根没对齐，这样比不准。
+    do:
+      - highlight: rb
+  - title: 一端对齐
+    say: 先把左边对齐。
+    do:
+      - show: start
+      - ask: true
+      - move: { target: rb, to: ['{100 + lb * 15}', 210] }
+    try:
+      task: 把绿色的左端拖到虚线上。
+      place:
+        target: rb
+        to: ['{100 + lb * 15}', 210]
+        showGoal: true
+      hints:
+        - 左端对齐虚线。
+  - title: 看另一端
+    say: 左边对齐了，看右边，红色更长。
+    do:
+      - ask: true
+      - highlight: ra
+    try:
+      task: 点出更长的那根。
+      tap:
+        answer: ra
+        among: [ra, rb]
+      hints:
+        - 左端对齐后，看哪根右端超出来。
+  - title: 比高矮也一样
+    say: 比高矮也要先把底下对齐。
+    do:
+      - hide: start
+      - show: { target: ground, together: true }
+      - set: { target: ra, at: ['{260 + la * 15}', 360] }
+      - set: { target: rb, at: ['{380 + lb * 15}', 360], together: true }
+      - rotate: { target: ra, by: -90, around: [260, 360] }
+      - rotate: { target: rb, by: -90, around: [380, 360], together: true }
+
+keyPoints:
+  - 比长短、比高矮，先把一端对齐
+  - 再看另一端，超出来的就长（高）

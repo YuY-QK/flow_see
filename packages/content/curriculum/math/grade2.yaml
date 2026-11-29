@@ -50,19 +50,19 @@ units:
     term: 1
     domain: geometry
     lessons:
-      - { id: angle-intro, title: 角的初步认识（直角、锐角、钝角） }
+      - angle-intro
   - id: tangram-shapes
     title: 七巧板
     term: 1
     domain: geometry
     lessons:
-      - { id: tangram, title: 七巧板与平面图形拼组 }
+      - tangram
   - id: observe-1
     title: 观察物体（一）
     term: 1
     domain: geometry
     lessons:
-      - { id: observe-directions, title: 从不同方向观察物体 }
+      - observe-directions
   - id: pictograph
     title: 数据收集整理
     term: 1
@@ -109,7 +109,7 @@ units:
     term: 2
     domain: geometry
     lessons:
-      - { id: rect-square-features, title: 长方形、正方形的特征 }
+      - rect-square-features
   - id: length-units
     title: 长度单位
     term: 2
