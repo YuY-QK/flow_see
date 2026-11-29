@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: sector-intro
+title: 扇形的初步认识
+summary: 两条半径和它们之间的弧围成扇形；圆心角越大，扇形越大
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [扇形, 圆心角, 弧]
+cover: { text: 扇形 }
+related: [circle-parts, pie-chart]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+objects:
+  - id: whole
+    type: shape
+    shape: circle
+    radius: 140
+    fill: false
+    color: line
+    at: [260, 220]
+  - id: sec
+    type: shape
+    shape: sector
+    radius: 140
+    from: 0
+    angle: 60
+    color: orange
+    at: [260, 220]
+  - id: ang
+    type: angle
+    from: 0
+    size: 60
+    length: 140
+    arc: true
+    label: true
+    color: ink
+    at: [260, 220]
+  - id: q
+    type: text
+    text: '90° 的扇形是圆的 [1/4](frac)'
+    size: 28
+    at: [600, 200]
+    hidden: true
+
+steps:
+  - title: 扇形
+    say: 两条半径和它们之间的一段弧围成的图形叫扇形。
+    do:
+      - highlight: sec
+  - title: 圆心角
+    say: 顶点在圆心的角叫圆心角。
+    do:
+      - highlight: ang
+  - title: 变大
+    say: 圆心角越大，扇形越大。
+    do:
+      - set: { target: sec, angle: 150, duration: 1.5s }
+      - set: { target: ang, size: 150, together: true, duration: 1.5s }
+  - title: 调到 1/4
+    say: 把扇形调到圆的 1/4。
+    do:
+      - ask: true
+      - set: { target: ang, size: 90, duration: 0.8s }
+      - set: { target: sec, angle: 90, together: true, duration: 0.8s }
+    try:
+      task: 拖动半径，把扇形调到圆的 1/4。
+      turn:
+        target: ang
+        prop: size
+        answer: 90
+        tolerance: 0
+        step: 15
+      hints:
+        - 圆周角 360°，1/4 是多少度？
+  - title: 占几分之几
+    say: 90° 的扇形占整个圆的 90/360 = 1/4。
+    do:
+      - show: q
+      - highlight: q
+
+keyPoints:
+  - 一条弧和经过这条弧两端的两条半径所围成的图形叫扇形
+  - 顶点在圆心的角叫圆心角；同一个圆里，圆心角越大，扇形越大

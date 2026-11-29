@@ -223,17 +223,17 @@
 - 零件：
   - `grid` = coordinate-grid，cols 8，rows 6，cell 50，labels true，origin bottom-left，axisLabels [列, 行]，at [100, 60]
   - `kid` = image asset kid-seat，width 40，height 40，at [`{100 + c * 50}`, `{360 - r * 50}`]
-  - `pair` = text，`'[({c}, {r})](blank)'`，size 36，at [620, 150]
-  - `rule` = text，`'先说列，再说行'`，size 26，at [620, 230]
+  - `pair` = text，`'[({c}, {r})](blank)'`，size 36，at [650, 150]，hidden
+  - `rule` = text，`'先说列，再说行'`，size 26，at [650, 230]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 教室座位 | 竖排叫列，从左往右数；横排叫行，从下往上数。 | 高亮 grid；高亮 rule | — |
 | 2 | 小明的位置 | 小明在第 {c} 列、第 {r} 行。 | 高亮 kid | — |
-| 3 | 写成数对 | 先列后行，写作 ({c}, {r})。 | ‖ pair.text → `'({c}, {r})'` | choose 答案 `({c}, {r})`（选项 `({c}, {r})`、`({r}, {c})`、`({c}, {r + 1})`）“小明的位置用数对表示是？” |
+| 3 | 写成数对 | 先列后行，写作 ({c}, {r})。 | 显示 pair ‖ pair.text → `'({c}, {r})'` | choose 答案 `({c}, {r})`（选项 `({c}, {r})`、`({c == r ? c + 1 : r}, {c})`、`({c}, {r == 6 ? r - 1 : r + 1})`）“小明的位置用数对表示是？” |
 | 4（when `{c != r}`） | 找一找 | 在图上点出 ({r}, {c})，它和 ({c}, {r}) 不是同一个位置。 | ‖ 高亮 grid.pt.{r}.{c} | tap 答案 grid.pt.{r}.{c}（可点 grid.pt.*）“点出 ({r}, {c}) 的位置。”；提示：先找第 {r} 列。 |
 
-- 说明：`grid.pt.<列>.<行>` 的行号在 `origin: bottom-left` 下从下往上数（B16 的子项名与 `labels` 一致）。
+- 说明：`grid.pt.<列>.<行>` 的行号在 `origin: bottom-left` 下从下往上数；选项对 `c == r` 和 `r == 6` 做防重处理。
 - 要点：用数对表示位置时，先表示列，再表示行；(3, 2) 和 (2, 3) 表示不同的位置
 
 ### `circle-parts` 圆的认识
@@ -245,13 +245,13 @@
   - `d1` = line，from [`{260 - r * 40}`, 210]，to [`{260 + r * 40}`, 210]，color green，hidden（直径）
   - `d2` = line，from [260, 210]，to [260, `{210 - r * 40}`]，color orange，hidden（半径）
   - `d3` = line，两端是圆上 225° 和 20° 方向的点（不过圆心的弦），color purple，hidden；端点 = 圆心 [260, 210] + r × 40 × (cos θ, −sin θ)，三个 preset 各算一组整数坐标写死
-  - `eq` = text，`'d = 2r = [{2 * r}](blank) 厘米'`，size 30，at [600, 200]
+  - `eq` = text，`'d = 2r = [{2 * r}](blank) 厘米'`，size 30，at [600, 200]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 画圆 | 用圆规画圆：针尖固定的点是圆心，两脚张开的距离是半径。 | c.draw → 1（3s） | — |
 | 2 | 无数条半径 | 从圆心到圆上任意一点都是半径，有无数条，长度都相等。 | c.radii → 8 | — |
-| 3 | 直径 | 通过圆心、两端在圆上的线段是直径，是半径的 2 倍。 | c.radii → 0；c.diameter → true ‖ eq.text → `'d = 2r = {2 * r} 厘米'` | choose 答案 {2 * r}（min 2，max 10）“半径 {r} 厘米，直径是多少厘米？” |
+| 3 | 直径 | 通过圆心、两端在圆上的线段是直径，是半径的 2 倍。 | c.radii → 0；c.diameter → true；显示 eq ‖ eq.text → `'d = 2r = {2 * r} 厘米'` | choose 答案 {2 * r}（min 2，max 10）“半径 {r} 厘米，直径是多少厘米？” |
 | 4 | 认一认 | 哪条是直径？ | 显示 d1 ＋ 显示 d2 ＋ 显示 d3 ‖ 高亮 d1 | tap 答案 d1（可点 d1、d2、d3）“点出直径。”；提示：要通过圆心，两端都在圆上。 |
 
 - 要点：圆心决定圆的位置，半径决定圆的大小；在同一个圆里，有无数条半径和直径，所有半径都相等，直径是半径的 2 倍
@@ -261,17 +261,17 @@
 - 元信息：summary：圆滚一周的长度是周长，周长约是直径的 3.14 倍；tags [圆的周长, 圆周率, π]；cover “C=πd”；related [circle-parts, circle-area]；recommended
 - 舞台：800 × 420；params `d: 2`（单位长度，1 = 50 像素）；presets：`{d: 2}`、`{d: 1.5}`、`{d: 2.4}`
 - 零件：
-  - `c` = circle-draw，radius `{d * 25}`，roll 0，center true，diameter true，at [120, 200]
-  - `marks` = 直径长度的标尺：`m{i}`（repeat 3）= line，from [`{120 - d * 25 + (i - 1) * d * 50}`, 290]，to [`{120 - d * 25 + i * d * 50}`, 290]，ends [point, point]，color orange，hidden（三段直径长）
-  - `ratio` = text，`'周长 ÷ 直径 ≈ [3.14](blank)'`，size 30，at [560, 100]
-  - `f` = text，`'C = πd = 2πr'`，size 30，color accent，at [560, 160]，hidden
+  - `c` = circle-draw，radius `{d * 25}`，roll 0，center true，diameter true，at [90, 240]
+  - `marks` = 直径长度的标尺：`m{i}`（repeat 3）= line，from [`{90 + (i - 1) * d * 50}`, `{240 + d * 25 + 52}`]，to [`{90 + i * d * 50}`, `{240 + d * 25 + 52}`]，ends [point, point]，color orange，hidden（三段直径长，起点对齐滚动基线起点 `x = 90`）
+  - `ratio` = text，`'周长 ÷ 直径 ≈ [3.14](blank)'`，size 30，at [590, 90]，hidden
+  - `f` = text，`'C = πd = 2πr'`，size 30，color accent，at [590, 145]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 滚一圈 | 圆在直线上滚一周，滚过的长度就是圆的周长。 | c.roll → 1（3s，linear） | — |
 | 2 | 量一量 | 用直径去量，三个直径还多一点。 | 显示 m1；显示 m2；显示 m3 | — |
-| 3 | 圆周率 | 不管圆多大，周长除以直径都约是 3.14，这个数叫圆周率 π。 | ‖ ratio.text → `'周长 ÷ 直径 ≈ 3.14'` | choose 答案 3.14（选项 3、3.14、4）“周长大约是直径的几倍？” |
-| 4 | 公式 | 周长 = π × 直径 = 2 × π × 半径。 | 显示 f | — |
+| 3 | 圆周率 | 不管圆多大，周长除以直径都约是 3.14，这个数叫圆周率 π。 | 显示 ratio ‖ ratio.text → `'周长 ÷ 直径 ≈ 3.14'` | choose 答案 3.14（选项 3、3.14、4）“周长大约是直径的几倍？” |
+| 4 | 公式 | 周长 = π × 直径 = 2 × π × 半径。 | 显示 f；高亮 f | — |
 
 - 要点：圆的周长除以直径的商是一个固定的数，叫作圆周率，用 π 表示，π ≈ 3.14；C = πd 或 C = 2πr
 
@@ -280,10 +280,10 @@
 - 元信息：summary：两条半径和它们之间的弧围成扇形；圆心角越大，扇形越大；tags [扇形, 圆心角, 弧]；cover “扇形”；related [circle-parts, pie-chart]
 - 舞台：800 × 420；无参数
 - 零件：
-  - `whole` = shape，shape circle，radius 140，fill false，stroke line，at [260, 220]
-  - `sec` = shape，shape sector，radius 140，angle 60，color orange，at [260, 220]
+  - `whole` = shape，shape circle，radius 140，fill false，color line，at [260, 220]
+  - `sec` = shape，shape sector，radius 140，from 0，angle 60，color orange，at [260, 220]
   - `ang` = angle，from 0，size 60，length 140，arc true，label true，color ink，at [260, 220]
-  - `q` = text，`'90° 的扇形是圆的 [1/4](frac blank)'`，size 28，at [600, 200]
+  - `q` = text，`'90° 的扇形是圆的 [1/4](frac)'`，size 28，at [600, 200]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -291,9 +291,9 @@
 | 2 | 圆心角 | 顶点在圆心的角叫圆心角。 | 高亮 ang | — |
 | 3 | 变大 | 圆心角越大，扇形越大。 | sec.angle → 150 ＋ ang.size → 150（1.5s） | — |
 | 4 | 调到 1/4 | 把扇形调到圆的 1/4。 | ‖ ang.size → 90 ＋ sec.angle → 90 | turn ang.size 到 90（容差 0，步长 15）“拖动半径，把扇形调到圆的 1/4。”；提示：圆周角 360°，1/4 是多少度？ |
-| 5 | 占几分之几 | 90° 的扇形占整个圆的 90/360 = 1/4。 | q.text → `'90° 的扇形是圆的 [1/4](frac)'` | — |
+| 5 | 占几分之几 | 90° 的扇形占整个圆的 90/360 = 1/4。 | 显示 q；高亮 q | — |
 
-- 说明：第 4 步 turn 的是 `ang.size`，`sec.angle` 在答对后跟着变（`do` 里同时 set）；拖动过程中扇形不跟手（只有角的边在动），这是 turn 只改一个属性的限制，可以接受。
+- 说明：shape sector 扩展可选属性 `from` 以对齐 `angle` 的起始边与逆时针方向；第 4 步 turn `ang.size`，答对后 `sec.angle` 与 `ang.size` 同步调到 90°。
 - 要点：一条弧和经过这条弧两端的两条半径所围成的图形叫扇形；顶点在圆心的角叫圆心角；同一个圆里，圆心角越大，扇形越大
 
 ### `ring-area` 圆环的面积

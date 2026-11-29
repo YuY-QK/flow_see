@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: coordinate-pairs
+title: 用数对表示位置
+summary: 先列后行，(3, 2) 表示第 3 列第 2 行
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [数对, 位置, 列, 行]
+cover: { text: '(3,2)' }
+related: [route-description, direction-distance]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  c: 3
+  r: 2
+
+explore:
+  - { param: c, control: slider, label: 第几列, min: 1, max: 6 }
+  - { param: r, control: slider, label: 第几行, min: 1, max: 6 }
+
+presets:
+  - { label: '(3, 2)', params: { c: 3, r: 2 } }
+  - { label: '(2, 5)', params: { c: 2, r: 5 } }
+  - { label: '(4, 4)', params: { c: 4, r: 4 } }
+
+objects:
+  - id: grid
+    type: coordinate-grid
+    cols: 8
+    rows: 6
+    cell: 50
+    labels: true
+    origin: bottom-left
+    axisLabels: [列, 行]
+    at: [100, 60]
+  - id: kid
+    type: image
+    asset: kid-seat
+    width: 40
+    height: 40
+    at: ['{100 + c * 50}', '{360 - r * 50}']
+  - id: pair
+    type: text
+    text: '[({c}, {r})](blank)'
+    size: 36
+    at: [650, 150]
+    hidden: true
+  - id: rule
+    type: text
+    text: 先说列，再说行
+    size: 26
+    at: [650, 230]
+
+steps:
+  - title: 教室座位
+    say: 竖排叫列，从左往右数；横排叫行，从下往上数。
+    do:
+      - highlight: grid
+      - highlight: rule
+  - title: 小明的位置
+    say: '小明在第 {c} 列、第 {r} 行。'
+    do:
+      - highlight: kid
+  - title: 写成数对
+    say: '先列后行，写作 ({c}, {r})。'
+    do:
+      - show: pair
+      - ask: true
+      - set: { target: pair, text: '({c}, {r})', duration: 0.4s }
+    try:
+      task: 小明的位置用数对表示是？
+      choose:
+        answer: '({c}, {r})'
+        options:
+          - '({c}, {r})'
+          - '({c == r ? c + 1 : r}, {c})'
+          - '({c}, {r == 6 ? r - 1 : r + 1})'
+        show: [kid]
+      hints:
+        - '先写第 {c} 列，再写第 {r} 行。'
+  - when: '{c != r}'
+    title: 找一找
+    say: '在图上点出 ({r}, {c})，它和 ({c}, {r}) 不是同一个位置。'
+    do:
+      - ask: true
+      - highlight: 'grid.pt.{r}.{c}'
+    try:
+      task: '点出 ({r}, {c}) 的位置。'
+      tap:
+        answer: 'grid.pt.{r}.{c}'
+        among: ['grid.pt.*']
+      hints:
+        - '先找第 {r} 列，再往上数到第 {c} 行。'
+
+keyPoints:
+  - 用数对表示位置时，先表示列，再表示行
+  - (3, 2) 和 (2, 3) 表示不同的位置

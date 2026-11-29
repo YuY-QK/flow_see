@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: circle-circumference
+title: 圆的周长与圆周率
+summary: 圆滚一周的长度是周长，周长约是直径的 3.14 倍
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [圆的周长, 圆周率, π]
+cover: { text: C=πd }
+related: [circle-parts, circle-area]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  d: 2
+
+presets:
+  - { label: 直径 2, params: { d: 2 } }
+  - { label: 直径 1.5, params: { d: 1.5 } }
+  - { label: 直径 2.4, params: { d: 2.4 } }
+
+objects:
+  - id: c
+    type: circle-draw
+    radius: '{d * 25}'
+    roll: 0
+    center: true
+    diameter: true
+    at: [90, 240]
+  - repeat: 3
+    id: 'm{i}'
+    type: line
+    from: ['{90 + (i - 1) * d * 50}', '{240 + d * 25 + 52}']
+    to: ['{90 + i * d * 50}', '{240 + d * 25 + 52}']
+    ends: [point, point]
+    color: orange
+    hidden: true
+  - id: ratio
+    type: text
+    text: '周长 ÷ 直径 ≈ [3.14](blank)'
+    size: 30
+    at: [590, 90]
+    hidden: true
+  - id: f
+    type: text
+    text: C = πd = 2πr
+    size: 30
+    color: accent
+    at: [590, 145]
+    hidden: true
+
+steps:
+  - title: 滚一圈
+    say: 圆在直线上滚一周，滚过的长度就是圆的周长。
+    do:
+      - set: { target: c, roll: 1, duration: 3s, ease: linear }
+  - title: 量一量
+    say: 用直径去量，三个直径还多一点。
+    do:
+      - show: m1
+      - show: m2
+      - show: m3
+  - title: 圆周率
+    say: 不管圆多大，周长除以直径都约是 3.14，这个数叫圆周率 π。
+    do:
+      - show: ratio
+      - ask: true
+      - set: { target: ratio, text: '周长 ÷ 直径 ≈ 3.14', duration: 0.4s }
+    try:
+      task: 周长大约是直径的几倍？
+      choose:
+        answer: 3.14
+        options: [3, 3.14, 4]
+        show: [m1, m2, m3]
+      hints:
+        - 看下面的橙色线段，比 3 个直径多一点。
+  - title: 公式
+    say: 周长 = π × 直径 = 2 × π × 半径。
+    do:
+      - show: f
+      - highlight: f
+
+keyPoints:
+  - 圆的周长除以直径的商是一个固定的数，叫作圆周率，用 π 表示，π ≈ 3.14
+  - 圆的周长 C = πd 或 C = 2πr

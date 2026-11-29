@@ -2,7 +2,8 @@
 id: circle-parts
 title: 圆的认识
 summary: 圆心决定位置，半径决定大小；同一个圆里直径是半径的 2 倍
-status: draft
+status: published
+reviewedAt: '2026-11-29'
 duration: 1.5分钟
 tags: [圆, 圆心, 半径, 直径, 圆规]
 cover: { text: O r d }
@@ -64,6 +65,7 @@ objects:
     text: 'd = 2r = [{D}](blank) 厘米'
     size: 30
     at: [600, 200]
+    hidden: true
 
 steps:
   - title: 画圆
@@ -79,6 +81,7 @@ steps:
     do:
       - set: { target: c, radii: 0, radiusLabel: false }
       - set: { target: c, diameter: true }
+      - show: eq
       - ask: true
       - set: { target: eq, text: 'd = 2r = {D} 厘米' }
     try:
