@@ -12,10 +12,23 @@ related: [observe-cubes]
 template: scene
 stage: { width: 800, height: 450 }
 
+params:
+  base: 3
+  x4: 0
+  z4: 1
+  x5: 0
+  z5: 2
+
+presets:
+  - { label: '中间 3 层', params: { base: 3, x4: 1, z4: 1, x5: 1, z5: 2 } }
+  - { label: '两边各 2 层', params: { base: 3, x4: 0, z4: 1, x5: 2, z5: 1 } }
+  - { label: '底层 4 个、左边 2 层', params: { base: 4, x4: 3, z4: 0, x5: 0, z5: 1 } }
+  - { label: '底层 4 个、右边 2 层', params: { base: 4, x4: 3, z4: 0, x5: 3, z5: 1 } }
+
 objects:
   - id: vf
     type: cube-stack
-    cubes: [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 0, 1]]
+    cubes: [[0, 0, 0], [1, 0, 0], [2, 0, 0], ['{x4}', 0, '{z4}'], ['{x5}', 0, '{z5}']]
     view: front
     unit: 36
     at: [460, 150]
@@ -23,10 +36,10 @@ objects:
     type: label
     text: 从前面看
     size: 22
-    at: [514, 180]
+    at: ['{460 + 18 * base}', 180]
   - id: vt
     type: cube-stack
-    cubes: [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 0, 1]]
+    cubes: [[0, 0, 0], [1, 0, 0], [2, 0, 0], ['{x4}', 0, '{z4}'], ['{x5}', 0, '{z5}']]
     view: top
     unit: 36
     at: [630, 150]
@@ -34,17 +47,17 @@ objects:
     type: label
     text: 从上面看
     size: 22
-    at: [684, 180]
+    at: ['{630 + 18 * base}', 180]
   - id: build
     type: cube-stack
-    cubes: [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 0, 1]]
+    cubes: [[0, 0, 0], [1, 0, 0], [2, 0, 0], ['{x4}', 0, '{z4}'], ['{x5}', 0, '{z5}']]
     view: iso
     count: 0
     unit: 52
     at: [140, 330]
   - id: q
     type: text
-    text: 最少用 [4](blank) 个
+    text: '最少用 [5](blank) 个'
     size: 30
     at: [600, 320]
 
@@ -55,24 +68,24 @@ steps:
       - highlight: vf
       - highlight: vt
   - title: 先铺底层
-    say: 从上面看是一排 3 个，先在底层摆 3 个。
+    say: '从上面看是一排 {base} 个，先在底层摆 {base} 个。'
     do:
-      - set: { target: build, count: 3, duration: 1.5s }
+      - set: { target: build, count: '{base}', duration: 1.5s }
   - title: 再加一层
-    say: 从前面看左边有 2 层，在左边上面再放 1 个。
+    say: '再照从前面看的层数，往上放 {5 - base} 个。'
     do:
       - ask: true
-      - set: { target: build, count: 4, duration: 0.8s }
-      - set: { target: q, text: 最少用 4 个, together: true }
+      - set: { target: build, count: 5, duration: 0.8s }
+      - set: { target: q, text: '最少用 5 个', together: true }
     try:
       task: 最少用几个小正方体？
       choose:
-        answer: 4
-        options: [3, 4, 5]
+        answer: 5
+        options: [4, 5, 6]
       hints:
-        - 底层 3 个，左边再加 1 个。
+        - '底层 {base} 个，上面再加 {5 - base} 个。'
   - title: 还能多放吗
-    say: 从上面看只有一排，后面不能放，所以只能是 4 个。
+    say: 从上面看只有一排，后面不能放，所以只能是 5 个。
     do:
       - highlight: build
 

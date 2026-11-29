@@ -13,6 +13,31 @@ recommended: true
 template: scene
 stage: { width: 900, height: 450 }
 
+params:
+  tp: 1
+  x1: 560
+  y1: 150
+  x2: 620
+  y2: 150
+  x3: 560
+  y3: 210
+  x4: 620
+  y4: 210
+  x5: 680
+  y5: 150
+  x6: 680
+  y6: 210
+  bx: 590
+  by: 180
+  bw: 120
+  bh: 120
+
+presets:
+  - { label: '“田”字形', params: { tp: 1, x1: 560, y1: 150, x2: 620, y2: 150, x3: 560, y3: 210, x4: 620, y4: 210, x5: 680, y5: 150, x6: 680, y6: 210, bx: 590, by: 180, bw: 120, bh: 120 } }
+  - { label: '1-4-1 型', params: { tp: 2, x1: 500, y1: 210, x2: 560, y2: 210, x3: 620, y3: 210, x4: 680, y4: 210, x5: 560, y5: 150, x6: 560, y6: 270, bx: 590, by: 210, bw: 240, bh: 180 } }
+  - { label: '3-3 型', params: { tp: 3, x1: 500, y1: 150, x2: 560, y2: 150, x3: 620, y3: 150, x4: 620, y4: 210, x5: 680, y5: 210, x6: 740, y6: 210, bx: 620, by: 180, bw: 300, bh: 120 } }
+  - { label: '一行 5 个', params: { tp: 4, x1: 500, y1: 210, x2: 560, y2: 210, x3: 620, y3: 210, x4: 680, y4: 210, x5: 740, y5: 210, x6: 500, y6: 150, bx: 620, by: 210, bw: 300, bh: 60 } }
+
 objects:
   - id: cube
     type: solid
@@ -25,13 +50,13 @@ objects:
     faces: { front: blue, back: blue, top: orange, bottom: orange, left: green, right: green }
     faceLabels: { front: 前, back: 后, top: 上, bottom: 下, left: 左, right: 右 }
     at: [240, 330]
-  - { id: bad1, type: shape, shape: rect, width: 60, height: 60, color: gray, at: [600, 180], hidden: true }
-  - { id: bad2, type: shape, shape: rect, width: 60, height: 60, color: gray, at: [660, 180], hidden: true }
-  - { id: bad3, type: shape, shape: rect, width: 60, height: 60, color: gray, at: [600, 240], hidden: true }
-  - { id: bad4, type: shape, shape: rect, width: 60, height: 60, color: gray, at: [660, 240], hidden: true }
-  - { id: bad5, type: shape, shape: rect, width: 60, height: 60, color: gray, at: [720, 180], hidden: true }
-  - { id: bad6, type: shape, shape: rect, width: 60, height: 60, color: gray, at: [720, 240], hidden: true }
-  - { id: badBox, type: shape, shape: rect, width: 120, height: 120, fill: false, stroke: false, at: [630, 210], hidden: true }
+  - { id: bad1, type: shape, shape: rect, width: 60, height: 60, color: gray, at: ['{x1}', '{y1}'], hidden: true }
+  - { id: bad2, type: shape, shape: rect, width: 60, height: 60, color: gray, at: ['{x2}', '{y2}'], hidden: true }
+  - { id: bad3, type: shape, shape: rect, width: 60, height: 60, color: gray, at: ['{x3}', '{y3}'], hidden: true }
+  - { id: bad4, type: shape, shape: rect, width: 60, height: 60, color: gray, at: ['{x4}', '{y4}'], hidden: true }
+  - { id: bad5, type: shape, shape: rect, width: 60, height: 60, color: gray, at: ['{x5}', '{y5}'], hidden: true }
+  - { id: bad6, type: shape, shape: rect, width: 60, height: 60, color: gray, at: ['{x6}', '{y6}'], hidden: true }
+  - { id: badBox, type: shape, shape: rect, width: '{bw}', height: '{bh}', fill: false, stroke: false, at: ['{bx}', '{by}'], hidden: true }
 
 steps:
   - title: 一个正方体盒子
@@ -52,7 +77,7 @@ steps:
     do:
       - set: { target: cube, unfold: 0, duration: 2s }
   - title: 能折成吗
-    say: “田”字形有 4 个面挤在一起，折不成。
+    say: '{sel(tp == 1, "“田”字形有 4 个面挤在一起，折不成。", sel(tp == 4, "一行连着 5 个面，有两个面会重叠，折不成。", "能折成正方体，相对的面都不挨着。"))}'
     do:
       - show: bad1
       - show: { target: bad2, together: true }
@@ -66,10 +91,10 @@ steps:
     try:
       task: 这个图形能折成正方体吗？
       choose:
-        answer: 不能
+        answer: '{sel(tp == 1 || tp == 4, "不能", "能")}'
         options: [能, 不能]
       hints:
-        - 展开图里不能有“田”字形。
+        - 展开图里不能有“田”字形，一行也不能超过 4 个面。
   - title: 其他展开图
     say: 正方体的展开图有 11 种，这是其中几种。
     do:
