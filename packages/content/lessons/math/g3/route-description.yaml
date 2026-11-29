@@ -13,6 +13,24 @@ related: [directions-8, direction-distance]
 template: scene
 stage: { width: 800, height: 450 }
 
+params:
+  a: 4
+  b: 4
+  c: 6
+  v: 1
+derived:
+  x1: 88 + 48 * a
+  x2: 88 + 48 * (a + c)
+  y0: 222 + 144 * v
+  y1: 222 + 144 * v - 48 * b * v
+  t: a + b + c
+
+presets:
+  - { label: '路线一', params: { a: 4, b: 4, c: 6, v: 1 } }
+  - { label: '路线二', params: { a: 3, b: 5, c: 5, v: -1 } }
+  - { label: '路线三', params: { a: 5, b: 3, c: 4, v: 1 } }
+  - { label: '路线四', params: { a: 2, b: 4, c: 7, v: -1 } }
+
 objects:
   - id: grid
     type: coordinate-grid
@@ -27,37 +45,37 @@ objects:
     asset: home
     width: 56
     height: 56
-    at: [88, 366]
+    at: [88, '{y0}']
   - id: shop
     type: image
     asset: shop
     width: 56
     height: 56
-    at: [280, 366]
+    at: ['{x1}', '{y0}']
   - id: park
     type: image
     asset: park
     width: 56
     height: 56
-    at: [280, 174]
+    at: ['{x1}', '{y1}']
   - id: school
     type: image
     asset: school
     width: 56
     height: 56
-    at: [568, 174]
+    at: ['{x2}', '{y1}']
   - id: route
     type: path
-    points: [[88, 366], [280, 366], [280, 174], [568, 174]]
+    points: [[88, '{y0}'], ['{x1}', '{y0}'], ['{x1}', '{y1}'], ['{x2}', '{y1}']]
     draw: 0
     width: 6
-    lengths: ['200 米', '200 米', '300 米']
+    lengths: ['{a * 50} 米', '{b * 50} 米', '{c * 50} 米']
   - id: kid
     type: image
     asset: kid-walk
     width: 38
     height: 38
-    at: [88, 366]
+    at: [88, '{y0}']
   - id: n
     type: direction
     mode: compass
@@ -72,30 +90,30 @@ steps:
       - highlight: home
       - highlight: school
   - title: 第一段
-    say: 从家向东走 200 米到商店。
+    say: '从家向东走 {a * 50} 米到商店。'
     do:
-      - follow: { target: kid, path: [[88, 366], [280, 366]] }
-      - set: { target: route, draw: 0.29, together: true, duration: 1.2s }
+      - follow: { target: kid, path: [[88, '{y0}'], ['{x1}', '{y0}']] }
+      - set: { target: route, draw: '{a / t}', together: true, duration: 1.2s }
   - title: 第二段
-    say: 再向北走 200 米到公园。
+    say: '再向{sel(v > 0, "北", "南")}走 {b * 50} 米到公园。'
     do:
       - ask: true
-      - follow: { target: kid, path: [[280, 366], [280, 174]] }
-      - set: { target: route, draw: 0.57, together: true, duration: 1.2s }
+      - follow: { target: kid, path: [['{x1}', '{y0}'], ['{x1}', '{y1}']] }
+      - set: { target: route, draw: '{(a + b) / t}', together: true, duration: 1.2s }
     try:
       task: 从商店到公园，向哪个方向走？
       choose:
-        answer: 北
+        answer: '{sel(v > 0, "北", "南")}'
         options: [东, 南, 西, 北]
       hints:
         - 地图上往上是北。
   - title: 第三段
-    say: 最后向东走 300 米到学校。
+    say: '最后向东走 {c * 50} 米到学校。'
     do:
-      - follow: { target: kid, path: [[280, 174], [568, 174]] }
+      - follow: { target: kid, path: [['{x1}', '{y1}'], ['{x2}', '{y1}']] }
       - set: { target: route, draw: 1, together: true, duration: 1.8s }
   - title: 回家
-    say: 放学回家，方向都反过来：先向西，再向南，再向西。
+    say: '放学回家，方向都反过来：先向西，再向{sel(v > 0, "南", "北")}，再向西。'
     do:
       - highlight: route
 
