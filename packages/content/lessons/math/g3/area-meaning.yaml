@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: area-meaning
+title: 面积的含义与比较
+summary: 物体表面或封闭图形的大小，就是面积；不好比时数方格
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [面积, 比较面积, 数方格]
+cover: { text: 面积 }
+related: [perimeter-meaning, area-units, rect-area]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+objects:
+  - id: a
+    type: polygon
+    points: [[80, 100], [320, 100], [320, 220], [80, 220]]
+    color: blue
+  - id: b
+    type: polygon
+    points: [[440, 60], [640, 60], [640, 260], [440, 260]]
+    color: orange
+  - id: ga
+    type: grid
+    rows: 3
+    cols: 6
+    cell: 40
+    filled: 0
+    color: blue
+    at: [80, 100]
+    hidden: true
+  - id: gb
+    type: grid
+    rows: 5
+    cols: 5
+    cell: 40
+    filled: 0
+    color: orange
+    at: [440, 60]
+    hidden: true
+  - id: tip
+    type: text
+    text: 周长和面积是两回事
+    size: 26
+    at: [400, 360]
+    hidden: true
+
+steps:
+  - title: 摸一摸
+    say: 黑板面比课本封面大，表面的大小就是面积。
+    do:
+      - highlight: a
+      - highlight: b
+  - title: 哪个大
+    say: 这两个图形，哪个面积大？重叠也比不出来。
+    do:
+      - move: { target: b, by: [-360, 40] }
+      - move: { target: b, by: [360, -40] }
+  - title: 数方格
+    say: 用同样大的方格去铺，再数一数。
+    do:
+      - show: ga
+      - show: { target: gb, together: true }
+      - set: { target: ga, filled: 18, duration: 1s }
+      - set: { target: gb, filled: 25, together: true, duration: 1s }
+  - title: 比较
+    say: 蓝色 18 格，橙色 25 格，橙色的面积大。
+    do:
+      - ask: true
+      - highlight: gb
+    try:
+      task: 哪个面积大？
+      choose:
+        answer: 橙色
+        options: [蓝色, 橙色]
+      hints:
+        - 数一数谁铺的方格多。
+  - title: 周长和面积
+    say: 蓝色周长 18 格，橙色周长 20 格；周长和面积是两回事。
+    do:
+      - show: tip
+
+keyPoints:
+  - 物体表面或封闭图形的大小，叫作它们的面积
+  - 比较面积可以用同样大的方格来数

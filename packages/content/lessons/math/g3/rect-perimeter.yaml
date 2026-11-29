@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: rect-perimeter
+title: 长方形、正方形的周长
+summary: 长方形周长 = (长 + 宽) × 2，正方形周长 = 边长 × 4
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [周长, 长方形周长, 正方形周长, 公式]
+cover: { text: (长+宽)×2 }
+related: [perimeter-meaning, rect-area]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  l: 6
+  w: 4
+derived:
+  c: (l + w) * 2
+explore:
+  - { param: l, control: slider, label: 长, min: 3, max: 8 }
+  - { param: w, control: slider, label: 宽, min: 1, max: 'l' }
+
+objects:
+  - id: rect
+    type: polygon
+    points: [[70, 75], ['{70 + l * 30}', 75], ['{70 + l * 30}', '{75 + w * 30}'], [70, '{75 + w * 30}']]
+    sideLabels: ['{l} 厘米', '{w} 厘米', '', '']
+    color: blue
+  - id: unroll
+    type: path
+    points: [[70, 365], ['{70 + c * 18}', 365]]
+    draw: 0
+    width: 6
+    hidden: true
+  - id: ways
+    type: expr-steps
+    lines: ['{l} + {w} + {l} + {w}']
+    underline: false
+    show: 0
+    size: 28
+    at: [430, 100]
+  - id: w2
+    type: text
+    text: '{l} × 2 + {w} × 2'
+    size: 28
+    at: [560, 175]
+    hidden: true
+  - id: w3
+    type: text
+    text: '({l} + {w}) × 2 = [{c}](blank)'
+    size: 28
+    at: [560, 240]
+    hidden: true
+
+steps:
+  - title: 四条边
+    say: 长方形的周长，就是四条边的总长。
+    do:
+      - highlight: rect
+  - title: 拉直
+    say: 把四条边首尾接起来拉直。
+    do:
+      - show: unroll
+      - set: { target: unroll, draw: 1, duration: 2s }
+  - title: 方法一
+    say: 四条边依次加起来。
+    do:
+      - set: { target: ways, show: 1 }
+  - title: 方法二
+    say: '两条长、两条宽：{l} × 2 + {w} × 2。'
+    do:
+      - show: w2
+  - title: 方法三
+    say: 一条长加一条宽是周长的一半，再乘 2。
+    do:
+      - show: w3
+      - ask: true
+      - set: { target: w3, text: '({l} + {w}) × 2 = {c}' }
+    try:
+      task: 周长是多少厘米？
+      choose:
+        answer: '{c}'
+        min: 8
+        max: 40
+      hints:
+        - '先算 {l} + {w}，再乘 2。'
+  - title: 正方形
+    say: 正方形四条边一样长，周长 = 边长 × 4。
+    do:
+      - set: { target: rect, points: [[70, 75], ['{70 + l * 30}', 75], ['{70 + l * 30}', '{75 + l * 30}'], [70, '{75 + l * 30}']], sideLabels: ['{l} 厘米', '{l} 厘米', '', ''] }
+
+keyPoints:
+  - 长方形的周长 = (长 + 宽) × 2
+  - 正方形的周长 = 边长 × 4

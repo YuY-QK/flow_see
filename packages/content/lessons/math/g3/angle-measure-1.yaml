@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: angle-measure-1
+title: 角的初步度量（认识度）
+summary: 用同样大的小角去量，半圆平均分成 180 份，每份是 1 度
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [角的度量, 度, 量角]
+cover: { text: 1° }
+related: [angle-intro, protractor-use]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  g: 60
+
+explore:
+  - param: g
+    control: buttons
+    label: 角的大小
+    options:
+      - { value: 30, label: '30°' }
+      - { value: 60, label: '60°' }
+      - { value: 90, label: '90°' }
+      - { value: 120, label: '120°' }
+
+objects:
+  - id: big
+    type: angle
+    from: 0
+    size: '{g}'
+    length: 200
+    arc: true
+    at: [150, 330]
+  - repeat: '{g / 30}'
+    id: 'unit{i}'
+    type: angle
+    from: '{(i - 1) * 30}'
+    size: 30
+    length: 120
+    color: orange
+    arcColor: orange
+    at: [150, 330]
+    hidden: true
+  - id: prot
+    type: protractor
+    radius: 185
+    at: [575, 330]
+    hidden: true
+  - id: eq
+    type: text
+    text: '这个角是 [{g}](blank)°'
+    size: 36
+    at: [575, 80]
+
+steps:
+  - title: 多大的角
+    say: 这个角有多大？用一个小角去量。
+    do:
+      - highlight: big
+  - title: 拼一拼
+    say: '用 30 度的小角一个一个拼，拼了 {g / 30} 个。'
+    do:
+      - repeat: '{g / 30}'
+        do:
+          - show: { target: 'unit{i}', duration: 0.5s }
+  - title: 更小的单位
+    say: 把半圆平均分成 180 份，每一份的角是 1 度。
+    do:
+      - show: prot
+  - title: 读一读
+    say: '这个角是 {g} 度。'
+    do:
+      - ask: true
+      - set: { target: eq, text: '这个角是 {g}°' }
+    try:
+      task: 这个角是多少度？
+      choose:
+        answer: '{g}'
+        options: [30, 60, 90, 120]
+      hints:
+        - '每个小角是 30°，一共拼了 {g / 30} 个。'
+
+keyPoints:
+  - 量角要用统一的单位
+  - 把半圆平均分成 180 份，每份的角是 1 度，记作 1°

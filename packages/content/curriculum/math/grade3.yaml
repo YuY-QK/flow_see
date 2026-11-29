@@ -51,16 +51,16 @@ units:
     term: 1
     domain: geometry
     lessons:
-      - { id: line-ray-segment, title: 直线、射线、线段 }
-      - { id: angle-measure-1, title: 角的初步度量（认识度） }
+      - line-ray-segment
+      - angle-measure-1
   - id: perimeter
     title: 周长
     term: 1
     domain: geometry
     lessons:
-      - { id: perimeter-meaning, title: 周长的含义 }
-      - { id: rect-perimeter, title: 长方形、正方形的周长 }
-      - { id: perimeter-on-grid, title: 在方格纸上数周长 }
+      - perimeter-meaning
+      - rect-perimeter
+      - perimeter-on-grid
   - id: div-word-unit
     title: 除法解决问题
     term: 1
@@ -104,14 +104,14 @@ units:
     term: 2
     domain: geometry
     lessons:
-      - { id: directions-8, title: 东、南、西、北与八个方向 }
-      - { id: route-description, title: 描述简单路线 }
+      - directions-8
+      - route-description
   - id: area            # 已有
     title: 面积
     term: 2
     domain: geometry
     lessons:
-      - { id: area-meaning, title: 面积的含义与比较 }
+      - area-meaning
       - area-units
       - rect-area
       - area-unit-convert

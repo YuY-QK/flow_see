@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: perimeter-on-grid
+title: 在方格纸上数周长
+summary: 沿着边数格子的边，不是数格子
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [周长, 方格纸, 数一数]
+cover: { text: 方格周长 }
+related: [rect-perimeter, area-meaning]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+objects:
+  - id: grid
+    type: coordinate-grid
+    cols: 10
+    rows: 8
+    cell: 40
+    origin: top-left
+    at: [40, 40]
+  - id: shape
+    type: polygon
+    points: [[120, 120], [240, 120], [240, 160], [280, 160], [280, 200], [120, 200]]
+    color: blue
+  - id: edge
+    type: path
+    points: [[120, 120], [240, 120], [240, 160], [280, 160], [280, 200], [120, 200], [120, 120]]
+    closed: true
+    draw: 0
+    marker: dot
+    width: 5
+  - id: cnt
+    type: text
+    text: '周长 = [12](blank) 个格子边长'
+    size: 28
+    at: [615, 200]
+
+steps:
+  - title: 怎么数
+    say: 方格纸上，一小格的边长是 1，这个图形周长是多少？
+    do:
+      - highlight: shape
+  - title: 沿边数
+    say: 沿着边一段一段数，数的是格子的边。
+    do:
+      - set: { target: edge, draw: 1, duration: 6s, ease: linear }
+  - title: 结果
+    say: 一共 12 段，周长是 12。
+    do:
+      - ask: true
+      - set: { target: cnt, text: 周长 = 12 个格子边长 }
+    try:
+      task: 周长是几个小格边长？
+      choose:
+        answer: '12'
+        options: ['6', '10', '12']
+      hints:
+        - 数边，不是数格子。
+
+keyPoints:
+  - 在方格纸上求周长，沿着图形的边数有几个小格的边长
+  - 周长数的是外圈的边，不是里面的格子数

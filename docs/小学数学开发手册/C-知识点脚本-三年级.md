@@ -215,20 +215,20 @@
 - 元信息：summary：线段有两个端点，射线一端无限长，直线两端都无限长；tags [直线, 射线, 线段, 端点]；cover “—•”；related [angle-intro, parallel-perpendicular]；recommended
 - 舞台：800 × 420；无参数
 - 零件：
-  - `seg` = line，from [240, 120]，to [560, 120]，ends [point, point]，width 4
-  - `ray` = line，from [240, 220]，to [560, 220]，ends [point, open]，extend 0，width 4，hidden
-  - `full` = line，from [240, 320]，to [560, 320]，ends [open, open]，extend 0，width 4，hidden
-  - `pt` = shape circle，radius 6，color accent，at [400, 400]，hidden
-  - `fan1`…`fan6` = line，过点 [400, 400]、方向分别为 0°、30°、60°、90°、120°、150°、长 300 的线段（两端坐标 = 点 ± 150 × (cos θ, −sin θ)，写配置时算好写死），ends [open, open]，hidden
-  - `n1`、`n2`、`n3` = label：`线段`、`射线`、`直线`，at [680, 120 / 220 / 320]，hidden
+  - `seg` = line，from [260, 110]，to [540, 110]，ends [point, point]，width 4
+  - `ray` = line，from [260, 210]，to [520, 210]，ends [point, open]，extend 0，width 4，hidden
+  - `full` = line，from [260, 310]，to [540, 310]，ends [open, open]，extend 0，width 4，hidden
+  - `pt` = shape circle，radius 6，color accent，at [400, 220]，hidden
+  - `fan1`…`fan6` = line，过点 [400, 220]、方向分别为 0°、30°、60°、90°、120°、150°、长 320 的线段（两端坐标 = 点 ± 160 × (cos θ, −sin θ)，写配置时算好写死），ends [open, open]，hidden
+  - `n1`、`n2`、`n3` = label：`线段`、`射线`、`直线`，at [400, 72 / 162 / 272]（各线正上方），hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 线段 | 线段是直直的，有两个端点，能量出长度。 | 高亮 seg；显示 n1 | — |
-| 2 | 射线 | 把线段的一端无限延长，就是射线，只有一个端点。 | 显示 ray；ray.extend → 1（1.5s）；显示 n2 | — |
-| 3 | 直线 | 两端都无限延长，就是直线，没有端点。 | 显示 full；full.extend → 1（1.5s）；显示 n3 | — |
-| 4 | 认一认 | 射线有一个端点，向一边无限延长。 | ‖ 高亮 ray | tap 答案 ray（可点 seg、ray、full）“点出射线。”；提示：只有一个端点的。 |
-| 5 | 过一点、过两点 | 过一点能画无数条直线；过两点只能画一条。 | 隐藏 seg ＋ 隐藏 ray ＋ 隐藏 full；显示 pt；依次显示 fan1…fan6 | — |
+| 2 | 射线 | 把线段的一端无限延长，就是射线，只有一个端点。 | 显示 ray；ray.extend → 0.88（1.5s）；显示 n2 | — |
+| 3 | 直线 | 两端都无限延长，就是直线，没有端点。 | 显示 full；full.extend → 0.88（1.5s）；显示 n3 | — |
+| 4 | 认一认 | 射线有一个端点，向一边无限延长。 | 隐藏 n1、n2、n3 ‖ 高亮 ray；显示 n2 | tap 答案 ray（可点 seg、ray、full）“点出射线。”；提示：只有一个端点的。 |
+| 5 | 过一点、过两点 | 过一点能画无数条直线；过两点只能画一条。 | 隐藏 seg ＋ 隐藏 ray ＋ 隐藏 full ＋ 隐藏 n2；显示 pt；依次显示 fan1…fan6 | — |
 
 - 要点：线段有两个端点，有长度；射线有一个端点，可以向一端无限延长；直线没有端点，可以向两端无限延长；过两点只能画一条直线
 
@@ -237,10 +237,10 @@
 - 元信息：summary：用同样大的小角去量，半圆平均分成 180 份，每份是 1 度；tags [角的度量, 度, 量角]；cover “1°”；related [angle-intro, protractor-use]
 - 舞台：800 × 420；params `g: 60`；explore g 按钮组 30 / 60 / 90 / 120
 - 零件：
-  - `big` = angle，from 0，size `{g}`，length 220，arc true，at [180, 330]
-  - `unit{i}`（repeat `{g / 30}`）= angle，from `{(i - 1) * 30}`，size 30，length 120，color orange，arcColor orange，at [180, 330]，hidden
-  - `prot` = protractor，radius 200，at [580, 330]，hidden
-  - `eq` = text，`'这个角是 [{g}](blank)°'`，size 36，at [580, 80]
+  - `big` = angle，from 0，size `{g}`，length 200，arc true，at [150, 330]
+  - `unit{i}`（repeat `{g / 30}`）= angle，from `{(i - 1) * 30}`，size 30，length 115，color orange，arcColor orange，at [150, 330]，hidden
+  - `prot` = protractor，radius 185，at [575, 330]，hidden
+  - `eq` = text，`'这个角是 [{g}](blank)°'`，size 36，at [575, 80]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -273,13 +273,13 @@
 ### `rect-perimeter` 长方形、正方形的周长
 - 位置：三上 · `perimeter` · 3.4 · polygon、path
 - 元信息：summary：长方形周长 = (长 + 宽) × 2，正方形周长 = 边长 × 4；tags [周长, 长方形周长, 正方形周长, 公式]；cover “(长+宽)×2”；related [perimeter-meaning, rect-area]；recommended
-- 舞台：800 × 420；params `l: 6`、`w: 4`（厘米，1 = 40 像素）；derived `c: (l + w) * 2`；explore l 滑块 3–8，w 滑块 1–`l`
+- 舞台：800 × 420；params `l: 6`、`w: 4`（厘米，1 = 30 像素）；derived `c: (l + w) * 2`；explore l 滑块 3–8，w 滑块 1–`l`
 - 零件：
-  - `rect` = polygon，points [[80, 80], [`{80 + l * 40}`, 80], [`{80 + l * 40}`, `{80 + w * 40}`], [80, `{80 + w * 40}`]]，sideLabels [`'{l} 厘米'`, `'{w} 厘米'`, `''`, `''`]，color blue
-  - `unroll` = path，points [[80, 360], [`{80 + c * 20}`, 360]]，lengths []，draw 0，width 6，hidden（拉直后的长度按 1 厘米 = 20 像素画，避免太长）
-  - `ways` = expr-steps，lines [`'{l} + {w} + {l} + {w} = {c}'`]，show 0，size 28，at [460, 120]
-  - `w2` = text，`'{l} × 2 + {w} × 2 = {c}'`，size 28，at [460, 180]，hidden
-  - `w3` = text，`'({l} + {w}) × 2 = [{c}](blank)'`，size 28，at [460, 240]，hidden
+  - `rect` = polygon，points [[70, 75], [`{70 + l * 30}`, 75], [`{70 + l * 30}`, `{75 + w * 30}`], [70, `{75 + w * 30}`]]，sideLabels [`'{l} 厘米'`, `'{w} 厘米'`, `''`, `''`]，color blue
+  - `unroll` = path，points [[70, 365], [`{70 + c * 18}`, 365]]，draw 0，width 6，hidden（拉直后的长度按 1 厘米 = 18 像素画，避免太长）
+  - `ways` = expr-steps，lines [`'{l} + {w} + {l} + {w}'`]，underline false，show 0，size 28，at [430, 100]（第 5 步作答前不提前露周长结果）
+  - `w2` = text，`'{l} × 2 + {w} × 2'`，size 28，at [560, 175]，hidden
+  - `w3` = text，`'({l} + {w}) × 2 = [{c}](blank)'`，size 28，at [560, 240]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -288,9 +288,9 @@
 | 3 | 方法一 | 四条边依次加起来。 | ways.show → 1 | — |
 | 4 | 方法二 | 两条长、两条宽：{l} × 2 + {w} × 2。 | 显示 w2 | — |
 | 5 | 方法三 | 一条长加一条宽是周长的一半，再乘 2。 | 显示 w3 ‖ w3.text → `'({l} + {w}) × 2 = {c}'` | choose 答案 {c}（min 8，max 40）“周长是多少厘米？” |
-| 6 | 正方形 | 正方形四条边一样长，周长 = 边长 × 4。 | rect.points → [[80, 80], [`{80 + l * 40}`, 80], [`{80 + l * 40}`, `{80 + l * 40}`], [80, `{80 + l * 40}`]] | — |
+| 6 | 正方形 | 正方形四条边一样长，周长 = 边长 × 4。 | rect.points → [[70, 75], [`{70 + l * 30}`, 75], [`{70 + l * 30}`, `{75 + l * 30}`], [70, `{75 + l * 30}`]] | — |
 
-- 说明：第 6 步把长方形变成边长为 l 的正方形（l 最大 8，高 320，在舞台内）。
+- 说明：第 6 步把长方形变成边长为 l 的正方形（l 最大 8，高 240，与 y=365 的 unroll 保持清晰间距）。
 - 要点：长方形的周长 = (长 + 宽) × 2；正方形的周长 = 边长 × 4
 
 ### `perimeter-on-grid` 在方格纸上数周长
@@ -300,7 +300,7 @@
 - 零件：
   - `grid` = coordinate-grid，cols 10，rows 8，cell 40，origin top-left，at [40, 40]
   - `shape` = polygon，points [[120, 120], [240, 120], [240, 160], [280, 160], [280, 200], [120, 200]]，color blue
-  - `edge` = path，points 同 shape（首尾相同），closed true，draw 0，marker dot，lengths []，width 5
+  - `edge` = path，points 同 shape（首尾相同），closed true，draw 0，marker dot，width 5
   - `cnt` = text，`'周长 = [12](blank) 个格子边长'`，size 30，at [560, 200]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
@@ -526,9 +526,9 @@
 - 元信息：summary：面向太阳升起的方向是东；地图上上北下南、左西右东；tags [方向, 东南西北, 东北, 西南, 地图]；cover “N”；related [route-description, clock-direction, direction-distance]；recommended
 - 舞台：800 × 450；params `t: 2`（第几个地点作答）；presets：`{t: 2}`（东北）、`{t: 6}`（西南）
 - 零件：
-  - `rose` = direction，mode compass，radius 120，pointer 0，at [220, 230]，targets []
-  - `map` = direction，mode compass，radius 150，showPointer false，at [580, 230]，targets [{ bearing: 0, distance: 150, asset: library, label: 图书馆 }, { bearing: 45, distance: 150, asset: park, label: 公园 }, { bearing: 90, distance: 150, asset: shop, label: 商店 }, { bearing: 135, distance: 150, asset: hospital, label: 医院 }, { bearing: 180, distance: 150, asset: school, label: 学校 }, { bearing: 225, distance: 150, asset: zoo, label: 动物园 }, { bearing: 270, distance: 150, asset: cinema, label: 电影院 }, { bearing: 315, distance: 150, asset: museum, label: 博物馆 }]，hidden
-  - `sun` = image asset sun，width 60，height 60，at [445, 230]
+  - `rose` = direction，mode compass，radius 115，pointer 0，at [210, 230]
+  - `map` = direction，mode compass，radius 105，showPointer false，labels 设为空（避免与地点图标重叠），at [585, 225]，targets [{ bearing: 0, distance: 135, asset: library, label: 图书馆 }, { bearing: 45, distance: 135, asset: park, label: 公园 }, { bearing: 90, distance: 135, asset: shop, label: 商店 }, { bearing: 135, distance: 135, asset: hospital, label: 医院 }, { bearing: 180, distance: 135, asset: school, label: 学校 }, { bearing: 225, distance: 135, asset: zoo, label: 动物园 }, { bearing: 270, distance: 135, asset: cinema, label: 电影院 }, { bearing: 315, distance: 135, asset: museum, label: 博物馆 }]，hidden
+  - `sun` = image asset sun，width 60，height 60，at [460, 230]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -536,7 +536,7 @@
 | 2 | 左北右南 | 面向东，左手是北，右手是南。 | 高亮 rose.dir.N；高亮 rose.dir.S | — |
 | 3 | 地图上的方向 | 地图上通常是上北、下南、左西、右东。 | rose.pointer → 0 | — |
 | 4 | 中间的方向 | 东和北中间是东北，还有西北、东南、西南。 | 高亮 rose.dir.NE；rose.dir.NW；rose.dir.SE；rose.dir.SW | — |
-| 5 | 找一找 | 在中心的东北方向是公园。 | 隐藏 sun；显示 map ‖ 高亮 map.target.2 | tap 答案 map.target.{t}（可点 map.target.*）“点出在中心{sel(t == 2, '东北', '西南')}方向的地方。”；提示：先找到{sel(t == 2, '东和北', '西和南')}，再看它们中间。 |
+| 5 | 找一找 | 在中心的东北方向是公园。 | 隐藏 sun；显示 map ‖ 高亮 map.target.{t} | tap 答案 map.target.{t}（可点 map.target.*）“点出在中心{sel(t == 2, '东北', '西南')}方向的地方。”；提示：先找到{sel(t == 2, '东和北', '西和南')}，再看它们中间。 |
 | 6 | 转一转 | 把指针转到西南。 | 隐藏 map ‖ rose.pointer → 225 | turn rose.pointer 到 225（容差 0，步长 45）“把指针转到西南方向。” |
 
 - 说明：第 5 步讲解随 preset 不同：讲解写 `在中心的{sel(t == 2, '东北', '西南')}方向是{sel(t == 2, '公园', '动物园')}。`，画面 `高亮 map.target.{t}`。
@@ -547,18 +547,18 @@
 - 元信息：summary：说清楚从哪里出发、向哪个方向走、走多远、到哪里；tags [路线, 方向, 位置]；cover “路线图”；related [directions-8, direction-distance]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `grid` = coordinate-grid，cols 12，rows 8，cell 50，origin top-left，color line，at [100, 30]
-  - 地点 `home` asset home at [150, 380]；`shop` asset shop at [350, 380]；`park` asset park at [350, 180]；`school` asset school at [650, 180]（image，width 60）
-  - `route` = path，points [[150, 380], [350, 380], [350, 180], [650, 180]]，draw 0，width 6，lengths ['200 米', '200 米', '300 米']
-  - `kid` = image asset kid-walk，width 40，height 40，at [150, 380]
-  - `n` = direction，mode compass，radius 40，showPointer false，at [740, 70]
+  - `grid` = coordinate-grid，cols 12，rows 8，cell 48，origin top-left，color line，at [40, 30]
+  - 地点 `home` asset home at [88, 366]；`shop` asset shop at [280, 366]；`park` asset park at [280, 174]；`school` asset school at [568, 174]（image，width 56）
+  - `route` = path，points [[88, 366], [280, 366], [280, 174], [568, 174]]，draw 0，width 6，lengths ['200 米', '200 米', '300 米']
+  - `kid` = image asset kid-walk，width 38，height 38，at [88, 366]
+  - `n` = direction，mode compass，radius 28，showPointer false，at [705, 105]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 上学的路 | 小明从家去学校，怎么走？ | 高亮 home；高亮 school；高亮 n | — |
-| 2 | 第一段 | 从家向东走 200 米到商店。 | kid 沿 route 走（只走第一段：follow path [[150,380],[350,380]]，draw 同步——draw 设到 0.29） | — |
-| 3 | 第二段 | 再向北走 200 米到公园。 | ‖ kid 沿 [[350,380],[350,180]] 走 ＋ route.draw → 0.57 | choose 答案 北（选项 东 南 西 北）“从商店到公园，向哪个方向走？”；提示：地图上往上是北。 |
-| 4 | 第三段 | 最后向东走 300 米到学校。 | kid 沿 [[350,180],[650,180]] 走 ＋ route.draw → 1 | — |
+| 2 | 第一段 | 从家向东走 200 米到商店。 | kid 沿 route 走（只走第一段：follow path [[88,366],[280,366]]，draw 同步——draw 设到 0.29） | — |
+| 3 | 第二段 | 再向北走 200 米到公园。 | ‖ kid 沿 [[280,366],[280,174]] 走 ＋ route.draw → 0.57 | choose 答案 北（选项 东 南 西 北）“从商店到公园，向哪个方向走？”；提示：地图上往上是北。 |
+| 4 | 第三段 | 最后向东走 300 米到学校。 | kid 沿 [[280,174],[568,174]] 走 ＋ route.draw → 1 | — |
 | 5 | 回家 | 放学回家，方向都反过来：先向西，再向南，再向西。 | 高亮 route | — |
 
 - 说明：draw 比例按路程长度算：200 / 700 ≈ 0.29，400 / 700 ≈ 0.57。
@@ -571,16 +571,16 @@
 - 零件：
   - `a` = polygon，points [[80, 100], [320, 100], [320, 220], [80, 220]]，color blue（6 × 3 格，1 格 = 40）
   - `b` = polygon，points [[440, 60], [640, 60], [640, 260], [440, 260]]，color orange（5 × 5 格）
-  - `ga` = grid，rows 3，cols 6，cell 40，filled 0，at [80, 100]，hidden
-  - `gb` = grid，rows 5，cols 5，cell 40，filled 0，at [440, 60]，hidden
-  - `tip` = text，`'周长一样，面积可以不一样'`，size 26，at [400, 380]，hidden
+  - `ga` = grid，rows 3，cols 6，cell 40，filled 0，color blue，at [80, 100]，hidden
+  - `gb` = grid，rows 5，cols 5，cell 40，filled 0，color orange，at [440, 60]，hidden
+  - `tip` = text，`'周长和面积是两回事'`，size 26，at [400, 360]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 摸一摸 | 黑板面比课本封面大，表面的大小就是面积。 | 高亮 a；高亮 b | — |
 | 2 | 哪个大 | 这两个图形，哪个面积大？重叠也比不出来。 | b 移到 by [−360, 40]；b 移到 by [360, −40] | — |
 | 3 | 数方格 | 用同样大的方格去铺，再数一数。 | 显示 ga；显示 gb；ga.filled → 18 ＋ gb.filled → 25 | — |
-| 4 | 比较 | 蓝色 18 格，橙色 25 格，橙色的面积大。 | ‖ — | choose 答案 橙色（选项 蓝色 橙色）“哪个面积大？” |
+| 4 | 比较 | 蓝色 18 格，橙色 25 格，橙色的面积大。 | ‖ 高亮 gb | choose 答案 橙色（选项 蓝色 橙色）“哪个面积大？” |
 | 5 | 周长和面积 | 蓝色周长 18 格，橙色周长 20 格；周长和面积是两回事。 | 显示 tip | — |
 
 - 要点：物体表面或封闭图形的大小，叫作它们的面积；比较面积可以用同样大的方格来数
