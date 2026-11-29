@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: add-laws
+title: 加法交换律、结合律
+summary: 交换加数位置和不变；先加前两个或后两个，和不变
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [加法交换律, 加法结合律, 运算定律, 简便计算]
+cover: { text: a+b=b+a }
+related: [commute-add, mult-laws, simplify-calc]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  e: 1
+
+derived:
+  a: 'e == 1 ? 88 : (e == 2 ? 45 : 125)'
+  b: 'e == 1 ? 104 : (e == 2 ? 73 : 68)'
+  c: 'e == 1 ? 96 : (e == 2 ? 27 : 75)'
+
+explore:
+  - param: e
+    control: buttons
+    label: 算式
+    options:
+      - { value: 1, label: 88 + 104 + 96 }
+      - { value: 2, label: 45 + 73 + 27 }
+      - { value: 3, label: 125 + 68 + 75 }
+
+presets:
+  - { label: '88 + 104 + 96', params: { e: 1 } }
+  - { label: '45 + 73 + 27', params: { e: 2 } }
+  - { label: '125 + 68 + 75', params: { e: 3 } }
+
+objects:
+  - id: t
+    type: tape-diagram
+    lens:
+      - ['{a / 10}', '{b / 10}']
+    segLabels:
+      - ['{a}', '{b}']
+    segColors:
+      - [blue, orange]
+    unit: 20
+    at: [110, 90]
+  - id: f1
+    type: text
+    text: '{a} + {b} = {b} + {a}'
+    size: 30
+    at: [400, 160]
+    hidden: true
+  - id: law1
+    type: text
+    text: 'a + b = b + a'
+    size: 28
+    color: accent
+    at: [400, 210]
+    hidden: true
+  - id: f2
+    type: text
+    text: '({a} + {b}) + {c}'
+    size: 30
+    at: [400, 280]
+    hidden: true
+  - id: law2
+    type: text
+    text: '(a + b) + c = a + (b + c)'
+    size: 28
+    color: accent
+    at: [400, 335]
+    hidden: true
+
+steps:
+  - title: 两段路
+    say: '先走 {a} 米，再走 {b} 米。'
+    do:
+      - highlight: t
+  - title: 换个顺序
+    say: '先走 {b} 米再走 {a} 米，总长一样。'
+    do:
+      - set:
+          target: t
+          lens:
+            - ['{b / 10}', '{a / 10}']
+          segLabels:
+            - ['{b}', '{a}']
+          segColors:
+            - [orange, blue]
+      - show: f1
+  - title: 交换律
+    say: 两个数相加，交换位置，和不变，叫加法交换律。
+    do:
+      - show: law1
+  - title: 三段路
+    say: 三个数相加，先加前两个或先加后两个，和不变。
+    do:
+      - set:
+          target: t
+          lens:
+            - ['{a / 10}', '{b / 10}', '{c / 10}']
+          segLabels:
+            - ['{a}', '{b}', '{c}']
+          segColors:
+            - [blue, orange, green]
+      - show: f2
+  - when: '{e == 1}'
+    title: 结合律
+    say: 这叫加法结合律。104 和 96 能凑成 200，先加它们。
+    do:
+      - show: law2
+      - ask: true
+      - set: { target: f2, text: '({a} + {b}) + {c} = {a} + ({b} + {c}) = {a + b + c}' }
+    try:
+      task: 哪两个数先加更简便？
+      choose:
+        answer: 104 + 96
+        options: [88 + 104, 104 + 96]
+  - when: '{e == 2}'
+    title: 结合律
+    say: 这叫加法结合律。73 和 27 能凑成 100，先加它们。
+    do:
+      - show: law2
+      - ask: true
+      - set: { target: f2, text: '({a} + {b}) + {c} = {a} + ({b} + {c}) = {a + b + c}' }
+    try:
+      task: 哪两个数先加更简便？
+      choose:
+        answer: 73 + 27
+        options: [45 + 73, 73 + 27]
+  - when: '{e == 3}'
+    title: 结合律
+    say: 这叫加法结合律。125 和 75 能凑成 200，先加它们。
+    do:
+      - show: law2
+      - ask: true
+      - set: { target: f2, text: '({a} + {b}) + {c} = ({a} + {c}) + {b} = {a + b + c}' }
+    try:
+      task: 哪两个数先加更简便？
+      choose:
+        answer: 125 + 75
+        options: [125 + 68, 125 + 75]
+
+keyPoints:
+  - 加法交换律：a + b = b + a
+  - 加法结合律：(a + b) + c = a + (b + c)
+  - 运用它们把能凑成整十、整百的数先加，计算更简便

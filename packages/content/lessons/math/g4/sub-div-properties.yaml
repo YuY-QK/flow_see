@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: sub-div-properties
+title: 减法、除法的运算性质
+summary: 连续减两个数等于减它们的和；连续除以两个数等于除以它们的积
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [减法的性质, 除法的性质, 简便运算]
+cover: { text: 'a−b−c=a−(b+c)' }
+related: [simplify-calc, add-laws]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+objects:
+  - id: t
+    type: tape-diagram
+    lens:
+      - [5, 2, 3]
+    segLabels:
+      - ['', '76', '24']
+    segColors:
+      - [blue, orange, green]
+    braces:
+      - { row: 1, from: 1, to: 3, label: '480', side: top }
+    unit: 50
+    at: [150, 115]
+  - id: f1
+    type: text
+    text: '480 − 76 − 24 = 480 − (76 + 24) = [380](blank)'
+    size: 28
+    at: [400, 225]
+  - id: law1
+    type: text
+    text: 'a − b − c = a − (b + c)'
+    size: 26
+    color: accent
+    at: [400, 275]
+    hidden: true
+  - id: f2
+    type: text
+    text: '600 ÷ 25 ÷ 4 = 600 ÷ (25 × 4) = 6'
+    size: 28
+    at: [400, 330]
+    hidden: true
+  - id: law2
+    type: text
+    text: 'a ÷ b ÷ c = a ÷ (b × c)'
+    size: 26
+    color: accent
+    at: [400, 380]
+    hidden: true
+
+steps:
+  - title: 用掉两次
+    say: 480 元，先用 76 元，再用 24 元。
+    do:
+      - highlight: t
+  - title: 合起来去掉
+    say: 两次一共用了 76 + 24 = 100 元，一次去掉。
+    do:
+      - set:
+          target: t
+          braces:
+            - { row: 1, from: 1, to: 3, label: '480', side: top }
+            - { row: 1, from: 2, to: 3, label: '100', side: bottom }
+      - ask: true
+      - set: { target: f1, text: '480 − 76 − 24 = 480 − (76 + 24) = 380' }
+    try:
+      task: 480 − 76 − 24 等于多少？
+      choose:
+        answer: 380
+        options: [380, 404, 428]
+  - title: 减法的性质
+    say: 一个数连续减去两个数，等于减去这两个数的和。
+    do:
+      - show: law1
+  - title: 除法也一样
+    say: 一个数连续除以两个数，等于除以这两个数的积。
+    do:
+      - show: f2
+      - show: law2
+
+keyPoints:
+  - a − b − c = a − (b + c)
+  - a ÷ b ÷ c = a ÷ (b × c)
+  - 运用它们可以使计算简便

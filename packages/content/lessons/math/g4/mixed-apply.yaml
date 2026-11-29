@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: mixed-apply
+title: 三步混合运算与实际应用
+summary: 先求什么、再求什么，分步列式后合成综合算式
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [解决问题, 三步计算, 综合算式, 线段图]
+cover: { text: 综合算式 }
+related: [mixed-order, meeting-problem]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: t
+    type: tape-diagram
+    lens:
+      - [4, 4, 4]
+    segLabels:
+      - ['12 盒', '12 盒', '12 盒']
+    rowLabels: [盒数]
+    unit: 45
+    at: [140, 100]
+  - id: s1
+    type: text
+    text: '① 一共多少盒：12 × 3 = [36](blank)（盒）'
+    size: 28
+    at: [400, 195]
+  - id: s2
+    type: text
+    text: '② 一共多少元：36 × 8 = [288](blank)（元）'
+    size: 28
+    at: [400, 255]
+    hidden: true
+  - id: all
+    type: text
+    text: '综合算式：12 × 3 × 8 = 288（元）'
+    size: 30
+    color: accent
+    at: [400, 335]
+    hidden: true
+
+steps:
+  - title: 读题
+    say: 3 箱水彩笔，每箱 12 盒，每盒 8 元，一共多少元？
+    do:
+      - highlight: t
+  - title: 先求盒数
+    say: 先求一共多少盒：12 × 3 = 36。
+    do:
+      - ask: true
+      - set: { target: s1, text: '① 一共多少盒：12 × 3 = 36（盒）' }
+    try:
+      task: 一共多少盒？
+      choose:
+        answer: 36
+        min: 10
+        max: 50
+  - title: 再求钱数
+    say: 再求一共多少元：36 × 8 = 288。
+    do:
+      - show: s2
+      - ask: true
+      - set: { target: s2, text: '② 一共多少元：36 × 8 = 288（元）' }
+    try:
+      task: 一共多少元？
+      choose:
+        answer: 288
+        min: 100
+        max: 400
+  - title: 合成一个算式
+    say: 把两步合成一个算式。
+    do:
+      - show: all
+
+keyPoints:
+  - 解决问题时先想清楚要先求什么、再求什么
+  - 可以分步列式，也可以列综合算式，需要先算的部分加括号

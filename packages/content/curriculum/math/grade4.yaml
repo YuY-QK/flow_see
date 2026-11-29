@@ -35,7 +35,7 @@ units:
     term: 1
     domain: number
     lessons:
-      - { id: add-laws, title: 加法交换律、结合律 }
+      - add-laws
       - mult-laws
       - { id: distributive-law, title: 乘法分配律 }
       - simplify-calc
@@ -76,14 +76,14 @@ units:
     term: 1
     domain: number
     lessons:
-      - { id: sub-div-properties, title: 减法、除法的运算性质 }
+      - sub-div-properties
   # ───── 下册 ─────
   - id: letters
     title: 用字母表示数
     term: 2
     domain: number
     lessons:
-      - { id: letters-for-numbers, title: 用字母表示数与数量关系 }
+      - letters-for-numbers
   - id: fraction-meaning
     title: 分数的意义
     term: 2
@@ -110,13 +110,13 @@ units:
     term: 2
     domain: number
     lessons:
-      - { id: meeting-problem, title: 相遇问题 }
+      - meeting-problem
   - id: mixed-apply
     title: 三步混合运算解决问题
     term: 2
     domain: number
     lessons:
-      - { id: mixed-apply, title: 三步混合运算与实际应用 }
+      - mixed-apply
   - id: triangles
     title: 三角形
     term: 2

@@ -1,16 +1,12 @@
-# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
-# 倍的认识与应用：把一个数看作一份，另一个数有几个这样的一份就是几倍。
-# 样板知识点（status: draft，任务卡 B21）
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
 id: times-concept
 title: 倍的认识与应用
 summary: 把一个数看作一份，另一个数有几个这样的一份就是几倍
-status: draft
+status: published
+reviewedAt: '2026-11-29'
 duration: 2分钟
 tags: [倍, 几倍, 求一个数的几倍, 线段图]
 cover: { step: 4, text: 3倍 }
-keyPoints:
-  - 求一个数是另一个数的几倍，就是看它里面有几个另一个数，用除法
-  - 求一个数的几倍是多少，用乘法
 related: [mult-meaning, divide-by-table]
 recommended: true
 
@@ -20,8 +16,10 @@ stage: { width: 800, height: 420 }
 params:
   u: 2
   k: 4
+
 derived:
   w: u * k
+
 explore:
   - { param: u, control: slider, label: 胡萝卜几根, min: 2, max: 5 }
   - { param: k, control: slider, label: 几倍, min: 2, max: 6 }
@@ -31,24 +29,26 @@ objects:
     type: counters
     count: '{u}'
     layout: row
-    size: 36
+    size: '{w > 20 ? 18 : w > 12 ? 24 : 32}'
     color: orange
-    at: [140, 60]
+    at: [142, 62]
   - id: radish
     type: counters
     count: '{w}'
     layout: row
-    size: 36
+    size: '{w > 20 ? 18 : w > 12 ? 24 : 32}'
     color: blue
-    at: [140, 140]
+    at: [142, 138]
   - id: rl1
     type: label
     text: 胡萝卜
-    at: [70, 78]
+    size: 22
+    at: [58, 78]
   - id: rl2
     type: label
     text: 白萝卜
-    at: [70, 158]
+    size: 22
+    at: [58, 154]
   - id: tape
     type: tape-diagram
     lens:
@@ -59,14 +59,15 @@ objects:
       - [blue]
     ticks: [1, '{k}']
     rowLabels: [胡萝卜, 白萝卜]
-    unit: 30
-    at: [140, 260]
+    unit: '{w > 18 ? 16 : w > 10 ? 22 : 32}'
+    at: [140, 235]
     hidden: true
   - id: eq
     type: text
     text: '{w} ÷ {u} = [{k}](blank)'
     size: 36
-    at: [580, 260]
+    at: [400, 372]
+    hidden: true
 
 steps:
   - title: 一份
@@ -105,6 +106,7 @@ steps:
   - title: 列算式
     say: 求几倍用除法：{w} ÷ {u} = {k}。
     do:
+      - show: eq
       - ask: true
       - set: { target: eq, text: '{w} ÷ {u} = {k}' }
     try:
@@ -113,3 +115,7 @@ steps:
         answer: '{k}'
         min: 2
         max: 9
+
+keyPoints:
+  - 求一个数是另一个数的几倍，就是看它里面有几个另一个数，用除法
+  - 求一个数的几倍是多少，用乘法
