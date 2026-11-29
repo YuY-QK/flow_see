@@ -12,6 +12,19 @@ related: [rotation-90, translation]
 template: scene
 stage: { width: 800, height: 420 }
 
+params:
+  s: 1
+  d: 90
+derived:
+  a0: (1 - s) * 180
+  a1: (1 - s) * 180 + s * d
+
+presets:
+  - { label: '顺时针 90°', params: { s: 1, d: 90 } }
+  - { label: '逆时针 90°', params: { s: -1, d: 90 } }
+  - { label: '顺时针 180°', params: { s: 1, d: 180 } }
+  - { label: '逆时针 180°', params: { s: -1, d: 180 } }
+
 objects:
   - id: clk
     type: clock
@@ -20,37 +33,37 @@ objects:
     at: [180, 210]
   - id: flag
     type: polygon
-    points: [[500, 280], [500, 120], [580, 150], [500, 180]]
+    points: [[500, 250], [500, 90], [580, 120], [500, 150]]
     color: red
   - id: o
     type: shape
     shape: circle
     radius: 6
     color: ink
-    at: [500, 280]
+    at: [500, 250]
   - id: oLabel
     type: label
     text: O
     size: 22
     color: ink
-    at: [480, 298]
+    at: [480, 268]
   - id: turn
     type: arc
     radius: 60
-    start: 0
-    end: 90
+    start: '{a0}'
+    end: '{a1}'
     width: 4
     color: accent
-    at: [500, 280]
+    at: [500, 250]
     hidden: true
   - id: turnBack
     type: arc
     radius: 75
-    start: 90
-    end: 0
+    start: '{a1}'
+    end: '{a0}'
     width: 4
     color: green
-    at: [500, 280]
+    at: [500, 250]
     hidden: true
 
 steps:
@@ -63,24 +76,24 @@ steps:
     do:
       - highlight: clk
   - title: 转小旗
-    say: 小旗绕 O 点顺时针旋转 90°。
+    say: '小旗绕 O 点{sel(s > 0, "顺", "逆")}时针旋转 {d}°。'
     do:
       - show: turn
-      - rotate: { target: flag, by: 90, around: [500, 280], duration: 1.2s }
+      - rotate: { target: flag, by: '{s * d}', around: [500, 250], duration: 1.2s }
   - title: 方向
     say: 和钟表指针转动方向相同的叫顺时针，相反的叫逆时针。
     do:
       - ask: true
       - hide: turn
       - show: { target: turnBack, together: true }
-      - rotate: { target: flag, by: -90, around: [500, 280], duration: 1.2s }
+      - rotate: { target: flag, by: '{-s * d}', around: [500, 250], duration: 1.2s }
     try:
       task: 小旗转回来，是顺时针还是逆时针？
       choose:
-        answer: 逆时针
+        answer: '{sel(s > 0, "逆时针", "顺时针")}'
         options: [顺时针, 逆时针]
       hints:
-        - 看钟表指针转的方向是顺时针，反过来呢？
+        - 转回来和刚才转的方向相反。
 
 keyPoints:
   - 旋转要说清旋转中心、旋转方向和旋转角度
