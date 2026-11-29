@@ -61,7 +61,7 @@ objects:
 
 steps:
   - title: 三种写法
-    say: 涂了 {k} 格：小数是 {dec}，分数是 {num}/{den}，百分数是 {k}%。
+    say: 涂 {k} 格：{dec}，{num}/{den}，{k}%。
     do:
       - highlight: g
       - highlight: { target: three, together: true }
@@ -83,7 +83,7 @@ steps:
       hints:
         - 小数点向右移动两位，再添上 %。
   - title: 分数化百分数
-    say: 分数化成百分数，先化成小数，再化成百分数：{num}/{den} = {dec} = {k}%。
+    say: 分数先化小数再化百分数：{num}/{den} = {k}%。
     do:
       - highlight: three
 

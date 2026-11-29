@@ -37,7 +37,7 @@ steps:
     do:
       - set: { target: co, sweep: 1, duration: 3s }
   - title: 圆柱的特征
-    say: 圆柱上下两个底面是相同的圆，两个底面之间的距离是高，有无数条。
+    say: 圆柱两个底面相同，高有无数条。
     do:
       - highlight: cy.face.top
       - highlight: { target: cy.face.bottom, together: true }

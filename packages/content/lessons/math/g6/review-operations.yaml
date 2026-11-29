@@ -7,7 +7,7 @@ reviewedAt: '2026-11-29'
 duration: 1.5分钟
 tags: [总复习, 四则运算, 运算关系, 计数单位]
 cover: { text: '+−×÷' }
-related: [column-add-100, decimal-add-sub, fraction-add-sub-same, think-add-for-sub]
+related: [add-laws, decimal-add-sub, fraction-add-sub-diff, think-add-for-sub]
 
 template: scene
 stage: { width: 800, height: 450 }

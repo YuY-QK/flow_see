@@ -7,7 +7,7 @@ reviewedAt: '2026-11-29'
 duration: 1.5分钟
 tags: [总复习, 比, 分数, 除法, 百分数, 正比例, 反比例]
 cover: { text: '3:4=3/4' }
-related: [fraction-and-division, percent-meaning, fraction-intro, fraction-compare]
+related: [ratio-meaning, proportion-meaning, direct-proportion, percent-convert]
 
 template: scene
 stage: { width: 800, height: 450 }

@@ -70,7 +70,7 @@ steps:
     do:
       - highlight: feb
   - title: 怎么判断
-    say: 年份是 4 的倍数一般是闰年；整百的年份要是 400 的倍数才是闰年。
+    say: 4 的倍数一般是闰年；整百年要是 400 的倍数。
     do:
       - highlight: ans
   - title: 判断一下

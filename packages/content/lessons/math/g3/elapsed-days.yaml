@@ -40,7 +40,7 @@ steps:
       - highlight: may.day.28
       - highlight: jun.day.3
   - title: 5 月的几天
-    say: 5 月是大月，有 31 天，5 月里有 28、29、30、31 日，4 天。
+    say: 5 月有 31 天，28 日到 31 日是 4 天。
     do:
       - highlight: may
   - title: 6 月的几天

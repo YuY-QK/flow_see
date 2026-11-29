@@ -69,7 +69,7 @@ steps:
         answer: '0.{k}'
         options: ['0.{k}', '{k}.0', '0.0{k}']
   - title: 尺子上的小数
-    say: 1 米分成 10 份，1 份是 1 分米，也就是 0.1 米。
+    say: 1 米分成 10 份，1 份是 0.1 米。
     do:
       - highlight: r
 

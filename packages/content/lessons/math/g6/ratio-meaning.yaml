@@ -90,7 +90,7 @@ steps:
     do:
       - highlight: r
   - title: 和除法、分数的关系
-    say: 比的前项像被除数、分子，后项像除数、分母；所以后项不能是 0。
+    say: 比的后项像除数、分母，所以不能是 0。
     do:
       - highlight: tbl
 

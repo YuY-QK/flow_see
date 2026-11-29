@@ -84,7 +84,7 @@ steps:
       hints:
         - '{n} 份一共 {r} 页，用 {r} ÷ {n}。'
   - title: 再求全书
-    say: 全书 {d} 份，{onePart} × {d} = {w} 页；合起来就是 {r} ÷ {n}/{d}。
+    say: '全书 {onePart} × {d} = {w} 页，就是 {r} ÷ {n}/{d}。'
     do:
       - show: eq
       - ask: true

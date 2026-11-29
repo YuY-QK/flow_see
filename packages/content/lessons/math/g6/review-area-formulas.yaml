@@ -7,7 +7,7 @@ reviewedAt: '2026-11-29'
 duration: 2分钟
 tags: [总复习, 面积公式, 转化, 推导]
 cover: { text: 转化 }
-related: [rect-area, circle-area, ring-area, area-units]
+related: [parallelogram-area, triangle-area, trapezoid-area, circle-area]
 recommended: true
 
 template: scene

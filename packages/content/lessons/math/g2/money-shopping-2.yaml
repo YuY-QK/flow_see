@@ -69,7 +69,7 @@ steps:
       - highlight: t1
       - highlight: { target: t2, together: true }
   - title: 估一估
-    say: "看成整十数估一估：大约 {round(p1 / 10) * 10 + round(p2 / 10) * 10} 元，{sel(round(p1 / 10) * 10 + round(p2 / 10) * 10 < 100, '不到 100，够了。', '接近 100，算算够不够。')}"
+    say: "估一估：大约 {round(p1 / 10) * 10 + round(p2 / 10) * 10} 元，{sel(round(p1 / 10) * 10 + round(p2 / 10) * 10 < 100, '不到 100，够了。', '接近 100，再算算。')}"
     do:
       - show: est
   - title: 算总价

@@ -63,7 +63,7 @@ steps:
       - show: m2
       - show: m3
   - title: 圆周率
-    say: 不管圆多大，周长除以直径都约是 3.14，这个数叫圆周率 π。
+    say: 周长除以直径约是 3.14，叫圆周率 π。
     do:
       - show: ratio
       - ask: true

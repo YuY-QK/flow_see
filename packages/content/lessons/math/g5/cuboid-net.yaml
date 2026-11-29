@@ -52,7 +52,7 @@ steps:
     do:
       - set: { target: cube, unfold: 0, duration: 2s }
   - title: 能折成吗
-    say: 这个“田”字形的能折成正方体吗？有 4 个面挤在一起，折不成。
+    say: “田”字形有 4 个面挤在一起，折不成。
     do:
       - show: bad1
       - show: { target: bad2, together: true }

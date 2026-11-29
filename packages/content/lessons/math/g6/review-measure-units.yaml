@@ -7,7 +7,7 @@ reviewedAt: '2026-11-29'
 duration: 1.5分钟
 tags: [总复习, 单位换算, 进率]
 cover: { text: '10 100 1000' }
-related: [area-unit-convert, area-units]
+related: [length-units, gram-kilogram, area-unit-convert, hour-minute-second]
 
 template: scene
 stage: { width: 800, height: 450 }

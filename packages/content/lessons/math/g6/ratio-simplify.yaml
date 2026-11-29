@@ -71,7 +71,7 @@ objects:
 
 steps:
   - title: 两份果汁
-    say: '调两份一样的果汁，是 {2 * a} : {2 * b}，味道和 {a} : {b} 一样。'
+    say: '{2 * a} : {2 * b} 和 {a} : {b} 味道一样。'
     do:
       - highlight: g1
       - highlight: { target: g2, together: true }

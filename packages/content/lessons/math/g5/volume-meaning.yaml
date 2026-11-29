@@ -37,7 +37,7 @@ steps:
       - highlight: cube1
       - highlight: { target: l1, together: true }
   - title: 1 立方分米
-    say: 棱长 1 分米的正方体里，能摆 10 × 10 × 10 个 1 立方厘米。
+    say: 1 立方分米里能摆 1000 个 1 立方厘米。
     do:
       - hide: [cube1, l1]
       - show: big

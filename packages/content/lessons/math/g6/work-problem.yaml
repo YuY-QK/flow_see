@@ -64,7 +64,7 @@ objects:
 
 steps:
   - title: 读题
-    say: 一条路，甲队单独修 {p} 天修完，乙队单独修 {q} 天修完，两队合修几天修完？
+    say: 甲队 {p} 天修完，乙队 {q} 天，合修几天？
     do:
       - highlight: road
   - title: 看作单位“1”

@@ -64,7 +64,7 @@ steps:
           axis: [[360, 40], [360, 400]]
           duration: 1.2s
   - title: 对应点
-    say: 点 A 离对称轴 4 格，它的对应点在右边，也离对称轴 4 格。
+    say: 点 A 离对称轴 4 格，对应点也离 4 格。
     do:
       - highlight: A
       - ask: true

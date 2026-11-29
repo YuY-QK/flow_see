@@ -55,7 +55,7 @@ steps:
     do:
       - set: { target: seeds, filled: '{n}', duration: 2s }
   - title: 发芽率
-    say: 发芽率 = 发芽的粒数 ÷ 种子总数 × 100% = {n}%。
+    say: 发芽率 = 发芽粒数 ÷ 总数 × 100% = {n}%。
     do:
       - ask: true
       - set: { target: rate, text: '发芽率 = {n} ÷ 100 × 100% = {n}%' }
@@ -73,7 +73,7 @@ steps:
       - show: [tp, q]
       - highlight: tp
   - title: 求百分之几是多少
-    say: 求 40 的 95% 是多少，用乘法：40 × 95% = 38。
+    say: 求 40 的 95%，用乘法：40 × 95% = 38。
     do:
       - ask: true
       - set: { target: q, text: '40 × 95% = 38（人）' }

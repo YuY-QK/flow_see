@@ -85,7 +85,7 @@ steps:
     do:
       - highlight: r.object
   - title: 求实际距离
-    say: '1 厘米表示 50 千米，{cm} 厘米就是 {cm} × 50 = {cm * 50} 千米。'
+    say: '1 厘米表示 50 千米，{cm} 厘米是 {cm * 50} 千米。'
     do:
       - highlight: eq
       - ask: true
@@ -99,7 +99,7 @@ steps:
       hints:
         - '1 厘米表示 50 千米，用 {cm} × 50。'
   - title: 放大
-    say: '比例尺也可以把小图形放大：按 2 : 1 放大，每条边都变成原来的 2 倍。'
+    say: '按 2 : 1 放大，每条边都变成原来的 2 倍。'
     do:
       - show: big2
       - highlight: [big, big2]

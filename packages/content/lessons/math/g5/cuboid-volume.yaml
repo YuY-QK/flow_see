@@ -37,7 +37,7 @@ objects:
 
 steps:
   - title: 摆一层
-    say: 用 1 立方厘米的小正方体摆，一层摆 {a} × {b} = {a * b} 个。
+    say: 用 1 立方厘米的小正方体，一层摆 {a * b} 个。
     do:
       - set: { target: st, count: '{a * b}', duration: 2s }
   - title: 摆几层
@@ -45,7 +45,7 @@ steps:
     do:
       - set: { target: st, count: '{v}', duration: 2s }
   - title: 一共几个
-    say: 一共 {a} × {b} × {h} = {v} 个，体积是 {v} 立方厘米。
+    say: 一共 {v} 个，体积是 {v} 立方厘米。
     do:
       - ask: true
       - set: { target: eq, text: '{a} × {b} × {h} = {v}（cm[3](sup)）' }

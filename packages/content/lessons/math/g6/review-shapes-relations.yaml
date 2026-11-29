@@ -7,7 +7,7 @@ reviewedAt: '2026-11-29'
 duration: 1.5分钟
 tags: [总复习, 四边形, 图形关系, 分类]
 cover: { text: 四边形家族 }
-related: [rect-area, classify-single, classify-multi]
+related: [rect-square-features, parallelogram-trapezoid, parallelogram-height, triangle-classify]
 
 template: scene
 stage: { width: 800, height: 450 }

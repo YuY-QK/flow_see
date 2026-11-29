@@ -7,7 +7,7 @@ reviewedAt: '2026-11-29'
 duration: 2分钟
 tags: [总复习, 解决问题, 线段图, 单位1]
 cover: { text: 线段图 }
-related: [div-word, division-two-meanings, fraction-unit-one, mult-meaning]
+related: [times-concept, fraction-word-mult, meeting-problem, work-problem]
 
 template: scene
 stage: { width: 800, height: 450 }

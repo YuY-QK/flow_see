@@ -47,7 +47,7 @@ steps:
     do:
       - set: { target: ang, size: 90, duration: 1s, ease: linear }
   - title: 钝角和平角
-    say: 大于 90 度小于 180 度是钝角；180 度成直线，是平角。
+    say: 比直角大、比平角小是钝角；成直线是平角。
     do:
       - set: { target: ang, size: 135, duration: 1s, ease: linear }
       - set: { target: ang, size: 180, duration: 1s, ease: linear }

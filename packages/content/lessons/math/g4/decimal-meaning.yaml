@@ -53,17 +53,17 @@ objects:
 
 steps:
   - title: 十分之一
-    say: 1 米平均分成 10 份，1 份是 1/10 米，写成 0.1 米。
+    say: 1 米分成 10 份，每份 1/10 米，即 0.1 米。
     do:
       - highlight: r
       - highlight: t1
   - title: 百分之一
-    say: 再把 1 分米平均分成 10 份，1 份是 1/100 米，写成 0.01 米。
+    say: 1 分米再分成 10 份，1 份是 0.01 米。
     do:
       - set: { target: r, zoomScale: 8, duration: 1.5s }
       - show: t2
   - title: 百格图
-    say: 一个正方形平均分成 100 份，涂 35 份，是 35/100，写成 0.35。
+    say: 100 格涂 35 格，是 35/100，写成 0.35。
     do:
       - set: { target: g, filled: 35, duration: 2s }
       - ask: true
@@ -73,7 +73,7 @@ steps:
         answer: 0.35
         options: [0.35, 3.5, 0.035]
   - title: 数位
-    say: 小数点右边依次是十分位、百分位、千分位，计数单位是 0.1、0.01、0.001。
+    say: 小数点右边是十分位、百分位、千分位。
     do:
       - show: pv
       - highlight: pv

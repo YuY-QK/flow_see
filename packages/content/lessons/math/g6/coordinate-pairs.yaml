@@ -83,7 +83,7 @@ steps:
         - '先写第 {c} 列，再写第 {r} 行。'
   - when: '{c != r}'
     title: 找一找
-    say: '在图上点出 ({r}, {c})，它和 ({c}, {r}) 不是同一个位置。'
+    say: '点出 ({r}, {c})，它和 ({c}, {r}) 不是一个位置。'
     do:
       - ask: true
       - highlight: 'grid.pt.{r}.{c}'

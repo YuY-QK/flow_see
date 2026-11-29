@@ -7,7 +7,7 @@ reviewedAt: '2026-11-29'
 duration: 1.5分钟
 tags: [总复习, 体积公式, 底面积乘高]
 cover: { text: 'V=Sh' }
-related: [rect-area, circle-area, area-unit-convert]
+related: [volume-meaning, cuboid-volume, cylinder-volume, cone-volume]
 
 template: scene
 stage: { width: 800, height: 450 }

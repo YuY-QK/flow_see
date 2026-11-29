@@ -7,7 +7,7 @@ reviewedAt: '2026-11-29'
 duration: 2分钟
 tags: [总复习, 数的认识, 数轴, 整数, 分数, 小数, 负数]
 cover: { text: 数轴 }
-related: [negative-numberline, fraction-intro, decimal-mixed, percent-meaning]
+related: [negative-numberline, decimal-meaning, fraction-intro, percent-meaning]
 
 template: scene
 stage: { width: 800, height: 450 }
