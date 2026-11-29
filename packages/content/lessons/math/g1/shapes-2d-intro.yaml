@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: shapes-2d-intro
+title: 长方形、正方形、三角形、圆
+summary: 立体图形的面印下来，就是平面图形
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [平面图形, 长方形, 正方形, 三角形, 圆]
+cover: { step: 3, text: ▭○△ }
+related: [solids-intro, shapes-compose]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+objects:
+  - { id: s1, type: solid, kind: cuboid, a: 3, b: 2, h: 1.5, unit: 30, at: [110, 190] }
+  - { id: s2, type: solid, kind: cube, a: 1.8, unit: 30, at: [290, 190] }
+  - { id: s3, type: solid, kind: cylinder, r: 0.9, h: 2, unit: 30, at: [460, 190] }
+  - { id: s4, type: image, asset: tri-block, width: 110, height: 90, at: [640, 190] }
+
+  - { id: f1, type: shape, shape: rect, width: 120, height: 60, color: blue, at: [110, 320], hidden: true }
+  - { id: f2, type: shape, shape: rect, width: 72, height: 72, color: orange, at: [290, 320], hidden: true }
+  - { id: f3, type: shape, shape: circle, radius: 36, color: green, at: [460, 320], hidden: true }
+  - { id: f4, type: shape, shape: triangle, width: 80, height: 70, color: purple, at: [640, 320], hidden: true }
+
+  - { id: n1, type: label, text: 长方形, at: [110, 395], hidden: true }
+  - { id: n2, type: label, text: 正方形, at: [290, 395], hidden: true }
+  - { id: n3, type: label, text: 圆, at: [460, 395], hidden: true }
+  - { id: n4, type: label, text: 三角形, at: [640, 395], hidden: true }
+
+steps:
+  - title: 印一印
+    say: 把积木的一个面印在纸上。
+    do:
+      - highlight: s1.face.front
+  - title: 长方形和正方形
+    say: 长方体印出长方形，正方体印出正方形。
+    do:
+      - show: f1
+      - show: { target: n1, together: true }
+      - show: f2
+      - show: { target: n2, together: true }
+  - title: 圆和三角形
+    say: 圆柱印出圆，这块积木印出三角形。
+    do:
+      - show: f3
+      - show: { target: n3, together: true }
+      - show: f4
+      - show: { target: n4, together: true }
+  - title: 找一找
+    say: 四条边一样长的是正方形。
+    do:
+      - ask: true
+      - highlight: f2
+    try:
+      task: 点出正方形。
+      tap:
+        answer: f2
+        among: [f1, f2, f3, f4]
+      hints:
+        - 四条边一样长的。
+
+keyPoints:
+  - 立体图形的面印下来就是平面图形
+  - 长方形、正方形、三角形、圆是常见的平面图形

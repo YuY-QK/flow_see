@@ -50,7 +50,7 @@ units:
     term: 1
     domain: geometry
     lessons:
-      - { id: solids-intro, title: 认识立体图形 }
+      - solids-intro
   - id: classify-1
     title: 分类与整理
     term: 1
@@ -97,7 +97,7 @@ units:
     term: 2
     domain: geometry
     lessons:
-      - { id: shapes-2d-intro, title: 长方形、正方形、三角形、圆 }
+      - shapes-2d-intro
       - { id: shapes-compose, title: 图形的拼组 }
   - id: classify-2
     title: 分类与整理

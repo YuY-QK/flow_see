@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: solids-intro
+title: 认识立体图形
+summary: 长方体、正方体、圆柱、球
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [立体图形, 长方体, 正方体, 圆柱, 球]
+cover: { step: 2, text: ■● }
+related: [shapes-2d-intro]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+objects:
+  - { id: o1, type: image, asset: gift-box, width: 110, height: 110, at: [120, 120] }
+  - { id: o2, type: image, asset: cube-toy, width: 110, height: 110, at: [300, 120] }
+  - { id: o3, type: image, asset: can, width: 110, height: 110, at: [480, 120] }
+  - { id: o4, type: image, asset: ball, width: 110, height: 110, at: [660, 120] }
+
+  - { id: s1, type: solid, kind: cuboid, a: 3, b: 2, h: 2, unit: 30, at: [120, 320], hidden: true }
+  - { id: s2, type: solid, kind: cube, a: 2, unit: 30, at: [300, 320], hidden: true }
+  - { id: s3, type: solid, kind: cylinder, r: 1, h: 2.4, unit: 30, at: [480, 320], hidden: true }
+  - { id: s4, type: solid, kind: sphere, r: 1.1, unit: 30, at: [660, 320], hidden: true }
+
+  - { id: n1, type: label, text: 长方体, at: [120, 390], hidden: true }
+  - { id: n2, type: label, text: 正方体, at: [300, 390], hidden: true }
+  - { id: n3, type: label, text: 圆柱, at: [480, 390], hidden: true }
+  - { id: n4, type: label, text: 球, at: [660, 390], hidden: true }
+
+steps:
+  - title: 生活中的物体
+    say: 礼盒、魔方、罐子、皮球，形状不一样。
+    do:
+      - highlight: o1
+      - highlight: o2
+      - highlight: o3
+      - highlight: o4
+  - title: 变成图形
+    say: 画成图形，就是长方体、正方体、圆柱、球。
+    do:
+      - show: s1
+      - show: { target: s2, together: true }
+      - show: { target: s3, together: true }
+      - show: { target: s4, together: true }
+      - show: n1
+      - show: { target: n2, together: true }
+      - show: { target: n3, together: true }
+      - show: { target: n4, together: true }
+  - title: 推一推
+    say: 球往哪儿都能滚，圆柱能滚也能立住。
+    do:
+      - move: { target: s4, by: [50, 0] }
+      - move: { target: s4, by: [-50, 0] }
+      - move: { target: s3, by: [30, 0] }
+      - move: { target: s3, by: [-30, 0] }
+  - title: 放得稳
+    say: 长方体和正方体放得很稳。
+    do:
+      - highlight: s1
+      - highlight: { target: s2, together: true }
+  - title: 找一找
+    say: 哪个是圆柱？
+    do:
+      - ask: true
+      - highlight: s3
+    try:
+      task: 点出圆柱。
+      tap:
+        answer: s3
+        among: [s1, s2, s3, s4]
+      hints:
+        - 上下有两个平平的圆，侧面是弯的。
+
+keyPoints:
+  - 长方体、正方体有平平的面，放得稳
+  - 圆柱上下是圆，能滚也能立住
+  - 球往哪个方向都能滚
