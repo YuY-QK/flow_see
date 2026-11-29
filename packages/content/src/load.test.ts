@@ -371,6 +371,11 @@ describe('目录索引与搜索', () => {
     const r = root();
     // 去掉认识钟表的文件：目录里列了、文件不存在 → 即将上线
     rmSync(join(r, 'lessons/math/g1/clock-basics.yaml'));
+    const g1Path = join(r, 'curriculum/math/grade1.yaml');
+    writeFileSync(
+      g1Path,
+      readFileSync(g1Path, 'utf8').replace('- clock-basics', '- { id: clock-basics, title: 认识钟表 }'),
+    );
     const { bundle } = loadContent(r);
     const index = buildIndex(bundle!, false);
     const g1 = index.catalog.find((c) => c.grade === 1 && c.subject === 'math')!;

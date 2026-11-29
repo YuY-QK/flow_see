@@ -223,6 +223,13 @@ describe('X5 钟表扩展', () => {
       expect(minuteHandle.valueAt([300, 200])).toBe(195);
       // 指针放置在 6 点钟方向 => 3:30 (210 min)
       expect(minuteHandle.valueAt([200, 300])).toBe(210);
+
+      // 8:55 顺时针拖过 12 点到 9:05（545 分钟）
+      const h855 = clockPart.handles!({ at: [200, 200], radius: 100, time: '8:55' })[0];
+      expect(h855.valueAt([250, 200 - 50 * Math.sqrt(3)])).toBeCloseTo(545, 5);
+      // 9:05 逆时针拖回 12 点前到 8:55（535 分钟）
+      const h905 = clockPart.handles!({ at: [200, 200], radius: 100, time: '9:05' })[0];
+      expect(h905.valueAt([150, 200 - 50 * Math.sqrt(3)])).toBeCloseTo(535, 5);
     });
 
     it('时针把手（prop time）：拖时针按 1 分钟 = 0.5° 换算', () => {

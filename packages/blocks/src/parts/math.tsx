@@ -550,9 +550,12 @@ export const clockPart: PartDef = {
           if (dx === 0 && dy === 0) return minutes;
           let deg = (Math.atan2(dx, -dy) * 180) / Math.PI;
           if (deg < 0) deg += 360;
-          const minuteOffset = deg / 6;
-          const currentHour = Math.floor(minutes / 60);
-          return currentHour * 60 + minuteOffset;
+          // 按相对当前分针位置的最短角位移累加，使拖过 12 点刻度时能跨小时进位/退位
+          const prevOffset = ((minutes % 60) + 60) % 60;
+          let delta = deg / 6 - prevOffset;
+          if (delta > 30) delta -= 60;
+          if (delta < -30) delta += 60;
+          return Math.max(0, Math.min(720, minutes + delta));
         },
       });
     }
