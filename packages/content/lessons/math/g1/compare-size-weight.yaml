@@ -40,6 +40,8 @@ objects:
     kind: beam
     left: 5
     right: 5
+    leftItems: [apple, apple]
+    rightItems: [pear]
     width: 360
     at: [400, 360]
     hidden: true
@@ -82,6 +84,7 @@ steps:
     do:
       - hide: sw
       - show: scale
+      - set: { target: scale, left: 6, right: 3, duration: 1s }
 
 keyPoints:
   - 比大小可以叠在一起比

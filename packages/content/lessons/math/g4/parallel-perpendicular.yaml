@@ -33,10 +33,10 @@ objects:
     type: angle
     from: 0
     size: 60
-    length: 160
+    length: 110
     arc: true
     label: true
-    at: [360, 360]
+    at: [400, 140]
     hidden: true
   - id: pt
     type: shape
@@ -51,6 +51,7 @@ objects:
     to: [560, 140]
     dashed: true
     color: green
+    width: 4
     hidden: true
   - id: slant
     type: line
@@ -58,6 +59,7 @@ objects:
     to: [440, 140]
     dashed: true
     color: dim
+    width: 4
     hidden: true
 
 steps:

@@ -36,7 +36,7 @@ objects:
     step: '{1 / d}'
     labels: fraction
     length: 600
-    marks: ['{n / d}']
+    marks: ['{(d - 1) / d}']
     at: [100, 325]
   - id: e1
     type: text
@@ -56,11 +56,13 @@ steps:
     do:
       - set: { target: c, take: '{d}', duration: 0.5s }
       - set: { target: e1, text: '[{d}/{d}](frac) = 1', together: true }
+      - set: { target: line, marks: [1], together: true }
   - title: 假分数
     say: '一共涂 {n} 份，是 {n}/{d}，分子比分母大，叫假分数。'
     do:
       - set: { target: c, take: '{n}', duration: 1s }
       - set: { target: e1, text: '[{n}/{d}](frac)', together: true }
+      - set: { target: line, marks: ['{n / d}'], together: true }
       - highlight: line
   - title: 写成带分数
     say: '涂满 1 个圆，还多 {n - d} 份，写成 1 又 {n - d}/{d}。'

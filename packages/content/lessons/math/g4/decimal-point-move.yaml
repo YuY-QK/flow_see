@@ -54,10 +54,12 @@ steps:
     say: 再乘 10，又移一位，一共扩大到 100 倍。
     do:
       - set: { target: pv, value: '{n * 100}', places: 2, decimals: 3, duration: 1.5s }
+      - set: { target: res, text: '{n} × 100 = {n * 100}', together: true }
   - title: 反过来
     say: 除以 10、100，小数点就向左移动一位、两位。
     do:
       - set: { target: pv, value: '{n}', places: 2, decimals: 3, duration: 1.5s }
+      - set: { target: res, text: '{n * 100} ÷ 100 = {n}', together: true }
 
 keyPoints:
   - 小数点向右移动一位、两位、三位，小数就扩大到原数的 10 倍、100 倍、1000 倍

@@ -86,7 +86,7 @@ steps:
       hints:
         - 前项是果汁 {a} 杯，后项是水 {b} 杯。
   - title: 比值
-    say: '前项除以后项的商叫比值，{a} : {b} 的比值是 {mixed(sa, sb)}。'
+    say: '前项除以后项的商叫比值，{a} : {b} 的比值是 {sa}/{sb}。'
     do:
       - highlight: r
   - title: 和除法、分数的关系

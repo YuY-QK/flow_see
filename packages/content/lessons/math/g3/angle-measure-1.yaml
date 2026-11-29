@@ -32,7 +32,7 @@ objects:
     size: '{g}'
     length: 200
     arc: true
-    at: [150, 330]
+    at: [230, 330]
   - repeat: '{g / 30}'
     id: 'unit{i}'
     type: angle
@@ -41,12 +41,12 @@ objects:
     length: 120
     color: orange
     arcColor: orange
-    at: [150, 330]
+    at: [230, 330]
     hidden: true
   - id: prot
     type: protractor
-    radius: 185
-    at: [575, 330]
+    radius: 170
+    at: [610, 330]
     hidden: true
   - id: eq
     type: text
@@ -73,7 +73,8 @@ steps:
     say: '这个角是 {g} 度。'
     do:
       - ask: true
-      - set: { target: eq, text: '这个角是 {g}°' }
+      - set: { target: prot, at: [230, 330], duration: 1s }
+      - set: { target: eq, text: '这个角是 {g}°', together: true }
     try:
       task: 这个角是多少度？
       choose:

@@ -53,6 +53,12 @@ objects:
     size: 28
     at: [560, 240]
     hidden: true
+  - id: sq
+    type: text
+    text: '正方形：{l} × 4 = {l * 4}'
+    size: 28
+    at: [560, 175]
+    hidden: true
 
 steps:
   - title: 四条边
@@ -89,7 +95,9 @@ steps:
   - title: 正方形
     say: 正方形四条边一样长，周长 = 边长 × 4。
     do:
+      - hide: [ways, w2, w3, unroll]
       - set: { target: rect, points: [[70, 75], ['{70 + l * 30}', 75], ['{70 + l * 30}', '{75 + l * 30}'], [70, '{75 + l * 30}']], sideLabels: ['{l} 厘米', '{l} 厘米', '', ''] }
+      - show: sq
 
 keyPoints:
   - 长方形的周长 = (长 + 宽) × 2
