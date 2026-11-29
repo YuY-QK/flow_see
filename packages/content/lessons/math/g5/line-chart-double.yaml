@@ -12,15 +12,25 @@ related: [line-chart-single, bar-chart]
 template: scene
 stage: { width: 800, height: 450 }
 
-params: {}
+params:
+  a5: 120
+  b5: 100
+derived:
+  diff: a5 - b5
+
+presets:
+  - { label: '5 月 120 和 100', params: { a5: 120, b5: 100 } }
+  - { label: '5 月 130 和 95', params: { a5: 130, b5: 95 } }
+  - { label: '5 月 115 和 105', params: { a5: 115, b5: 105 } }
+  - { label: '5 月 125 和 100', params: { a5: 125, b5: 100 } }
 
 objects:
   - id: ch
     type: chart
     kind: line2
     categories: [1月, 2月, 3月, 4月, 5月, 6月]
-    values: [20, 35, 50, 80, 120, 160]
-    values2: [60, 70, 85, 90, 100, 110]
+    values: [20, 35, 50, 80, '{a5}', 160]
+    values2: [60, 70, 85, 90, '{b5}', 110]
     names: [甲城, 乙城]
     unit: 20
     max: 180
@@ -37,7 +47,7 @@ objects:
     at: [655, 130]
   - id: q
     type: text
-    text: '[20](blank) 毫米'
+    text: '[{diff}](blank) 毫米'
     size: 28
     at: [655, 175]
 
@@ -55,14 +65,14 @@ steps:
     do:
       - highlight: [ch.pt.1.5, ch.pt.2.5]
   - title: 比一比
-    say: 5 月甲城 120、乙城 100，甲城多 20 毫米。
+    say: '5 月甲城 {a5}、乙城 {b5}，甲城多 {diff} 毫米。'
     do:
       - ask: true
-      - set: { target: q, text: 20 毫米 }
+      - set: { target: q, text: '{diff} 毫米' }
     try:
       task: 5 月甲城比乙城多多少毫米？
       choose:
-        answer: 20
+        answer: '{diff}'
         min: 5
         max: 60
       hints:
