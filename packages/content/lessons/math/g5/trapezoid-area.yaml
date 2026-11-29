@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: trapezoid-area
+title: 梯形的面积
+summary: 两个完全一样的梯形拼成平行四边形，梯形面积 = (上底 + 下底) × 高 ÷ 2
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [梯形面积, 转化, 上底加下底]
+cover: { text: '(a+b)h÷2' }
+related: [triangle-area, parallelogram-area]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  a: 3
+  b: 6
+  h: 4
+
+explore:
+  - { param: a, control: slider, label: 上底, min: 2, max: 5 }
+  - { param: b, control: slider, label: 下底, min: 'a + 1', max: 8 }
+  - { param: h, control: slider, label: 高, min: 2, max: 5 }
+
+presets:
+  - { label: 上3 下6 高4, params: { a: 3, b: 6, h: 4 } }
+  - { label: 上2 下3 高2, params: { a: 2, b: 3, h: 2 } }
+  - { label: 上5 下8 高5, params: { a: 5, b: 8, h: 5 } }
+
+objects:
+  - id: z1
+    type: polygon
+    points:
+      - [60, 310]
+      - ['{60 + b * 26}', 310]
+      - ['{86 + a * 26}', '{310 - h * 26}']
+      - [86, '{310 - h * 26}']
+    color: blue
+    heights:
+      - { from: 4, to: 1 }
+  - id: z2
+    type: polygon
+    points:
+      - [60, 310]
+      - ['{60 + b * 26}', 310]
+      - ['{86 + a * 26}', '{310 - h * 26}']
+      - [86, '{310 - h * 26}']
+    color: orange
+    opacity: 0.8
+  - id: labels
+    type: text
+    text: '上底 {a}　下底 {b}　高 {h}'
+    size: 24
+    at: ['{60 + (a + b) * 13}', 350]
+  - id: eqLabel
+    type: text
+    text: 面积 = (上底 + 下底) × 高 ÷ 2
+    size: 24
+    at: [615, 120]
+    hidden: true
+  - id: eq
+    type: text
+    text: '({a} + {b}) × {h} ÷ 2 = [{(a + b) * h / 2}](blank)'
+    size: 28
+    at: [615, 175]
+    hidden: true
+
+steps:
+  - title: 两个一样的梯形
+    say: '上底 {a}，下底 {b}，高 {h}。'
+    do:
+      - highlight: z1
+      - highlight: { target: z2, together: true }
+  - title: 转过来拼
+    say: 把一个梯形转半圈，和另一个拼在一起。
+    do:
+      - rotate:
+          target: z2
+          by: 180
+          around: ['{73 + (a + b) * 13}', '{310 - h * 13}']
+          duration: 1.5s
+  - title: 平行四边形
+    say: '拼成的平行四边形，底是上底加下底 {a + b}，高是 {h}。'
+    do:
+      - highlight: [z1, z2]
+  - title: 面积公式
+    say: 梯形面积是它的一半：(上底 + 下底) × 高 ÷ 2。
+    do:
+      - show: [eqLabel, eq]
+      - highlight: eq
+      - ask: true
+      - set: { target: eq, text: '({a} + {b}) × {h} ÷ 2 = {(a + b) * h / 2}', duration: 0.5s }
+    try:
+      task: 梯形的面积是多少？
+      choose: { answer: '{(a + b) * h / 2}', min: 5, max: 40 }
+      hints:
+        - '先把上底 {a} 和下底 {b} 加起来，乘高 {h} 再除以 2。'
+
+keyPoints:
+  - 梯形的面积 = (上底 + 下底) × 高 ÷ 2，用字母表示 S = (a + b)h ÷ 2
+  - 两个完全一样的梯形能拼成一个平行四边形

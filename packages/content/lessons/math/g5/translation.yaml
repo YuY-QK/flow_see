@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: translation
+title: 平移
+summary: 看一个点移动了几格，而不是数中间的空格
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [平移, 方格纸, 图形的运动]
+cover: { text: '→5格' }
+related: [axis-symmetry, rotation-intro]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  dx: 5
+
+explore:
+  - { param: dx, control: slider, label: 向右移几格, min: 3, max: 7 }
+
+presets:
+  - { label: 3 格, params: { dx: 3 } }
+  - { label: 5 格, params: { dx: 5 } }
+  - { label: 7 格, params: { dx: 7 } }
+
+objects:
+  - id: grid
+    type: coordinate-grid
+    cols: 14
+    rows: 9
+    cell: 40
+    origin: top-left
+    at: [80, 40]
+  - id: house
+    type: polygon
+    points: [[120, 200], [200, 200], [200, 280], [120, 280]]
+    color: blue
+  - id: roof
+    type: polygon
+    points: [[110, 200], [160, 150], [210, 200]]
+    color: red
+  - id: ghost
+    type: polygon
+    points:
+      - ['{120 + dx * 40}', 200]
+      - ['{200 + dx * 40}', 200]
+      - ['{200 + dx * 40}', 280]
+      - ['{120 + dx * 40}', 280]
+    dashed: true
+    fill: false
+    color: line
+    hidden: true
+  - id: P
+    type: shape
+    shape: circle
+    radius: 7
+    color: accent
+    at: [200, 200]
+
+steps:
+  - title: 平移
+    say: '把小房子向右平移 {dx} 格。'
+    do:
+      - highlight: house
+      - highlight: { target: roof, together: true }
+      - show: ghost
+  - title: 看一个点
+    say: 盯住右上角这个点，数它走了几格。
+    do:
+      - highlight: P
+  - title: 移过去
+    say: '每个点都向右移动 {dx} 格。'
+    do:
+      - ask: true
+      - move: { target: house, by: ['{dx * 40}', 0], duration: 1s }
+      - move: { target: roof, by: ['{dx * 40}', 0], together: true, duration: 1s }
+      - move: { target: P, by: ['{dx * 40}', 0], together: true, duration: 1s }
+    try:
+      task: 把墙平移到虚线的位置。
+      place:
+        target: house
+        to: ['{160 + dx * 40}', 240]
+        showGoal: true
+      hints:
+        - '看右上角的点，向右数 {dx} 格。'
+  - title: 不是数空格
+    say: '中间空了 {dx - 2} 格，可是图形移动了 {dx} 格。'
+    do:
+      - ask: true
+      - highlight: P
+    try:
+      task: 小房子向右平移了几格？
+      choose:
+        answer: '{dx}'
+        options: ['{dx - 2}', '{dx}', '{dx + 2}']
+        show: [P]
+      hints:
+        - 不要数中间空了几格，要数一个点移动了几格。
+
+keyPoints:
+  - 平移时，图形上每个点移动的方向和距离都相同
+  - 判断平移了几格，要看对应点移动了几格

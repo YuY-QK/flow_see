@@ -31,24 +31,24 @@ units:
     term: 1
     domain: geometry
     lessons:
-      - { id: axis-symmetry, title: 轴对称 }
-      - { id: translation, title: 平移 }
-      - { id: rotation-intro, title: 旋转的认识 }
+      - axis-symmetry
+      - translation
+      - rotation-intro
   - id: polygon-area
     title: 多边形的面积
     term: 1
     domain: geometry
     lessons:
-      - { id: parallelogram-area, title: 平行四边形的面积 }
-      - { id: triangle-area, title: 三角形的面积 }
-      - { id: trapezoid-area, title: 梯形的面积 }
-      - { id: composite-area, title: 组合图形的面积 }
+      - parallelogram-area
+      - triangle-area
+      - trapezoid-area
+      - composite-area
   - id: clock-direction
     title: 几点钟方向
     term: 1
     domain: geometry
     lessons:
-      - { id: clock-direction, title: 几点钟方向 }
+      - clock-direction
   - id: possibility
     title: 可能性
     term: 1
@@ -100,7 +100,7 @@ units:
     term: 2
     domain: geometry
     lessons:
-      - { id: rotation-90, title: 绕点旋转 90° }
+      - rotation-90
   - id: line-chart-2
     title: 折线统计图（二）
     term: 2

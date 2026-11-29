@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: rotation-90
+title: 绕点旋转 90°
+summary: 先转关键的一条边，再画其余部分
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [旋转, 旋转90度, 画旋转后的图形]
+cover: { text: '↻90°' }
+related: [rotation-intro, axis-symmetry]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: grid
+    type: coordinate-grid
+    cols: 14
+    rows: 9
+    cell: 40
+    origin: top-left
+    at: [80, 40]
+  - id: fig
+    type: polygon
+    points: [[320, 240], [440, 240], [440, 200], [320, 120]]
+    color: blue
+    vertexLabels: [O, '', '', '']
+  - id: r1
+    type: polygon
+    points: [[320, 240], [320, 360], [360, 360], [440, 240]]
+    dashed: true
+    fill: false
+    color: green
+    hidden: true
+  - id: r2
+    type: polygon
+    points: [[320, 240], [320, 120], [280, 120], [200, 240]]
+    dashed: true
+    fill: false
+    color: orange
+    hidden: true
+  - id: r3
+    type: polygon
+    points: [[320, 240], [200, 240], [200, 280], [320, 360]]
+    dashed: true
+    fill: false
+    color: purple
+    hidden: true
+
+steps:
+  - title: 绕 O 点转
+    say: 把图形绕 O 点顺时针旋转 90°。
+    do:
+      - highlight: fig
+      - highlight: fig.v1
+  - title: 先转一条边
+    say: 先看从 O 出发向右的这条边，顺时针转 90° 后朝下。
+    do:
+      - highlight: fig.e1
+  - title: 选一选
+    say: 转完的图形是哪一个？
+    do:
+      - show: [r1, r2, r3]
+      - ask: true
+      - rotate: { target: fig, by: 90, around: [320, 240], duration: 1.2s }
+    try:
+      task: 哪一个是顺时针旋转 90° 后的图形？
+      tap:
+        answer: r1
+        among: [r1, r2, r3]
+      hints:
+        - 向右的边转完应该朝下。
+  - title: 形状大小不变
+    say: 旋转后，图形的形状和大小都不变，只是位置变了。
+    do:
+      - hide: [r2, r3]
+      - highlight: [fig, r1]
+
+keyPoints:
+  - 旋转时，图形绕旋转中心转动，形状、大小不变
+  - 画旋转后的图形，先确定关键的边转到的位置，再画其他部分
