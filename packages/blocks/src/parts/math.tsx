@@ -882,8 +882,8 @@ export const fractionCirclePart: PartDef = {
         : Math.max(1, Math.round(subdivide));
     const lineRatio = Number.isInteger(subdivide) ? 1.0 : subdivide - Math.floor(subdivide);
     const effectiveParts = parts * targetDiv;
-    const totalParts = wholes * effectiveParts;
-    const take = takeOf(p, totalParts);
+    // take 按原来的份数计：每份再细分后，涂色面积不变（1/2 细分成 2/4 仍涂一半）
+    const take = takeOf(p, wholes * parts) * targetDiv;
     const fill = color(p.color, ctx.theme, 'orange');
 
     const gap = r * 0.3;
@@ -1034,8 +1034,8 @@ export const fractionBarPart: PartDef = {
         : Math.max(1, Math.round(subdivide));
     const lineRatio = Number.isInteger(subdivide) ? 1.0 : subdivide - Math.floor(subdivide);
     const effectiveParts = parts * targetDiv;
-    const totalParts = wholes * effectiveParts;
-    const take = takeOf(p, totalParts);
+    // take 按原来的份数计：每份再细分后，涂色面积不变（1/2 细分成 2/4 仍涂一半）
+    const take = takeOf(p, wholes * parts) * targetDiv;
     const cw = w / effectiveParts;
     const partW = w / parts;
     const fill = color(p.color, ctx.theme, 'orange');

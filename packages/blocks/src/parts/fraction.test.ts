@@ -340,4 +340,22 @@ describe('X6 分数条 / 分数圆扩展', () => {
       });
     });
   });
+
+  describe('3. 细分后涂色面积不变（take 按原份数计）', () => {
+    it('分数条：parts = 2、take = 1、subdivide = 2 → 涂 2 小格，共占一半', () => {
+      const els = renderBar({ at: [300, 100], width: 400, height: 60, parts: 2, take: 1, subdivide: 2 });
+      const filled = els.filter((el) => el.type === 'rect' && el.props.opacity === 1);
+      expect(filled).toHaveLength(2);
+      const w = filled.reduce((sum, el) => sum + Number(el.props.width), 0);
+      expect(w).toBeCloseTo(200);
+    });
+
+    it('分数圆：parts = 3、take = 1、subdivide = 2 → 涂 2 小份', () => {
+      const els = renderCircle({ at: [200, 200], radius: 80, parts: 3, take: 1, subdivide: 2 });
+      const filled = els.filter(
+        (el) => el.type === 'path' && typeof el.props.d === 'string' && el.props.opacity === 1,
+      );
+      expect(filled).toHaveLength(2);
+    });
+  });
 });
