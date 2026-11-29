@@ -660,6 +660,10 @@ export function chartLayout(p: Props): ChartLayout {
     );
     const maxTotalAngle = 360 * show;
 
+    const blankSet = new Set(
+      Array.isArray(p.blank) ? p.blank.map((b) => str(b)).filter(Boolean) : [],
+    );
+
     const slices: ChartPieSlice[] = [];
     let curAngle = 0;
     for (let i = 0; i < sliceCount; i++) {
@@ -679,8 +683,10 @@ export function chartLayout(p: Props): ChartLayout {
 
       const percent = total > 0 ? Math.round(ratio * 100) : 0;
       const cat = categories[i] ?? '';
+      const isBlank =
+        blankSet.has(`slice.${n}`) || blankSet.has(String(n)) || (cat !== '' && blankSet.has(cat));
       const pctStr = `${formatNumber(percent)}%`;
-      const labelText = cat ? `${cat} ${pctStr}` : pctStr;
+      const labelText = isBlank ? cat : cat ? `${cat} ${pctStr}` : pctStr;
 
       const midAngle = startAngle + sweepAngle / 2;
       const outside = sweepAngle > 0 && sweepAngle < 20;
@@ -1887,6 +1893,7 @@ export const chartPart: PartDef = {
     'show',
     'line',
     'labels',
+    'blank',
     'barRatio',
     'pointRadius',
   ],

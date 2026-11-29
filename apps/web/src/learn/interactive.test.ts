@@ -4,9 +4,12 @@ import { describe, expect, it } from 'vitest';
 import { lessonToAnimation, type StepConfig, type LessonConfig } from '@flow-see/content';
 import { loadContent } from '../../../../packages/content/src/load';
 import { CONTENT_ROOT } from '../../../../packages/content/src/json-schema';
-import { getTemplate } from '@flow-see/templates';
+import { getTemplate, sceneOf } from '@flow-see/templates';
+import { SceneView } from '../../../../packages/templates/src/scene/SceneView';
 import { LessonPlayer, type HandsMode } from './LessonPlayer';
 import {
+  createAnimation,
+  getTheme,
   tapResult,
   turnResult,
   sortResult,
@@ -116,11 +119,66 @@ describe('每种动手方式样板知识点走通测试', () => {
   }
 
   describe('各动手方式核心判定与解题逻辑验证', () => {
-    it('tap 判定逻辑能正常判断并达到做对条件', () => {
+    it('tap 判定逻辑能在全部物品放对后之前或之余正常判断，且整件点击时不会误拆成子项', () => {
       const spec = { answer: 'o3', among: ['o1', 'o2', 'o3'] };
       const res = tapResult(spec, 'o3');
       expect(res.correct).toBe(true);
       expect(res.solved).toBe(true);
+
+      const anim = createAnimation({
+        id: 'tap-whole-test',
+        title: 'test',
+        templateId: 'scene',
+        steps: [{ id: 's1', title: 's1', desc: '', data: {} }],
+        config: {
+          stage: { width: 800, height: 450 },
+          objects: [
+            {
+              id: 'sp1',
+              type: 'chance',
+              kind: 'spinner',
+              items: [
+                { color: 'red', count: 3 },
+                { color: 'yellow', count: 1 },
+              ],
+              at: [220, 220],
+            },
+            {
+              id: 'sp2',
+              type: 'chance',
+              kind: 'spinner',
+              items: [
+                { color: 'red', count: 2 },
+                { color: 'yellow', count: 2 },
+              ],
+              at: [580, 220],
+            },
+          ],
+          steps: [
+            {
+              title: 'pick',
+              say: 'pick',
+              try: { task: 'pick', tap: { answer: 'sp2', among: ['sp1', 'sp2'] } },
+            },
+          ],
+        },
+      });
+      const def = sceneOf(anim);
+      const markup = renderToStaticMarkup(
+        createElement(SceneView, {
+          def,
+          animation: anim,
+          index: 0,
+          theme: getTheme('cute'),
+          tryIt: {
+            phase: 'doing',
+            tap: { among: ['sp1', 'sp2'] },
+          },
+        }),
+      );
+      expect(markup).toContain('data-tap-part="sp1"');
+      expect(markup).toContain('data-tap-part="sp2"');
+      expect(markup).not.toContain('data-tap-sub=');
     });
 
     it('turn 判定逻辑能在容差范围内判断做对', () => {
