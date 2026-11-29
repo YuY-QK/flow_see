@@ -44,7 +44,7 @@ units:
     term: 1
     domain: number
     lessons:
-      - { id: money-shopping-2, title: 复杂购物（总价、够不够、怎样付） }
+      - money-shopping-2
   - id: angle-intro
     title: 角的初步认识
     term: 1
@@ -97,13 +97,13 @@ units:
     term: 2
     domain: number
     lessons:
-      - { id: gram-kilogram, title: 认识克和千克 }
+      - gram-kilogram
   - id: time-hms
     title: 时、分、秒
     term: 2
     domain: number
     lessons:
-      - { id: hour-minute-second, title: 时、分、秒的关系与换算 }
+      - hour-minute-second
   - id: rect-square
     title: 长方形和正方形的特征
     term: 2
@@ -115,8 +115,8 @@ units:
     term: 2
     domain: geometry
     lessons:
-      - { id: length-units, title: 分米、毫米、千米 }
-      - { id: measure-length, title: 简单的长度测量 }
+      - length-units
+      - measure-length
   - id: survey-1
     title: 数据的收集和整理
     term: 2

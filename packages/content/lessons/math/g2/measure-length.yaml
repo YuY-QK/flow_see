@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: measure-length
+title: 简单的长度测量
+summary: 一端对准 0 刻度，看另一端；不从 0 开始就用终点减起点
+status: published
+reviewedAt: '2026-11-28'
+duration: 1分钟
+tags: [测量, 直尺, 长度, 刻度]
+cover: { text: 量一量 }
+related: [length-units, compare-height-length]
+
+template: scene
+stage: { width: 800, height: 400 }
+
+params:
+  L: 6
+  s: 2
+
+explore:
+  - { param: L, control: slider, label: 铅笔长, min: 3, max: 9 }
+  - { param: s, control: slider, label: 起点, min: 1, max: '{12 - L}' }
+
+objects:
+  - id: r
+    type: ruler
+    from: 0
+    to: 12
+    unit: cm
+    length: 720
+    objectAsset: pencil
+    objectFrom: '{s}'
+    objectLength: '{L}'
+    at: [40, 160]
+  - id: eq
+    type: text
+    text: '{s + L} − {s} = [{L}](blank)（厘米）'
+    size: 34
+    at: [400, 340]
+    hidden: true
+
+steps:
+  - title: 量铅笔
+    say: 铅笔有多长？
+    do:
+      - highlight: r.object
+  - title: 对准 0
+    say: 把铅笔的一端对准 0 刻度。
+    do:
+      - ask: true
+      - set: { target: r, objectFrom: 0 }
+    try:
+      task: 把铅笔拖到左端对准 0。
+      turn:
+        target: r
+        prop: objectFrom
+        answer: 0
+        tolerance: 0
+        step: 1
+      hints:
+        - 对准尺子上写 0 的那条线。
+  - title: 读数
+    say: 另一端对着 {L}，铅笔长 {L} 厘米。
+    do:
+      - highlight: 'r.tick.{L}'
+      - ask: true
+    try:
+      task: 铅笔长几厘米？
+      choose:
+        answer: '{L}'
+        min: 1
+        max: 12
+  - title: 不从 0 开始
+    say: 断了头的尺子也能量：终点减起点。
+    do:
+      - set: { target: r, objectFrom: '{s}' }
+      - show: eq
+      - ask: true
+      - set: { target: eq, text: '{s + L} − {s} = {L}（厘米）' }
+    try:
+      task: 从 {s} 量到 {s + L}，长几厘米？
+      choose:
+        answer: '{L}'
+        min: 1
+        max: 12
+
+keyPoints:
+  - 量长度时，把物体的一端对准尺子的 0 刻度，另一端对着几就是几
+  - 不从 0 开始量，长度 = 终点刻度 − 起点刻度

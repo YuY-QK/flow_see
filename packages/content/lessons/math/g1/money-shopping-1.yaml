@@ -2,7 +2,8 @@
 id: money-shopping-1
 title: 简单的购物计算
 summary: 付的钱减价格，就是找回的钱
-status: draft
+status: published
+reviewedAt: '2026-11-28'
 duration: 1分钟
 tags: [购物, 付钱, 找零, 人民币]
 recommended: true

@@ -2,7 +2,8 @@
 id: length-units
 title: 分米、毫米、千米
 summary: 10 毫米 = 1 厘米，10 厘米 = 1 分米，10 分米 = 1 米，1000 米 = 1 千米
-status: draft
+status: published
+reviewedAt: '2026-11-28'
 duration: 1分钟
 tags: [长度单位, 毫米, 分米, 千米, 米, 厘米]
 cover: { text: 1dm=10cm }
@@ -10,7 +11,7 @@ related: [measure-length, decimal-intro]
 recommended: true
 
 template: scene
-stage: { width: 800, height: 420 }
+stage: { width: 800, height: 430 }
 
 objects:
   - id: r
@@ -22,25 +23,32 @@ objects:
     minor: 10
     zoomAt: 3
     zoomScale: 1
-    at: [40, 120]
+    at: [40, 145]
   - id: seg
     type: line
-    from: [40, 100]
-    to: [640, 100]
+    from: [40, 130]
+    to: [640, 130]
     width: 6
     color: orange
     draw: 0
   - id: chain
     type: text
     text: 1 厘米 = 10 毫米　1 分米 = 10 厘米
-    size: 28
-    at: [400, 300]
+    size: 26
+    at: [290, 290]
+    hidden: true
+  - id: track
+    type: image
+    asset: playground-track
+    width: 200
+    height: 110
+    at: [660, 295]
     hidden: true
   - id: km
     type: text
-    text: 1 千米 = [1000](blank) 米
+    text: '1 千米 = [1000](blank) 米'
     size: 34
-    at: [400, 380]
+    at: [400, 385]
     hidden: true
 
 steps:
@@ -57,9 +65,25 @@ steps:
     say: 10 厘米是 1 分米。
     do:
       - set: { target: seg, draw: 1, duration: 1.5s }
+  - title: 米
+    say: 10 分米是 1 米。
+    do:
+      - highlight: chain
+  - title: 千米
+    say: 走 1000 米是 1 千米，大约绕操场跑道 2 圈半。
+    do:
+      - show: track
+      - show: km
+      - ask: true
+      - set: { target: km, text: '1 千米 = 1000 米' }
+    try:
+      task: 1 千米是多少米？
+      choose:
+        answer: 1000
+        options: [10, 100, 1000]
 
 keyPoints:
   - 1 厘米 = 10 毫米
   - 1 分米 = 10 厘米
   - 1 米 = 10 分米
-  - 1 千米 = 1000 米
+  - 1 千米 = 1000 米；量很短的用毫米，很远的路程用千米

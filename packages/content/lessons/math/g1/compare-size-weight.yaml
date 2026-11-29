@@ -2,7 +2,8 @@
 id: compare-size-weight
 title: 比大小、比轻重
 summary: 叠起来比大小，往下沉的一边重
-status: draft
+status: published
+reviewedAt: '2026-11-28'
 duration: 1分钟
 tags: [比大小, 比轻重, 天平, 跷跷板]
 cover: { text: '重 轻' }

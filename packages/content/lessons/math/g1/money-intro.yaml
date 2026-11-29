@@ -2,7 +2,8 @@
 id: money-intro
 title: 认识元、角、分与换算
 summary: 1 元 = 10 角，1 角 = 10 分
-status: draft
+status: published
+reviewedAt: '2026-11-28'
 duration: 1分钟
 tags: [人民币, 元, 角, 分, 换钱]
 recommended: true
@@ -38,6 +39,21 @@ objects:
     size: 40
     at: [520, 360]
     hidden: true
+  - id: wallet
+    type: money
+    items: [0.5, 0.5, 0.1, 0.1, 0.1, 0.1, 0.1]
+    layout: row
+    at: [40, 230]
+    hidden: true
+  - id: tray
+    type: shape
+    shape: rect
+    width: 260
+    height: 110
+    fill: false
+    color: line
+    at: [620, 255]
+    hidden: true
 
 steps:
   - title: 认识人民币
@@ -68,6 +84,22 @@ steps:
     say: 1 角可以换 10 个 1 分。
     do:
       - set: { target: eq, text: '1 角 = 10 分' }
+  - title: 凑一凑
+    say: 两个 5 角合起来就是 1 元。
+    do:
+      - hide: [one, ten, eq]
+      - show: [wallet, tray]
+      - ask: true
+      - move: { target: wallet.1, to: tray }
+      - move: { target: wallet.2, to: tray }
+    try:
+      task: 从下面拿硬币，凑出 1 元。
+      drag:
+        from: wallet
+        to: tray
+        sum: 1
+      hints:
+        - 两个 5 角就是 1 元。
 
 keyPoints:
   - 人民币的单位有元、角、分

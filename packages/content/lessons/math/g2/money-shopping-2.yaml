@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: money-shopping-2
+title: 复杂购物（总价、够不够、怎样付）
+summary: 先估一估够不够，再算总价和找零
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [购物, 总价, 估算, 找零, 人民币]
+cover: { text: 够不够 }
+related: [money-shopping-1]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  p1: 28
+  p2: 45
+derived:
+  s: p1 + p2
+  back: 100 - s
+
+explore:
+  - { param: p1, control: slider, label: 书包, min: 15, max: 49 }
+  - { param: p2, control: slider, label: 文具盒, min: 15, max: 49 }
+
+objects:
+  - id: g1
+    type: image
+    asset: schoolbag
+    width: 120
+    height: 110
+    at: [130, 100]
+  - id: t1
+    type: label
+    text: '{p1} 元'
+    at: [130, 185]
+  - id: g2
+    type: image
+    asset: pencil-box
+    width: 120
+    height: 80
+    at: [330, 100]
+  - id: t2
+    type: label
+    text: '{p2} 元'
+    at: [330, 185]
+  - id: wallet
+    type: money
+    items: ['100n']
+    at: [490, 65]
+  - id: est
+    type: text
+    text: '{p1} ≈ {round(p1 / 10) * 10}　{p2} ≈ {round(p2 / 10) * 10}'
+    size: 28
+    at: [240, 250]
+    hidden: true
+  - id: eq
+    type: expr-steps
+    lines: ['100 − {p1} − {p2}', '{100 - p1} − {p2}', '{back}']
+    show: 0
+    size: 32
+    at: [250, 310]
+
+steps:
+  - title: 带 100 元
+    say: 带 100 元，买书包和文具盒，够吗？
+    do:
+      - highlight: wallet
+      - highlight: t1
+      - highlight: { target: t2, together: true }
+  - title: 估一估
+    say: "看成整十数估一估：大约 {round(p1 / 10) * 10 + round(p2 / 10) * 10} 元，{sel(round(p1 / 10) * 10 + round(p2 / 10) * 10 < 100, '不到 100，够了。', '接近 100，算算够不够。')}"
+    do:
+      - show: est
+  - title: 算总价
+    say: 一共 {s} 元。
+    do:
+      - ask: true
+    try:
+      task: 一共多少元？
+      choose:
+        answer: '{s}'
+        min: 30
+        max: 98
+      hints:
+        - '{p1} + {p2}。'
+  - title: 找回多少
+    say: 100 元减去两样东西的价钱，找回 {back} 元。
+    do:
+      - set: { target: eq, show: 2 }
+      - ask: true
+      - set: { target: eq, show: 3 }
+    try:
+      task: 找回多少元？
+      choose:
+        answer: '{back}'
+        min: 1
+        max: 70
+
+keyPoints:
+  - 买东西先估一估钱够不够
+  - 总价 = 各样东西的价钱相加
+  - 找回的钱 = 付的钱 − 总价

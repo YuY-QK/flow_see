@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: gram-kilogram
+title: 认识克和千克
+summary: 轻的用克，重的用千克，1 千克 = 1000 克
+status: published
+reviewedAt: '2026-11-28'
+duration: 1分钟
+tags: [克, 千克, 质量, 天平]
+cover: { text: 1kg=1000g }
+related: [compare-size-weight, ton]
+
+template: scene
+stage: { width: 800, height: 440 }
+
+objects:
+  - id: s1
+    type: balance
+    kind: beam
+    left: 1
+    right: 1
+    leftItems: [paperclip]
+    rightItems: [weight-1g]
+    width: 280
+    at: [200, 345]
+  - id: s2
+    type: balance
+    kind: dial
+    left: 0
+    max: 2000
+    unit: 克
+    width: 300
+    at: [580, 355]
+  - id: salt
+    type: image
+    asset: salt-bag
+    width: 70
+    height: 90
+    at: [420, 91]
+    hidden: true
+  - id: salt2
+    type: image
+    asset: salt-bag
+    width: 70
+    height: 90
+    at: [615, 91]
+    hidden: true
+  - id: eq
+    type: text
+    text: '1 千克 = [1000](blank) 克'
+    size: 34
+    at: [400, 405]
+
+steps:
+  - title: 很轻的东西
+    say: 一枚回形针大约重 1 克，很轻的东西用克作单位。
+    do:
+      - highlight: s1
+  - title: 秤一袋盐
+    say: 一袋盐重 500 克。
+    do:
+      - show: salt
+      - move: { target: salt, to: [545, 91] }
+      - set: { target: s2, left: 500, duration: 1s }
+  - title: 两袋盐
+    say: 两袋盐重 1000 克，也就是 1 千克。
+    do:
+      - show: salt2
+      - set: { target: s2, left: 1000, duration: 1s }
+      - ask: true
+      - set: { target: eq, text: '1 千克 = 1000 克' }
+    try:
+      task: 1 千克等于多少克？
+      choose:
+        answer: 1000
+        options: [10, 100, 1000]
+  - title: 选单位
+    say: 一个鸡蛋大约 50 克，一个西瓜大约 5 千克。
+    do:
+      - highlight: eq
+
+keyPoints:
+  - 比较轻的东西用克作单位，比较重的东西用千克作单位
+  - 1 千克 = 1000 克

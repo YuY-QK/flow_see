@@ -486,9 +486,9 @@
 ### `money-shopping-1` 简单的购物计算
 - 位置：一下 · `money-1` · 3.3 · money、T5、E2
 - 元信息：summary：付的钱减价格，就是找回的钱；tags [购物, 付钱, 找零, 人民币]；cover “找零”；related [money-intro, money-shopping-2]
-- 舞台：800 × 420；params `p: 7`；derived `back: 10 - p`；explore p 滑块“价格” 1–9
+- 舞台：800 × 420；params `p: 8`；derived `back: 10 - p`；explore p 滑块“价格” 1–9
 - 零件：
-  - `toy` = image asset toy-car，width 140，height 100，at [140, 110]
+  - `toy` = image asset toy-car，width 150，height 100，at [140, 110]
   - `tag` = label，`'{p} 元'`，at [140, 200]
   - `wallet` = money，items [5, 1, 1, 1, 1, 1, '10n']，layout row，size 0.8，at [40, 290]
   - `tray` = shape rect，width 260，height 110，fill false，stroke line，at [620, 150]

@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: hour-minute-second
+title: 时、分、秒的关系与换算
+summary: 秒针走一圈是 1 分，分针走一圈是 1 时
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [时, 分, 秒, 钟表, 时间换算]
+cover: { text: 60秒=1分 }
+related: [clock-basics, elapsed-time]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  h: 8
+  m: 20
+derived:
+  t: h * 60 + m
+
+explore:
+  - { param: h, control: slider, label: 时, min: 1, max: 10 }
+  - { param: m, control: slider, label: 分, min: 0, max: 55, step: 5 }
+
+objects:
+  - id: clk
+    type: clock
+    time: '{t}'
+    seconds: 0
+    radius: 140
+    at: [220, 210]
+  - id: dig
+    type: digital-clock
+    time: '{t}'
+    size: 44
+    at: [560, 110]
+  - id: eq1
+    type: text
+    text: '1 分 = [60](blank) 秒'
+    size: 34
+    at: [560, 220]
+  - id: eq2
+    type: text
+    text: '1 时 = [60](blank) 分'
+    size: 34
+    at: [560, 290]
+
+steps:
+  - title: 秒针
+    say: 最细最长的是秒针，走一小格是 1 秒。
+    do:
+      - highlight: clk
+  - title: 秒针走一圈
+    say: 秒针走一圈是 60 秒，分针正好走一小格。
+    do:
+      - set: { target: clk, seconds: 60, duration: 6s, ease: linear }
+      - set: { target: clk, time: '{t + 1}', duration: 6s, ease: linear, together: true }
+      - set: { target: dig, time: '{t + 1}', duration: 6s, ease: linear, together: true }
+      - ask: true
+      - set: { target: eq1, text: '1 分 = 60 秒' }
+    try:
+      task: 秒针走一圈是多少秒？
+      choose:
+        answer: 60
+        options: [10, 60, 100]
+  - title: 分针走一圈
+    say: 分针走一圈是 60 分，时针走一大格，是 1 时。
+    do:
+      - hide: eq1
+      - set: { target: clk, time: '{t + 61}', duration: 4s, ease: linear }
+      - set: { target: dig, time: '{t + 61}', duration: 4s, ease: linear, together: true }
+      - ask: true
+      - set: { target: eq2, text: '1 时 = 60 分' }
+      - show: { target: eq1, together: true }
+    try:
+      task: 分针走一圈是多少分？
+      choose:
+        answer: 60
+        options: [12, 60, 100]
+  - title: 回到起点
+    say: '回到 {h} 时 {m} 分，自己拨一拨。'
+    do:
+      - set: { target: clk, time: '{t}', duration: 0.6s }
+      - set: { target: dig, time: '{t}', duration: 0.6s, together: true }
+  - title: 拨一拨
+    say: 把钟拨到 {h + 1} 时 {m} 分。
+    do:
+      - ask: true
+      - set: { target: clk, time: '{t + 60}', duration: 1.5s, ease: linear }
+      - set: { target: dig, time: '{t + 60}', duration: 1.5s, ease: linear, together: true }
+    try:
+      task: 拨动分针，拨到 {h + 1} 时 {m} 分。
+      turn:
+        target: clk
+        prop: time
+        answer: '{t + 60}'
+        tolerance: 0
+        step: 5
+      hints:
+        - 分针走一圈，时针走一大格。
+
+keyPoints:
+  - 1 分 = 60 秒
+  - 1 时 = 60 分
+  - 秒针走一圈，分针走一小格
+  - 分针走一圈，时针走一大格

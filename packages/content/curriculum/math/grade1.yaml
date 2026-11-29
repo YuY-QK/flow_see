@@ -44,7 +44,7 @@ units:
     domain: geometry
     lessons:
       - { id: compare-height-length, title: 比高矮、比长短 }
-      - { id: compare-size-weight, title: 比大小、比轻重 }
+      - compare-size-weight
   - id: solids-intro
     title: 认识立体图形
     term: 1
@@ -90,8 +90,8 @@ units:
     term: 2
     domain: number
     lessons:
-      - { id: money-intro, title: 认识元、角、分与换算 }
-      - { id: money-shopping-1, title: 简单的购物计算 }
+      - money-intro
+      - money-shopping-1
   - id: shapes-2d
     title: 认识平面图形
     term: 2

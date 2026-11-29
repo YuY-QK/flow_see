@@ -146,18 +146,18 @@
 ### `money-shopping-2` 复杂购物：总价、够不够、怎样付
 - 位置：二上 · `money-2` · 3.3 · money、T5
 - 元信息：summary：先估一估够不够，再算总价和找零；tags [购物, 总价, 估算, 找零, 人民币]；cover “够不够”；related [money-shopping-1]
-- 舞台：800 × 420；params `p1: 28`、`p2: 45`；derived `s: p1 + p2`、`back: 100 - s`；explore p1 滑块“书包” 15–49，p2 滑块“文具盒” 15–49
+- 舞台：800 × 450；params `p1: 28`、`p2: 45`；derived `s: p1 + p2`、`back: 100 - s`；explore p1 滑块“书包” 15–49，p2 滑块“文具盒” 15–49
 - 零件：
-  - `g1` = image asset schoolbag，width 120，height 110，at [130, 110]；`t1` = label，`'{p1} 元'`，at [130, 200]
-  - `g2` = image asset pencil-box，width 120，height 80，at [330, 110]；`t2` = label，`'{p2} 元'`，at [330, 200]
-  - `wallet` = money，items ['100n']，at [560, 90]
-  - `est` = text，`'{p1} ≈ {round(p1 / 10) * 10}　{p2} ≈ {round(p2 / 10) * 10}'`，size 30，at [240, 280]，hidden
-  - `eq` = expr-steps，lines [`'100 − {p1} − {p2}'`, `'{100 - p1} − {p2}'`, `'{back}'`]，show 0，at [220, 340]
+  - `g1` = image asset schoolbag，width 120，height 110，at [130, 100]；`t1` = label，`'{p1} 元'`，at [130, 185]
+  - `g2` = image asset pencil-box，width 120，height 80，at [330, 100]；`t2` = label，`'{p2} 元'`，at [330, 185]
+  - `wallet` = money，items ['100n']，at [490, 65]
+  - `est` = text，`'{p1} ≈ {round(p1 / 10) * 10}　{p2} ≈ {round(p2 / 10) * 10}'`，size 28，at [240, 250]，hidden
+  - `eq` = expr-steps，lines [`'100 − {p1} − {p2}'`, `'{100 - p1} − {p2}'`, `'{back}'`]，show 0，size 32，at [250, 310]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 带 100 元 | 带 100 元，买书包和文具盒，够吗？ | 高亮 wallet；高亮 t1 ＋ 高亮 t2 | — |
-| 2 | 估一估 | 看成整十数估一估：大约 {round(p1 / 10) * 10 + round(p2 / 10) * 10} 元，不到 100，够了。 | 显示 est | — |
+| 2 | 估一估 | 看成整十数估一估：大约 {round(p1 / 10) * 10 + round(p2 / 10) * 10} 元，{sel(round(p1 / 10) * 10 + round(p2 / 10) * 10 < 100, '不到 100，够了。', '接近 100，算算够不够。')} | 显示 est | — |
 | 3 | 算总价 | 一共 {s} 元。 | ‖ — | choose 答案 {s}（min 30，max 98）“一共多少元？”；提示：{p1} + {p2}。 |
 | 4 | 找回多少 | 100 元减去两样东西的价钱，找回 {back} 元。 | eq.show → 2 ‖ eq.show → 3 | choose 答案 {back}（min 1，max 70）“找回多少元？” |
 
@@ -387,18 +387,19 @@
 ### `gram-kilogram` 认识克和千克
 - 位置：二下 · `mass-1` · 3.3 · balance
 - 元信息：summary：轻的用克，重的用千克，1 千克 = 1000 克；tags [克, 千克, 质量, 天平]；cover “1kg=1000g”；related [compare-size-weight, ton]
-- 舞台：800 × 420；无参数
+- 舞台：800 × 440；无参数
 - 零件：
-  - `s1` = balance，kind beam，left 1，right 1，leftItems [paperclip]，rightItems [weight-1g]，width 300，at [200, 330]
-  - `s2` = balance，kind dial，left 0，max 2000，unit 克，width 300，at [580, 330]
-  - `salt` = image asset salt-bag，width 70，height 90，at [580, 150]，hidden
-  - `eq` = text，`'1 千克 = [1000](blank) 克'`，size 36，at [400, 410]
+  - `s1` = balance，kind beam，left 1，right 1，leftItems [paperclip]，rightItems [weight-1g]，width 280，at [200, 345]
+  - `s2` = balance，kind dial，left 0，max 2000，unit 克，width 300，at [580, 355]
+  - `salt` = image asset salt-bag，width 70，height 90，at [420, 91]，hidden
+  - `salt2` = image asset salt-bag，width 70，height 90，at [615, 91]，hidden
+  - `eq` = text，`'1 千克 = [1000](blank) 克'`，size 34，at [400, 405]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 很轻的东西 | 一枚回形针大约重 1 克，很轻的东西用克作单位。 | 高亮 s1 | — |
-| 2 | 秤一袋盐 | 一袋盐重 500 克。 | 显示 salt；salt 移到 [580, 200]；s2.left → 500（1s） | — |
-| 3 | 两袋盐 | 两袋盐重 1000 克，也就是 1 千克。 | s2.left → 1000（1s） ‖ eq.text → `'1 千克 = 1000 克'` | choose 答案 1000（选项 10 100 1000）“1 千克等于多少克？” |
+| 2 | 秤一袋盐 | 一袋盐重 500 克。 | 显示 salt；salt 移到 [545, 91]；s2.left → 500（1s） | — |
+| 3 | 两袋盐 | 两袋盐重 1000 克，也就是 1 千克。 | 显示 salt2；s2.left → 1000（1s） ‖ eq.text → `'1 千克 = 1000 克'` | choose 答案 1000（选项 10 100 1000）“1 千克等于多少克？” |
 | 4 | 选单位 | 一个鸡蛋大约 50 克，一个西瓜大约 5 千克。 | 高亮 eq | — |
 
 - 要点：比较轻的东西用克作单位，比较重的东西用千克作单位；1 千克 = 1000 克
@@ -406,7 +407,7 @@
 ### `hour-minute-second` 时、分、秒的关系与换算
 - 位置：二下 · `time-hms` · 3.3 · clock（X5 秒针）、T2
 - 元信息：summary：秒针走一圈是 1 分，分针走一圈是 1 时；tags [时, 分, 秒, 钟表, 时间换算]；cover “60秒=1分”；related [clock-basics, elapsed-time]
-- 舞台：800 × 420；params `h: 8`、`m: 20`；derived `t: h * 60 + m`；explore h 滑块 1–11，m 滑块 0–55（步长 5）
+- 舞台：800 × 420；params `h: 8`、`m: 20`；derived `t: h * 60 + m`；explore h 滑块 1–10，m 滑块 0–55（步长 5）
 - 零件：
   - `clk` = clock，time `{t}`，seconds 0，radius 140，at [220, 210]
   - `dig` = digital-clock，time `{t}`，size 44，at [560, 110]
@@ -417,8 +418,9 @@
 |---|---|---|---|---|
 | 1 | 秒针 | 最细最长的是秒针，走一小格是 1 秒。 | 高亮 clk | — |
 | 2 | 秒针走一圈 | 秒针走一圈是 60 秒，分针正好走一小格。 | clk.seconds → 60（6s，linear）＋ clk.time → {t + 1}（6s，linear）＋ dig.time → {t + 1} ‖ eq1.text → `'1 分 = 60 秒'` | choose 答案 60（选项 10 60 100）“秒针走一圈是多少秒？” |
-| 3 | 分针走一圈 | 分针走一圈是 60 分，时针走一大格，是 1 时。 | clk.time → {t + 61}（4s，linear）＋ dig.time → {t + 61} ‖ eq2.text → `'1 时 = 60 分'` | choose 答案 60（选项 12 60 100） |
-| 4 | 拨一拨 | 把钟拨到 {h + 1} 时 {m} 分。 | clk.time → {t}；dig.time → {t} ‖ clk.time → {t + 60} | turn clk.time 到 {t + 60}（容差 0，步长 5）“拨动分针，拨到 {h + 1} 时 {m} 分。”；提示：分针走一圈，时针走一大格。 |
+| 3 | 分针走一圈 | 分针走一圈是 60 分，时针走一大格，是 1 时。 | 隐藏 eq1；clk.time → {t + 61}（4s，linear）＋ dig.time → {t + 61} ‖ eq2.text → `'1 时 = 60 分'` ＋ 显示 eq1 | choose 答案 60（选项 12 60 100）“分针走一圈是多少分？” |
+| 4 | 回到起点 | 回到 {h} 时 {m} 分，自己拨一拨。 | clk.time → {t} ＋ dig.time → {t} | — |
+| 5 | 拨一拨 | 把钟拨到 {h + 1} 时 {m} 分。 | ‖ clk.time → {t + 60} ＋ dig.time → {t + 60} | turn clk.time 到 {t + 60}（容差 0，步长 5）“拨动分针，拨到 {h + 1} 时 {m} 分。”；提示：分针走一圈，时针走一大格。 |
 
 - 要点：1 分 = 60 秒；1 时 = 60 分；秒针走一圈，分针走一小格；分针走一圈，时针走一大格
 
@@ -445,13 +447,13 @@
 ### `length-units` 分米、毫米、千米
 - 位置：二下 · `length-units` · 3.3 · ruler
 - 元信息：summary：10 毫米 = 1 厘米，10 厘米 = 1 分米，10 分米 = 1 米，1000 米 = 1 千米；tags [长度单位, 毫米, 分米, 千米, 米, 厘米]；cover “1dm=10cm”；related [measure-length, decimal-intro]；recommended
-- 舞台：800 × 420；无参数
+- 舞台：800 × 430；无参数
 - 零件：
-  - `r` = ruler，from 0，to 12，unit cm，length 720，minor 10，zoomAt 3，zoomScale 1，at [40, 120]
-  - `seg` = line，from [40, 100]，to [640, 100]，width 6，color orange，draw 0（10 厘米 = 600 像素）
-  - `chain` = text，`'1 厘米 = 10 毫米　1 分米 = 10 厘米'`，size 28，at [400, 300]，hidden
-  - `km` = text，`'1 千米 = [1000](blank) 米'`，size 34，at [400, 380]
-  - `track` = image asset playground-track（操场跑道，400 米一圈），width 200，height 110，at [660, 300]，hidden
+  - `r` = ruler，from 0，to 12，unit cm，length 720，minor 10，zoomAt 3，zoomScale 1，at [40, 145]
+  - `seg` = line，from [40, 130]，to [640, 130]，width 6，color orange，draw 0（10 厘米 = 600 像素）
+  - `chain` = text，`'1 厘米 = 10 毫米　1 分米 = 10 厘米'`，size 26，at [290, 290]，hidden
+  - `km` = text，`'1 千米 = [1000](blank) 米'`，size 34，at [400, 385]，hidden
+  - `track` = image asset playground-track（操场跑道，400 米一圈），width 200，height 110，at [660, 295]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
