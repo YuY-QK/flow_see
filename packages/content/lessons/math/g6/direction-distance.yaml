@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: direction-distance
+title: 用方向和距离确定位置
+summary: 先说方向（北偏东 30°），再说距离；相对位置互换时方向相反、度数不变
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [方向, 距离, 北偏东, 确定位置]
+cover: { text: 北偏东30° }
+related: [directions-8, map-scale, coordinate-pairs]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  g: 30
+  km: 2
+
+explore:
+  - { param: g, control: slider, label: 偏转角度（度）, min: 15, max: 75, step: 15 }
+  - { param: km, control: slider, label: 距离（千米）, min: 1, max: 3, step: 0.5 }
+
+presets:
+  - { label: 北偏东 30° · 2 千米, params: { g: 30, km: 2 } }
+  - { label: 北偏东 45° · 3 千米, params: { g: 45, km: 3 } }
+  - { label: 北偏东 60° · 1.5 千米, params: { g: 60, km: 1.5 } }
+
+objects:
+  - id: dir
+    type: direction
+    mode: bearing
+    radius: 155
+    pointer: 0
+    scaleBar: { km: 1, px: 60 }
+    targets:
+      - { bearing: '{g}', distance: '{km * 60}', asset: lighthouse, label: 灯塔 }
+    at: [260, 225]
+  - id: prot
+    type: protractor
+    radius: 120
+    rotate: -90
+    at: [260, 225]
+    hidden: true
+  - id: ansTitle
+    type: text
+    text: 灯塔在小岛的
+    size: 24
+    at: [615, 100]
+  - id: ans
+    type: text
+    text: '[北偏东 {g}°](blank) 方向 {km} 千米处'
+    size: 24
+    at: [615, 152]
+  - id: backTitle
+    type: text
+    text: 小岛在灯塔的
+    size: 24
+    at: [615, 300]
+    hidden: true
+  - id: back
+    type: text
+    text: '南偏西 {g}° 方向 {km} 千米处'
+    size: 24
+    at: [615, 352]
+    hidden: true
+
+steps:
+  - title: 以小岛为中心
+    say: 以小岛为观测点，画出东南西北。
+    do:
+      - highlight: dir
+  - title: 量方向
+    say: '量角器的 0 刻度线对准正北，灯塔偏向东 {g}°。'
+    do:
+      - show: prot
+      - highlight: dir.target.1
+  - title: 转到灯塔
+    say: '把指针从正北向东转 {g}°。'
+    do:
+      - ask: true
+      - set: { target: dir, pointer: '{g}', bearing: '{g}' }
+    try:
+      task: '把指针从正北向东转 {g}°。'
+      turn:
+        target: dir
+        prop: pointer
+        answer: '{g}'
+        tolerance: 0
+        step: 15
+      hints:
+        - 从“北”开始，顺时针转。
+  - title: 量距离
+    say: '按比例尺，量得距离是 {km} 千米。'
+    do:
+      - hide: prot
+      - highlight: ans
+      - ask: true
+      - set: { target: ans, text: '北偏东 {g}° 方向 {km} 千米处' }
+    try:
+      task: 灯塔在小岛的什么方向？
+      choose:
+        answer: '北偏东 {g}°'
+        options: ['北偏东 {g}°', '东偏北 {g}°', '北偏西 {g}°']
+        show: [dir]
+      hints:
+        - 从正北向东偏转，先说“北”。
+  - title: 反过来看
+    say: '从灯塔看小岛，方向相反、度数相同：南偏西 {g}°。'
+    do:
+      - show: [backTitle, back]
+      - highlight: [backTitle, back]
+
+keyPoints:
+  - 确定位置要知道方向和距离
+  - 描述方向时先说偏离的主方向（北或南），再说偏转的度数
+  - 两个地点的相对位置，方向相反、角度相同、距离相等

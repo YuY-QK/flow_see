@@ -393,19 +393,19 @@
 - 要点：两种相关联的量，一种量变化，另一种量也随着变化，如果这两种量中相对应的两个数的积一定，这两种量就叫作成反比例的量；反比例的图像是一条曲线
 
 ### `map-scale` 比例尺
-- 位置：六下 · `proportion-2` · 3.8 · image、ruler、coordinate-grid
+- 位置：六下 · `proportion-2` · 3.8 · image、ruler、polygon
 - 元信息：summary：比例尺 = 图上距离 : 实际距离；图形可以按比例放大或缩小；tags [比例尺, 图上距离, 实际距离, 放大, 缩小]；cover “1:5000000”；related [proportion-meaning, direction-distance]；recommended
-- 舞台：800 × 450；params `cm: 4`；presets：`{cm: 4}`、`{cm: 6}`、`{cm: 2.5}`（比例尺 1 : 5000000，即图上 1 厘米表示实际 50 千米）
+- 舞台：800 × 450；params `cm: 4`；explore：`cm` 滑块 2–7（步长 0.5）；presets：`{cm: 4}`、`{cm: 6}`、`{cm: 2.5}`（比例尺 1 : 5000000，即图上 1 厘米表示实际 50 千米）
 - 零件：
-  - `map` = image asset map-two-cities（虚构的两个城市地图），width 420，height 280，at [240, 190]
-  - `r` = ruler，from 0，to 8，unit cm，length 320，objectShape rect，objectFrom 0，objectLength `{cm}`，at [60, 360]
-  - `scale` = text，`'比例尺 1 : 5000000（图上 1 厘米 = 实际 50 千米）'`，size 22，at [560, 60]
-  - `eq` = text，`'{cm} × 50 = [{cm * 50}](blank)（千米）'`，size 30，at [600, 200]
-  - `big` = polygon，points [[520, 360], [580, 360], [580, 320]]，color blue（小三角形）；`big2` = polygon，points [[620, 400], [740, 400], [740, 320]]，color orange，hidden（按 2 : 1 放大）
+  - `map` = image asset map-two-cities（虚构的两个城市地图），width 390，height 260，at [240, 170]
+  - `r` = ruler，from 0，to 8，unit cm，length 390，objectShape rect，objectFrom 0，objectLength `{cm}`，at [45, 365]
+  - `scale` = text，`'比例尺 1 : 5000000'`，size 24，at [615, 55]；`scaleNote` = text，`'图上 1 厘米 = 实际 50 千米'`，size 22，at [615, 105]
+  - `eq` = text，`'{cm} × 50 = [{cm * 50}](blank)（千米）'`，size 28，at [615, 185]
+  - `big` = polygon，points [[470, 355], [530, 355], [530, 315]]，sideLabels ['3', '2', '']，color blue（小三角形）；`big2` = polygon，points [[595, 385], [715, 385], [715, 305]]，sideLabels ['6', '4', '']，color orange，hidden（按 2 : 1 放大）
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 地图 | 地图是按一定比例缩小画出来的。 | 高亮 map；高亮 scale | — |
+| 1 | 地图 | 地图是按一定比例缩小画出来的。 | 高亮 map；高亮 [scale, scaleNote] | — |
 | 2 | 量图上距离 | 两城在图上相距 {cm} 厘米。 | 高亮 r.object | — |
 | 3 | 求实际距离 | 1 厘米表示 50 千米，{cm} 厘米就是 {cm} × 50 = {cm * 50} 千米。 | ‖ eq.text → `'{cm} × 50 = {cm * 50}（千米）'` | choose 答案 {cm * 50}（选项 `{cm * 50}`、`{cm * 5}`、`{cm * 500}`）“两城实际相距多少千米？” |
 | 4 | 放大 | 比例尺也可以把小图形放大：按 2 : 1 放大，每条边都变成原来的 2 倍。 | 显示 big2 | — |
@@ -434,22 +434,22 @@
 - 要点：用比例解决问题，先找出两种相关联的量，判断它们成正比例（比值一定）还是反比例（积一定），再列出比例式或等式求解
 
 ### `direction-distance` 用方向和距离确定位置
-- 位置：六下 · `position-distance` · 3.8 · direction（bearing）、protractor、ruler、T2
+- 位置：六下 · `position-distance` · 3.8 · direction（bearing）、protractor、T2
 - 元信息：summary：先说方向（北偏东 30°），再说距离；相对位置互换时方向相反、度数不变；tags [方向, 距离, 北偏东, 确定位置]；cover “北偏东30°”；related [directions-8, map-scale, coordinate-pairs]；recommended
-- 舞台：800 × 450；params `g: 30`、`km: 2`；presets：`{30, 2}`、`{45, 3}`、`{60, 1.5}`
+- 舞台：800 × 450；params `g: 30`、`km: 2`；explore：`g` 滑块 15–75（步长 15）、`km` 滑块 1–3（步长 0.5）；presets：`{30, 2}`、`{45, 3}`、`{60, 1.5}`
 - 零件：
-  - `dir` = direction，mode bearing，radius 160，pointer 0，scaleBar { km: 1, px: 60 }，targets [{ bearing: '{g}', distance: '{km * 60}', asset: lighthouse, label: 灯塔 }]，at [300, 240]
-  - `prot` = protractor，radius 120，rotate -90，at [300, 240]，hidden（0 刻度线对准正北）
-  - `ans` = text，`'灯塔在小岛的 [北偏东 {g}°](blank) 方向 {km} 千米处'`，size 26，at [600, 100]
-  - `back` = text，`'小岛在灯塔的南偏西 {g}° 方向 {km} 千米处'`，size 24，at [600, 380]，hidden
+  - `dir` = direction，mode bearing，radius 155，pointer 0，scaleBar { km: 1, px: 60 }，targets [{ bearing: '{g}', distance: '{km * 60}', asset: lighthouse, label: 灯塔 }]，at [260, 225]
+  - `prot` = protractor，radius 120，rotate -90，at [260, 225]，hidden（0 刻度线对准正北）
+  - `ansTitle` = text，`'灯塔在小岛的'`，size 24，at [615, 100]；`ans` = text，`'[北偏东 {g}°](blank) 方向 {km} 千米处'`，size 24，at [615, 152]
+  - `backTitle` = text，`'小岛在灯塔的'`，size 24，at [615, 300]，hidden；`back` = text，`'南偏西 {g}° 方向 {km} 千米处'`，size 24，at [615, 352]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 以小岛为中心 | 以小岛为观测点，画出东南西北。 | 高亮 dir | — |
 | 2 | 量方向 | 量角器的 0 刻度线对准正北，灯塔偏向东 {g}°。 | 显示 prot；高亮 dir.target.1 | — |
 | 3 | 转到灯塔 | 把指针从正北向东转 {g}°。 | ‖ dir.pointer → {g} ＋ dir.bearing → {g} | turn dir.pointer 到 {g}（容差 0，步长 15）“把指针从正北向东转 {g}°。”；提示：从“北”开始，顺时针转。 |
-| 4 | 量距离 | 按比例尺，量得距离是 {km} 千米。 | ‖ ans.text → `'灯塔在小岛的北偏东 {g}° 方向 {km} 千米处'` | choose 答案 `北偏东 {g}°`（选项 `北偏东 {g}°`、`东偏北 {g}°`、`北偏西 {g}°`）“灯塔在小岛的什么方向？” |
-| 5 | 反过来看 | 从灯塔看小岛，方向相反、度数相同：南偏西 {g}°。 | 显示 back | — |
+| 4 | 量距离 | 按比例尺，量得距离是 {km} 千米。 | 隐藏 prot；高亮 ans ‖ ans.text → `'北偏东 {g}° 方向 {km} 千米处'` | choose 答案 `北偏东 {g}°`（选项 `北偏东 {g}°`、`东偏北 {g}°`、`北偏西 {g}°`）“灯塔在小岛的什么方向？” |
+| 5 | 反过来看 | 从灯塔看小岛，方向相反、度数相同：南偏西 {g}°。 | 显示 [backTitle, back]；高亮 [backTitle, back] | — |
 
 - 要点：确定位置要知道方向和距离；描述方向时先说偏离的主方向（北或南），再说偏转的度数；两个地点的相对位置，方向相反、角度相同、距离相等
 
@@ -531,12 +531,12 @@
 
 ### `review-number-system` 数的认识整理
 - 位置：六下 · `review-number` · 3.8 · numberline（X4）、T3、item-set
-- 元信息：summary：自然数、分数、小数、负数都能在数轴上找到位置；tags [总复习, 数的认识, 数轴, 整数, 分数, 小数, 负数]；cover “数轴”；related [negative-numberline, decimal-meaning, proper-improper]
+- 元信息：summary：自然数、分数、小数、负数都能在数轴上找到位置；tags [总复习, 数的认识, 数轴, 整数, 分数, 小数, 负数]；cover “数轴”；related [negative-numberline, fraction-intro, decimal-mixed, percent-meaning]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `line` = numberline，from -3，to 3，step 1，labelEvery 1，length 680，marks []，at [60, 120]
-  - `nums` = item-set，items [{ label: '5', shape: circle, color: blue, tags: { kind: int } }, { label: '0', shape: circle, color: blue, tags: { kind: int } }, { label: '−2', shape: circle, color: blue, tags: { kind: int } }, { label: '3/4', shape: circle, color: orange, tags: { kind: frac } }, { label: '0.5', shape: circle, color: orange, tags: { kind: frac } }, { label: '25%', shape: circle, color: orange, tags: { kind: frac } }]，layout row，size 56，at [120, 220]
-  - `b1` = shape rect 260 × 110 fill false，at [220, 380]；`b2` 同，at [580, 380]；`l1` = label，`整数`，at [220, 310]；`l2` = label，`分数（小数、百分数）`，at [580, 310]
+  - `line` = numberline，from -3，to 3，step 1，labelEvery 1，length 680，at [60, 100]
+  - `nums` = item-set，items [{ label: '5', shape: circle, color: blue, tags: { kind: int } }, { label: '0', shape: circle, color: blue, tags: { kind: int } }, { label: '−2', shape: circle, color: blue, tags: { kind: int } }, { label: '3/4', shape: circle, color: orange, tags: { kind: frac } }, { label: '0.5', shape: circle, color: orange, tags: { kind: frac } }, { label: '25%', shape: circle, color: orange, tags: { kind: frac } }]，layout row，size 56，gap 14，at [197, 175]
+  - `b1` = shape rect 280 × 110 fill false，at [220, 375]；`b2` 同，at [560, 375]；`l1` = label，`整数`，at [220, 288]；`l2` = label，`分数（小数、百分数）`，at [560, 288]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -548,105 +548,105 @@
 - 要点：自然数、0、负整数统称整数；分数、小数、百分数可以互相转化；所有这些数都能在数轴上找到对应的点，右边的数总比左边的大
 
 ### `review-operations` 四则运算的意义与关系
-- 位置：六下 · `review-number` · 3.8 · tape-diagram、column-calc
-- 元信息：summary：加减互逆、乘除互逆；整数、小数、分数加减的道理相同：相同计数单位才能直接相加减；tags [总复习, 四则运算, 运算关系, 计数单位]；cover “+−×÷”；related [column-add-100, decimal-add-sub, fraction-add-sub-diff]
+- 位置：六下 · `review-number` · 3.8 · tape-diagram、table
+- 元信息：summary：加减互逆、乘除互逆；整数、小数、分数加减的道理相同：相同计数单位才能直接相加减；tags [总复习, 四则运算, 运算关系, 计数单位]；cover “+−×÷”；related [column-add-100, decimal-add-sub, fraction-add-sub-same, think-add-for-sub]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `tp` = tape-diagram，lens [[3, 2]]，segLabels [['a', 'b']]，braces [{ row: 1, from: 1, to: 2, label: 'c', side: top }]，unit 80，at [140, 70]
-  - `rel` = text，`'a + b = c　c − b = a　c − a = b'`，size 26，at [400, 160]
-  - `rel2` = text，`'a × b = c　c ÷ b = a　c ÷ a = b'`，size 26，at [400, 210]，hidden
-  - `same` = table，rows [[整数, '23 + 45', '个位加个位'], [小数, '2.3 + 4.5', '十分位加十分位'], [分数, '[1/5](frac) + [2/5](frac)', '1/5 加 1/5']]，size 20，colWidth 150，at [130, 280]，hidden
+  - `tp` = tape-diagram，lens [[3, 2]]，segLabels [['a', 'b']]，braces [{ row: 1, from: 1, to: 2, label: 'c', side: top }]，unit 80，at [200, 95]
+  - `rel` = text，`'a + b = c　c − b = a　c − a = b'`，size 26，at [400, 175]
+  - `rel2` = text，`'a × b = c　c ÷ b = a　c ÷ a = b'`，size 26，at [400, 225]，hidden
+  - `same` = table，rows [[整数, '23 + 45', '个位加个位'], [小数, '2.3 + 4.5', '十分位加十分位'], [分数, '[1/5](frac) + [2/5](frac)', '1/5 加 1/5']]，header false，headerCol true，size 20，colWidth [100, 180, 200]，rowHeight 54，at [160, 270]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 加减互逆 | 两部分合起来用加法；知道整体和一部分，求另一部分用减法。 | 高亮 tp；高亮 rel | — |
-| 2 | 乘除互逆 | 乘法和除法也是互逆的。 | 显示 rel2 | — |
-| 3 | 道理相同 | 整数、小数、分数加减，都是相同计数单位的个数相加减。 | 显示 same ‖ — | choose 答案 计数单位相同（选项 计数单位相同、位数相同、末尾对齐）“为什么要相同数位对齐、通分？” |
+| 2 | 乘除互逆 | 乘法和除法也是互逆的。 | 显示 rel2；高亮 rel2 | — |
+| 3 | 道理相同 | 整数、小数、分数加减，都是相同计数单位的个数相加减。 | 显示 same ‖ 高亮 same | choose 答案 计数单位相同（选项 计数单位相同、位数相同、末尾对齐）“为什么要相同数位对齐、通分？” |
 
 - 要点：加法和减法互为逆运算，乘法和除法互为逆运算；整数、小数、分数的加减法，都要把相同计数单位的数相加减
 
 ### `review-ratio-family` 比、分数、除法、百分数的关系
 - 位置：六下 · `review-number` · 3.8 · table
-- 元信息：summary：3 : 4、3/4、3 ÷ 4、75% 表示同一个关系；正比例比值一定，反比例积一定；tags [总复习, 比, 分数, 除法, 百分数, 正比例, 反比例]；cover “3:4=3/4”；related [ratio-meaning, percent-convert, inverse-proportion]
+- 元信息：summary：3 : 4、3/4、3 ÷ 4、75% 表示同一个关系；正比例比值一定，反比例积一定；tags [总复习, 比, 分数, 除法, 百分数, 正比例, 反比例]；cover “3:4=3/4”；related [fraction-and-division, percent-meaning, fraction-intro, fraction-compare]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `t1` = table，rows [[比, 分数, 除法, 百分数], ['3 : 4', '[3/4](frac)', '3 ÷ 4', '[75%](blank)']]，colWidth 120，size 24，at [160, 60]
-  - `t2` = table，rows [['', 正比例, 反比例], [关系式, 'y ÷ x = k', 'x × y = k'], [一定的量, 比值, '[积](blank)'], [图像, 过原点的直线, 曲线]]，headerCol true，colWidth 150，size 20，at [160, 230]
+  - `t1` = table，rows [[比, 分数, 除法, 百分数], ['3 : 4', '[3/4](frac)', '3 ÷ 4', '[75%](blank)']]，colWidth 130，rowHeight 58，size 24，at [140, 55]
+  - `t2` = table，rows [['', 正比例, 反比例], [关系式, 'y ÷ x = k', 'x × y = k'], [一定的量, 比值, '[积](blank)'], [图像, 过原点的直线, 曲线]]，headerCol true，colWidth [130, 195, 195]，rowHeight 52，size 20，at [140, 210]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 同一个关系 | 3 : 4、3/4、3 ÷ 4 表示的是同一个关系，写成百分数是 75%。 | 高亮 t1 ‖ t1.rows → 最后一格写“75%” | choose 答案 75%（选项 34%、75%、0.75%）“3/4 写成百分数是多少？” |
+| 1 | 同一个关系 | 3 : 4、3/4、3 ÷ 4 表示同一关系，写成 75%。 | 高亮 t1 ‖ t1.rows → 最后一格写“75%” | choose 答案 75%（选项 34%、75%、0.75%）“3/4 写成百分数是多少？” |
 | 2 | 两种比例 | 正比例比值一定，反比例积一定。 | 高亮 t2 ‖ t2.rows → “一定的量”行反比例一格写“积” | choose 答案 积（选项 和、差、积）“成反比例的两种量，什么一定？” |
 
 - 要点：比的前项相当于分数的分子、除法的被除数；比、分数、除法、百分数可以互相转化；正比例比值一定，反比例积一定
 
 ### `review-word-problems` 典型问题的线段图
 - 位置：六下 · `review-number` · 3.8 · tape-diagram、track
-- 元信息：summary：倍、分数、百分数、工程、相遇问题都能画成线段图，找单位“1”、找对应量；tags [总复习, 解决问题, 线段图, 单位1]；cover “线段图”；related [times-concept, fraction-word-div, work-problem, meeting-problem]
+- 元信息：summary：倍、分数、百分数、工程、相遇问题都能画成线段图，找单位“1”、找对应量；tags [总复习, 解决问题, 线段图, 单位1]；cover “线段图”；related [div-word, division-two-meanings, fraction-unit-one, mult-meaning]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `a` = tape-diagram，lens [[2], [2, 2, 2]]，rowLabels [一份, 三倍]，unit 60，at [140, 60]
-  - `b` = tape-diagram，lens [[5], [3]]，ticks [5, 3]，segColors [[blue], [orange]]，rowLabels [单位“1”, 3/5]，unit 60，at [140, 170]
-  - `c` = track，length 420，distance 600，movers [{ from: 0, speed: 60, asset: boy }, { from: 1, speed: 40, asset: girl }]，t 0，at [160, 300]
-  - `q` = text，`'分数问题先找 [单位“1”](blank)'`，size 26，at [400, 410]
+  - `a` = tape-diagram，lens [[2], [2, 2, 2]]，rowLabels [一份, 三倍]，unit 52，rowGap 44，at [160, 42]
+  - `b` = tape-diagram，lens [[5], [3]]，ticks [5, 3]，segColors [[blue], [orange]]，rowLabels [单位“1”, 3/5]，unit 52，rowGap 44，at [160, 144]
+  - `c` = track，length 440，distance 600，movers [{ from: 0, speed: 60, asset: boy }, { from: 1, speed: 40, asset: girl }]，t 0，at [180, 270]
+  - `q` = text，`'分数问题先找 [单位“1”](blank)'`，size 26，at [400, 418]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 倍 | 倍的问题：先画一份，再画几个一份。 | 高亮 a | — |
 | 2 | 分数 | 分数问题：先画单位“1”，再平均分、取几份。 | 高亮 b | — |
 | 3 | 行程 | 相遇问题：两人合起来走的就是全程。 | c.t → 6（3s，linear） | — |
-| 4 | 关键 | 解分数、百分数问题，关键是找准单位“1”。 | ‖ q.text → `'分数问题先找 单位“1”'` | choose 答案 单位“1”（选项 单位“1”、最大的数、问题里的数）“分数问题要先找什么？” |
+| 4 | 关键 | 解分数、百分数问题，关键是找准单位“1”。 | b.rowLabels → ['[单位“1”](blank)', '3/5']；高亮 [b, q] ‖ b.rowLabels → ['单位“1”', '3/5'] ＋ q.text → `'分数问题先找 单位“1”'` | choose 答案 单位“1”（选项 单位“1”、最大的数、问题里的数）“分数问题要先找什么？” |
 
 - 要点：画线段图能把数量关系看清楚；倍的问题找“一份”，分数、百分数问题找单位“1”，行程问题看路程、速度、时间的关系
 
 ### `review-area-formulas` 平面图形面积公式的推导关系
-- 位置：六下 · `review-geometry` · 3.8 · polygon、circle-cut、arrow
-- 元信息：summary：长方形 → 平行四边形 → 三角形、梯形 → 圆，都是转化成学过的图形；tags [总复习, 面积公式, 转化, 推导]；cover “转化”；related [rect-area, parallelogram-area, triangle-area, trapezoid-area, circle-area]；recommended
+- 位置：六下 · `review-geometry` · 3.8 · polygon、circle-cut、path、arrow
+- 元信息：summary：长方形 → 平行四边形 → 三角形、梯形 → 圆，都是转化成学过的图形；tags [总复习, 面积公式, 转化, 推导]；cover “转化”；related [rect-area, circle-area, ring-area, area-units]；recommended
 - 舞台：800 × 450；无参数
 - 零件：
-  - 五个小图形（polygon / circle-cut，尺寸都缩小）：`n1` 长方形 at 中心 [120, 220]；`n2` 平行四边形 [320, 220]；`n3` 三角形 [520, 120]；`n4` 梯形 [520, 320]；`n5` = circle-cut，radius 50，parts 8，t 0，at [700, 220]
-  - 五个公式 label：`S = ab`、`S = ah`、`S = ah ÷ 2`、`S = (a + b)h ÷ 2`、`S = πr[2](sup)`，各在图形下方 70 像素，hidden
-  - 箭头：`a12`（n1→n2）、`a23`（n2→n3）、`a24`（n2→n4）、`a15`（n1→n5），arrow，draw 0
-  - `q` = text，`'这些公式都是把新图形 [转化](blank) 成学过的图形推出来的'`，size 24，at [400, 420]
+  - 五个图形：`n1` 长方形（60..170 × 185..255）；`n2` 平行四边形（245..375 × 185..255）；`n3` 三角形（455..535 × 85..145）＋ 辅助虚线拼合三角形 `n3b`（hidden）；`n4` 梯形（455..535 × 270..330）＋ 辅助虚线拼合梯形 `n4b`（hidden）；`n5` = circle-cut，radius 42，parts 8，t 0，at [695, 220]
+  - 五个公式 label：`S = ab`、`S = ah`、`S = ah ÷ 2`、`S = (a + b)h ÷ 2`、`S = πr[2](sup)`，各在图形下方，hidden
+  - 箭头：`a12`（n1→n2）、`a23`（n2→n3）、`a24`（n2→n4）、`a15line`（path 绕上方）＋ `a15`（n1→n5），draw 0
+  - `q` = text，`'这些公式都是把新图形 [转化](blank) 成学过的图形推出来的'`，size 24，at [375, 415]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 长方形 | 一切从长方形的面积开始：长 × 宽。 | 高亮 n1；显示公式 1 | — |
-| 2 | 平行四边形 | 平行四边形剪拼成长方形：底 × 高。 | a12.draw → 1（1s）；n2.points → 拼成长方形的样子 → 回原样（两次 set，示意割补）；显示公式 2 | — |
-| 3 | 三角形和梯形 | 两个三角形、两个梯形都能拼成平行四边形，所以要除以 2。 | a23.draw → 1 ＋ a24.draw → 1；显示公式 3 ＋ 显示公式 4 | — |
-| 4 | 圆 | 圆切拼成近似长方形：πr²。 | a15.draw → 1；n5.t → 1（2s）；显示公式 5 | — |
-| 5 | 转化 | 新图形的面积，都是转化成学过的图形推出来的。 | ‖ q.text → 填上“转化” | choose 答案 转化（选项 测量、转化、估计）“这些公式是用什么方法推出来的？” |
+| 2 | 平行四边形 | 平行四边形剪拼成长方形：底 × 高。 | a12.draw → 1（0.8s）；n2.points → 拼成长方形的样子 → 回原样（两次 set，示意割补）；显示公式 2 | — |
+| 3 | 三角形和梯形 | 两个三角形、两个梯形都能拼成平行四边形，所以要除以 2。 | a23.draw → 1 ＋ a24.draw → 1；显示 [n3b, n4b]；显示公式 3 ＋ 显示公式 4 | — |
+| 4 | 圆 | 圆切拼成近似长方形：πr²。 | a15line.draw → 1；a15.draw → 1；n5.t → 1（2s）；显示公式 5 | — |
+| 5 | 转化 | 新图形的面积，都是转化成学过的图形推出来的。 | 高亮 q ‖ q.text → 填上“转化” | choose 答案 转化（选项 测量、转化、估计）“这些公式是用什么方法推出来的？” |
 
 - 第 2 步 `n2` 的两次 set：先 set 成长方形的 4 个顶点（宽高与原平行四边形的底、高相同），再 set 回原平行四边形的顶点；写配置时按 n2 的实际坐标写出这两组 points。
 - 要点：平行四边形、三角形、梯形、圆的面积公式，都是通过“转化”成已学过的图形推导出来的
 
 ### `review-volume-formulas` 立体图形体积公式的统一
-- 位置：六下 · `review-geometry` · 3.8 · solid、cube-stack
-- 元信息：summary：长方体、正方体、圆柱的体积都是底面积 × 高；圆锥是等底等高圆柱的 1/3；tags [总复习, 体积公式, 底面积乘高]；cover “V=Sh”；related [cuboid-volume, cylinder-volume, cone-volume]
+- 位置：六下 · `review-geometry` · 3.8 · solid
+- 元信息：summary：长方体、正方体、圆柱的体积都是底面积 × 高；圆锥是等底等高圆柱的 1/3；tags [总复习, 体积公式, 底面积乘高]；cover “V=Sh”；related [rect-area, circle-area, area-unit-convert]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `s1` = solid，kind cuboid，a 3，b 2，h 0.1，unit 40，at [140, 330]（底面）
-  - `s2` = solid，kind cuboid，a 2，b 2，h 0.1，unit 40，at [380, 330]（升高到 2 后就是正方体）
-  - `s3` = solid，kind cylinder，r 1.2，h 0.1，unit 40，at [620, 330]
-  - `f` = text，`'V = [Sh](blank)'`，size 34，at [400, 70]
-  - `cone` = solid，kind cone，r 1.2，h 3，unit 40，at [620, 330]，hidden；`f2` = text，`'圆锥：V = [1/3](frac) Sh'`，size 28，at [620, 140]，hidden
+  - `s1` = solid，kind cuboid，a 3，b 2，h 0.1，unit 40，at [150, 335]（底面）＋ `l1` label `长方体` at [150, 395]
+  - `s2` = solid，kind cuboid，a 2，b 2，h 0.1，unit 40，at [375, 335]（升高到 2 后就是正方体）＋ `l2` label `正方体` at [375, 395]
+  - `s3` = solid，kind cylinder，r 1.2，h 0.1，unit 40，at [610, 335] ＋ `l3` label `圆柱` at [610, 395]
+  - `f` = text，`'V = [Sh](blank)'`，size 34，at [375, 58]
+  - `cone` = solid，kind cone，r 1.2，h 3，unit 40，faces { front: orange }，at [610, 335]，hidden；`f2` = text，`'圆锥：V = [1/3](frac) Sh'`，size 28，color orange，at [610, 112]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 底面 | 长方体、正方体、圆柱都先看底面。 | 高亮 s1 ＋ 高亮 s2 ＋ 高亮 s3 | — |
 | 2 | 往上平移 | 底面一层层往上平移，扫出的就是立体图形。 | s1.h → 3 ＋ s2.h → 2 ＋ s3.h → 3（2s） | — |
-| 3 | 统一的公式 | 所以它们的体积都是底面积 × 高。 | ‖ f.text → `'V = Sh'` | choose 答案 Sh（选项 Sh、2Sh、Sh ÷ 3）“它们的体积都等于什么？” |
-| 4 | 圆锥 | 圆锥是等底等高圆柱的 1/3。 | 显示 cone；显示 f2 | — |
+| 3 | 统一的公式 | 所以它们的体积都是底面积 × 高。 | 高亮 f ‖ f.text → `'V = Sh'` | choose 答案 Sh（选项 Sh、2Sh、Sh ÷ 3）“它们的体积都等于什么？” |
+| 4 | 圆锥 | 圆锥是等底等高圆柱的 1/3。 | 显示 cone；显示 f2；l3.text → `圆柱与圆锥` ＋ 高亮 [cone, f2] | — |
 
 - 要点：长方体、正方体、圆柱的体积都可以用 V = Sh 计算；圆锥的体积是等底等高圆柱的 1/3
 
 ### `review-measure-units` 计量单位整理
 - 位置：六下 · `review-geometry` · 3.8 · table
-- 元信息：summary：长度进率 10，面积 100，体积 1000；时间、质量的进率另记；tags [总复习, 单位换算, 进率]；cover “10 100 1000”；related [length-units, area-unit-convert, volume-meaning]
+- 元信息：summary：长度进率 10，面积 100，体积 1000；时间、质量的进率另记；tags [总复习, 单位换算, 进率]；cover “10 100 1000”；related [area-unit-convert, area-units]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `t` = table，rows [[长度, 'km →(1000)→ m →(10)→ dm →(10)→ cm →(10)→ mm'], [面积, 'm[2](sup) →(100)→ dm[2](sup) →(100)→ cm[2](sup)'], [体积, 'm[3](sup) →(1000)→ dm[3](sup) →(1000)→ cm[3](sup)'], [质量, 't →(1000)→ kg →(1000)→ g'], [时间, '时 →(60)→ 分 →(60)→ 秒']]，header false，headerCol true，colWidth [90, 520]，size 22，at [80, 60]
-  - `q` = text，`'1 m[3](sup) = [1000](blank) dm[3](sup)'`，size 30，at [400, 380]
+  - `t` = table，rows [[长度, 'km →(1000)→ m →(10)→ dm →(10)→ cm →(10)→ mm'], [面积, 'm[2](sup) →(100)→ dm[2](sup) →(100)→ cm[2](sup)'], [体积, 'm[3](sup) →(1000)→ dm[3](sup) →(1000)→ cm[3](sup)'], [质量, 't →(1000)→ kg →(1000)→ g'], [时间, '时 →(60)→ 分 →(60)→ 秒']]，header false，headerCol true，colWidth [90, 600]，rowHeight 54，size 21，at [55, 55]
+  - `q` = text，`'1 m[3](sup) = [1000](blank) dm[3](sup)'`，size 30，at [400, 385]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -658,12 +658,12 @@
 - 要点：长度单位相邻进率一般是 10，面积单位是 100，体积单位是 1000；质量单位吨、千克、克之间进率是 1000；时间单位时、分、秒之间进率是 60
 
 ### `review-shapes-relations` 图形的特征与关系
-- 位置：六下 · `review-geometry` · 3.8 · polygon、T3
-- 元信息：summary：四边形家族：平行四边形包含长方形，长方形包含正方形；梯形单独一类；tags [总复习, 四边形, 图形关系, 分类]；cover “四边形家族”；related [parallelogram-height, triangle-classify]
+- 位置：六下 · `review-geometry` · 3.8 · shape、item-set、T3
+- 元信息：summary：四边形家族：平行四边形包含长方形，长方形包含正方形；梯形单独一类；tags [总复习, 四边形, 图形关系, 分类]；cover “四边形家族”；related [rect-area, classify-single, classify-multi]
 - 舞台：800 × 450；无参数
 - 零件：
-  - 关系图（三个嵌套框 + 梯形框）：`r1` = shape rect 360 × 240 fill false，at [240, 180]（平行四边形）；`r2` = shape rect 240 × 150，fill false，at [260, 200]（长方形）；`r3` = shape rect 120 × 80，fill false，at [280, 215]（正方形）；`r4` = shape rect 200 × 240 fill false，at [600, 180]（梯形）；四个 label 写在各框左上角内侧
-  - `items` = item-set，items：素材 para-a（tags.kind para）、rect（rect）、square（square）、trap-a（trap），layout row，size 70，at [200, 360]
+  - 关系图（三个嵌套框 + 梯形框）：`r1` = shape rect 390 × 290 fill false，at [245, 190]（平行四边形）；`r2` = shape rect 265 × 200，fill false，at [285, 200]（长方形）；`r3` = shape rect 140 × 135，fill false，at [330, 212]（正方形）；`r4` = shape rect 220 × 290 fill false，at [610, 190]（梯形）；四个 label 写在各框底部内侧（避免与左上角放入的图形卡片重叠）
+  - `items` = item-set，items：素材 para-a（tags.kind para）、rect（rect）、square（square）、trap-a（trap），layout row，size 64，gap 24，at [236, 368]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|

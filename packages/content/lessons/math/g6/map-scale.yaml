@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: map-scale
+title: 比例尺
+summary: '比例尺 = 图上距离 : 实际距离；图形可以按比例放大或缩小'
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [比例尺, 图上距离, 实际距离, 放大, 缩小]
+cover: { text: '1:5000000' }
+related: [proportion-meaning, direction-distance]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  cm: 4
+
+explore:
+  - { param: cm, control: slider, label: 图上距离（厘米）, min: 2, max: 7, step: 0.5 }
+
+presets:
+  - { label: 4 厘米, params: { cm: 4 } }
+  - { label: 6 厘米, params: { cm: 6 } }
+  - { label: 2.5 厘米, params: { cm: 2.5 } }
+
+objects:
+  - id: map
+    type: image
+    asset: map-two-cities
+    width: 390
+    height: 260
+    at: [240, 170]
+  - id: r
+    type: ruler
+    from: 0
+    to: 8
+    unit: cm
+    length: 390
+    objectShape: rect
+    objectFrom: 0
+    objectLength: '{cm}'
+    at: [45, 365]
+  - id: scale
+    type: text
+    text: '比例尺 1 : 5000000'
+    size: 24
+    at: [615, 55]
+  - id: scaleNote
+    type: text
+    text: '图上 1 厘米 = 实际 50 千米'
+    size: 22
+    at: [615, 105]
+  - id: eq
+    type: text
+    text: '{cm} × 50 = [{cm * 50}](blank)（千米）'
+    size: 28
+    at: [615, 185]
+  - id: big
+    type: polygon
+    points:
+      - [470, 355]
+      - [530, 355]
+      - [530, 315]
+    color: blue
+    sideLabels: ['3', '2', '']
+  - id: big2
+    type: polygon
+    points:
+      - [595, 385]
+      - [715, 385]
+      - [715, 305]
+    color: orange
+    sideLabels: ['6', '4', '']
+    hidden: true
+
+steps:
+  - title: 地图
+    say: 地图是按一定比例缩小画出来的。
+    do:
+      - highlight: map
+      - highlight: [scale, scaleNote]
+  - title: 量图上距离
+    say: '两城在图上相距 {cm} 厘米。'
+    do:
+      - highlight: r.object
+  - title: 求实际距离
+    say: '1 厘米表示 50 千米，{cm} 厘米就是 {cm} × 50 = {cm * 50} 千米。'
+    do:
+      - highlight: eq
+      - ask: true
+      - set: { target: eq, text: '{cm} × 50 = {cm * 50}（千米）' }
+    try:
+      task: 两城实际相距多少千米？
+      choose:
+        answer: '{cm * 50}'
+        options: ['{cm * 50}', '{cm * 5}', '{cm * 500}']
+        show: [r, scaleNote]
+      hints:
+        - '1 厘米表示 50 千米，用 {cm} × 50。'
+  - title: 放大
+    say: '比例尺也可以把小图形放大：按 2 : 1 放大，每条边都变成原来的 2 倍。'
+    do:
+      - show: big2
+      - highlight: [big, big2]
+
+keyPoints:
+  - '图上距离 : 实际距离 = 比例尺'
+  - 求实际距离 = 图上距离 ÷ 比例尺；计算时单位要统一
+  - 图形按比例放大或缩小后，形状不变，大小改变

@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: review-measure-units
+title: 计量单位整理
+summary: 长度进率 10，面积 100，体积 1000；时间、质量的进率另记
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [总复习, 单位换算, 进率]
+cover: { text: '10 100 1000' }
+related: [area-unit-convert, area-units]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: t
+    type: table
+    rows:
+      - [长度, 'km →(1000)→ m →(10)→ dm →(10)→ cm →(10)→ mm']
+      - [面积, 'm[2](sup) →(100)→ dm[2](sup) →(100)→ cm[2](sup)']
+      - [体积, 'm[3](sup) →(1000)→ dm[3](sup) →(1000)→ cm[3](sup)']
+      - [质量, 't →(1000)→ kg →(1000)→ g']
+      - [时间, '时 →(60)→ 分 →(60)→ 秒']
+    header: false
+    headerCol: true
+    colWidth: [90, 600]
+    rowHeight: 54
+    size: 21
+    at: [55, 55]
+  - id: q
+    type: text
+    text: '1 m[3](sup) = [1000](blank) dm[3](sup)'
+    size: 30
+    at: [400, 385]
+
+steps:
+  - title: 长度
+    say: 相邻长度单位的进率一般是 10，千米和米是 1000。
+    do:
+      - highlight: t.row.1
+  - title: 面积
+    say: 面积单位的进率是 100，因为长和宽各是 10 倍。
+    do:
+      - highlight: t.row.2
+  - title: 体积
+    say: 体积单位的进率是 1000，长、宽、高各是 10 倍。
+    do:
+      - highlight: t.row.3
+      - ask: true
+      - set: { target: q, text: '1 m[3](sup) = 1000 dm[3](sup)' }
+    try:
+      task: 1 立方米等于多少立方分米？
+      choose:
+        answer: 1000
+        options: [10, 100, 1000]
+        show: [t.row.3]
+      hints:
+        - 长、宽、高各放大 10 倍：10 × 10 × 10。
+  - title: 质量和时间
+    say: 吨、千克、克进率 1000；时、分、秒进率 60。
+    do:
+      - highlight: t.row.4
+      - highlight: { target: t.row.5, together: true }
+
+keyPoints:
+  - 长度单位相邻进率一般是 10，面积单位是 100，体积单位是 1000
+  - 质量单位吨、千克、克之间进率是 1000
+  - 时间单位时、分、秒之间进率是 60

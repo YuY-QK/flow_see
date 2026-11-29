@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: review-operations
+title: 四则运算的意义与关系
+summary: 加减互逆、乘除互逆；整数、小数、分数加减的道理相同：相同计数单位才能直接相加减
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [总复习, 四则运算, 运算关系, 计数单位]
+cover: { text: '+−×÷' }
+related: [column-add-100, decimal-add-sub, fraction-add-sub-same, think-add-for-sub]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: tp
+    type: tape-diagram
+    lens: [[3, 2]]
+    segLabels: [['a', 'b']]
+    braces: [{ row: 1, from: 1, to: 2, label: 'c', side: top }]
+    unit: 80
+    at: [200, 95]
+  - id: rel
+    type: text
+    text: 'a + b = c　c − b = a　c − a = b'
+    size: 26
+    at: [400, 175]
+  - id: rel2
+    type: text
+    text: 'a × b = c　c ÷ b = a　c ÷ a = b'
+    size: 26
+    at: [400, 225]
+    hidden: true
+  - id: same
+    type: table
+    rows:
+      - [整数, '23 + 45', 个位加个位]
+      - [小数, '2.3 + 4.5', 十分位加十分位]
+      - [分数, '[1/5](frac) + [2/5](frac)', '1/5 加 1/5']
+    header: false
+    headerCol: true
+    size: 20
+    colWidth: [100, 180, 200]
+    rowHeight: 54
+    at: [160, 270]
+    hidden: true
+
+steps:
+  - title: 加减互逆
+    say: 两部分合起来用加法；知道整体和一部分，求另一部分用减法。
+    do:
+      - highlight: tp
+      - highlight: rel
+  - title: 乘除互逆
+    say: 乘法和除法也是互逆的。
+    do:
+      - show: rel2
+      - highlight: rel2
+  - title: 道理相同
+    say: 整数、小数、分数加减，都是相同计数单位的个数相加减。
+    do:
+      - show: same
+      - ask: true
+      - highlight: same
+    try:
+      task: 为什么要相同数位对齐、通分？
+      choose:
+        answer: 计数单位相同
+        options: [计数单位相同, 位数相同, 末尾对齐]
+        show: [same]
+      hints:
+        - 看表里：个位加个位、十分位加十分位、1/5 加 1/5。
+
+keyPoints:
+  - 加法和减法互为逆运算，乘法和除法互为逆运算
+  - 整数、小数、分数的加减法，都要把相同计数单位的数相加减

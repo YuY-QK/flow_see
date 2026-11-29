@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: review-ratio-family
+title: 比、分数、除法、百分数的关系
+summary: '3 : 4、3/4、3 ÷ 4、75% 表示同一个关系；正比例比值一定，反比例积一定'
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [总复习, 比, 分数, 除法, 百分数, 正比例, 反比例]
+cover: { text: '3:4=3/4' }
+related: [fraction-and-division, percent-meaning, fraction-intro, fraction-compare]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: t1
+    type: table
+    rows:
+      - [比, 分数, 除法, 百分数]
+      - ['3 : 4', '[3/4](frac)', '3 ÷ 4', '[75%](blank)']
+    colWidth: 130
+    rowHeight: 58
+    size: 24
+    at: [140, 55]
+  - id: t2
+    type: table
+    rows:
+      - ['', 正比例, 反比例]
+      - [关系式, 'y ÷ x = k', 'x × y = k']
+      - [一定的量, 比值, '[积](blank)']
+      - [图像, 过原点的直线, 曲线]
+    headerCol: true
+    colWidth: [130, 195, 195]
+    rowHeight: 52
+    size: 20
+    at: [140, 210]
+
+steps:
+  - title: 同一个关系
+    say: '3 : 4、3/4、3 ÷ 4 表示同一关系，写成 75%。'
+    do:
+      - highlight: t1
+      - ask: true
+      - set:
+          target: t1
+          rows:
+            - [比, 分数, 除法, 百分数]
+            - ['3 : 4', '[3/4](frac)', '3 ÷ 4', '75%']
+    try:
+      task: 3/4 写成百分数是多少？
+      choose:
+        answer: 75%
+        options: [34%, 75%, 0.75%]
+        show: [t1]
+      hints:
+        - '3 ÷ 4 = 0.75，再改写成百分数。'
+  - title: 两种比例
+    say: 正比例比值一定，反比例积一定。
+    do:
+      - highlight: t2
+      - ask: true
+      - set:
+          target: t2
+          rows:
+            - ['', 正比例, 反比例]
+            - [关系式, 'y ÷ x = k', 'x × y = k']
+            - [一定的量, 比值, 积]
+            - [图像, 过原点的直线, 曲线]
+    try:
+      task: 成反比例的两种量，什么一定？
+      choose:
+        answer: 积
+        options: [和, 差, 积]
+        show: [t2.row.2]
+      hints:
+        - 看反比例的关系式：x × y = k。
+
+keyPoints:
+  - 比的前项相当于分数的分子、除法的被除数
+  - 比、分数、除法、百分数可以互相转化
+  - 正比例比值一定，反比例积一定
