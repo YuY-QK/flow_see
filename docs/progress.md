@@ -2,6 +2,15 @@
 
 ## 已完成
 
+- 2026-11-29：完成“3.3–3.8 批次开发、审查与修复”，小学数学 195 个知识点全部完成。
+  - 范围：8 个任务分支（`dev/phase3-lesson-measure`、`shapes-1`、`shapes-2`、`statistics`、`fraction-apply-1`、`fraction-apply-2`、`solids`、`review`）共 120 个知识点，由 antigravity 分工开发后合入 `develop`（课程目录的 3 处机械冲突已统一为只写 id）。
+  - 维护人审查：四项检查全通过；120 个知识点 `check:lessons` 全部通过；逐个查看三种宽度截图，发现并在 `dev/phase3-lesson-fixes` 修复以下问题：
+    - 零件与引擎：分数条/分数圆细分后涂色面积缩小（`take` 改为按原份数计）；文字上标前出现空隙（text、label、table 等共用的 `RichLine`）；钱币移入盘子时纸币和硬币叠在一起（按实际宽度依次排开）。
+    - 内容错误：`cuboid-features` 正方体标注、`decimal-point-move` 算式不跟着变、`rect-perimeter` 正方形算式、`line-chart-single` 两段同为最快、`proper-improper` 数轴点不动、`compare-size-weight` 天平空盘、`parallel-perpendicular` 垂线不与直线相交、`angle-measure-1` 量角器未对准顶点、`ratio-meaning` 字幕露出标记、`sector-intro` 提示把“周角”写成“圆周角”。
+    - 画面：`money-shopping-1`、`observe-directions`、`route-description` 的重叠。
+    - 规格：复习知识点 `related` 改为关联 3.3–3.7 新知识点；30 句超长讲解缩短到约 30 字以内；18 个原先不能换题的知识点改为参数化并配 2–4 组预设（`fraction-mixed`、`elapsed-days`、`sub-div-properties`、`fraction-divide`、`sector-intro`、`decimal-meaning`、`composite-area`、`average-apply`、`bar-chart`、`pie-chart`、`line-chart-single`、`line-chart-double`、`mixed-apply`、`simplify-common-denominator`、`fair-game`、`possibility-certain`、`perimeter-on-grid`、`rotation-90`）。
+  - 文档同步：《小学数学知识点开发文档》2.4 节与第 3 节 ✅、`packages/content/lessons/README.md` 已上线清单、《教学平台方案》0.3 节。
+
 - 2026-11-27：完成“3.2 批次（乘除与竖式）收尾与发布”。
   - 范围覆盖《小学数学知识点开发文档》第 3 节中 3.2 批次的 15 个知识点：二年级 `times-table-2-5`、`times-table-6-9`、`times-table-map`、`remainder-column`，三年级 `mult-column-1`、`div-column-1`、`div-column-zero`，四年级 `mult-3x2`、`div-2digit`、`div-adjust`、`mult-laws`、`decimal-add-sub`，五年级 `decimal-times-int`、`decimal-div-decimal`、`quotient-round-repeating`。
   - 走查方式：全部 15 个知识点通过 `pnpm check:lessons` Playwright 自动走查，并在 1280（电脑）、820（iPad）、390（手机）三种宽度下截图核对“看一看 / 跟着做 / 自己做”（含“自己做”最小/最大参数边界与预设切换），补充核查深色黑板主题可读性、右下角 50×50 菜单避让与提问前遮盖情况。
@@ -22,13 +31,9 @@
 
 ## 计划与检查点
 
-- 3.1 批次完成后的检查点验证（让孩子实际体验一周，收集新动手方式与讲解深度反馈）尚未记录结果，建议在大批量开发 3.3 之后的批次前补上。
-- 剩余 3.3–3.8 共 120 个知识点（其中 21 个已有草稿），所需零件均已在 `develop`，拆成 8 个任务分波并行：
-  - 第一波：A 3.3 常见的量（`dev/phase3-lesson-measure`，20）、B 3.4 一至四年级（`dev/phase3-lesson-shapes-1`，23）、C 3.4 五六年级（`dev/phase3-lesson-shapes-2`，13）、D 3.5 统计与概率（`dev/phase3-lesson-statistics`，16）。
-  - 第二波：E 3.6 三至五年级（`dev/phase3-lesson-fraction-apply-1`，15）、F 3.6 六年级（`dev/phase3-lesson-fraction-apply-2`，10）、G 3.7 立体图形（`dev/phase3-lesson-solids`，13）。
-  - 最后：H 3.8 收尾与总复习（`dev/phase3-lesson-review`，10），等前面全部合入 `develop` 后再做。
-- 各任务分支做完即单独验收、合入 `develop`；共享文档（本文件、《教学平台方案》、《小学数学知识点开发文档》、`packages/content/lessons/README.md`）由维护人在合并时统一更新。每个批次验收完后视情况把 `develop` 合到 `main` 上线。
+- 3.1 批次完成后的检查点验证（让孩子实际体验一周，收集新动手方式与讲解深度反馈）尚未记录结果，建议在上线 3.3–3.8 后一并进行。
+- 仍不能“换题”的知识点（“自己做”只有一道固定题），需要重新设计画面才能参数化，留作后续：`gcf`（韦恩图里因数个数随数变化）、`axis-symmetry`、`rotation-intro`、`route-description`、`tangram`、`cuboid-net`、`observe-reconstruct`（需要多套图形）、`possibility-size`（结果序列与统计图需一致）、`inverse-proportion`（提问答案与数值无关，换数意义不大）。
 
 ## 待办
 
-- 启动第一波任务 A–D。
+- 维护人确认后把 `develop` 合并到 `main`，上线 3.3–3.8 批次。
