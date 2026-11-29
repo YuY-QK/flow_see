@@ -15,6 +15,13 @@ recommended: true
 template: scene
 stage: { width: 800, height: 450 }
 
+params:
+  c: 1
+
+presets:
+  - { label: '第三袋摸红球', params: { c: 1 } }
+  - { label: '第三袋摸黄球', params: { c: 2 } }
+
 objects:
   - id: b1
     type: chance
@@ -74,13 +81,13 @@ steps:
     do:
       - set: { target: b2, draw: 3, duration: 3s, ease: linear }
 
-  - title: 不可能
-    say: 第三个袋子没有红球，不可能摸到红球。
+  - title: 第三个袋子
+    say: '{sel(c == 1, "第三个袋子没有红球，不可能摸到红球。", "第三个袋子全是黄球，一定摸到黄球。")}'
     try:
       choose:
-        answer: 不可能
+        answer: '{sel(c == 1, "不可能", "一定")}'
         options: [一定, 可能, 不可能]
-      task: 从第三个袋子里摸红球，结果是？
+      task: '从第三个袋子里摸{sel(c == 1, "红", "黄")}球，结果是？'
       hints:
         - 看看第三个袋子上面写着装了什么颜色的球。
     do:

@@ -12,22 +12,32 @@ related: [possibility-size]
 template: scene
 stage: { width: 800, height: 450 }
 
-params: {}
+params:
+  r: 3
+  y: 1
+derived:
+  h: (r + y) / 2
+
+presets:
+  - { label: '红 3 份、黄 1 份', params: { r: 3, y: 1 } }
+  - { label: '红 1 份、黄 3 份', params: { r: 1, y: 3 } }
+  - { label: '红 5 份、黄 1 份', params: { r: 5, y: 1 } }
+  - { label: '红 2 份、黄 4 份', params: { r: 2, y: 4 } }
 
 objects:
   - id: sp1
     type: chance
     kind: spinner
     items:
-      - { color: red, count: 3 }
-      - { color: yellow, count: 1 }
+      - { color: red, count: '{r}' }
+      - { color: yellow, count: '{y}' }
     at: [220, 240]
   - id: sp2
     type: chance
     kind: spinner
     items:
-      - { color: red, count: 2 }
-      - { color: yellow, count: 2 }
+      - { color: red, count: '{h}' }
+      - { color: yellow, count: '{h}' }
     at: [580, 240]
     hidden: true
   - id: rule
@@ -43,7 +53,7 @@ steps:
       - highlight: rule
       - highlight: sp1
   - title: 公平吗
-    say: 红色占 3 份，黄色只占 1 份，小明赢的可能性大，不公平。
+    say: '红色占 {r} 份，黄色占 {y} 份，{sel(r > y, "小明", "小红")}赢的可能性大，不公平。'
     do:
       - ask: true
     try:
@@ -54,7 +64,7 @@ steps:
       hints:
         - 两种颜色占的地方一样大吗？
   - title: 改一改
-    say: 改成红黄各 2 份，两人赢的可能性一样，就公平了。
+    say: '改成红黄各 {h} 份，两人赢的可能性一样，就公平了。'
     do:
       - show: sp2
       - ask: true
