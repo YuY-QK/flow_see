@@ -387,12 +387,22 @@ export function RichLine({
           );
         }
 
+        // 上标紧贴前面的字：前一段右对齐到估算的右边，上标左对齐，
+        // 这样字体实际宽度和估算有出入时，两段之间也不会空出一截
+        const next = parts[i + 1];
+        const prev = parts[i - 1];
+        const beforeSup =
+          sp.type === 'text' && next?.type === 'sup' && !next.blank && !/\s$/.test(spans[i].text);
+        const afterText =
+          sp.type === 'sup' && prev?.type === 'text' && !prev.blank && !/^\s/.test(spans[i].text);
+        const anchor = beforeSup ? 'end' : afterText ? 'start' : 'middle';
+        const ax = beforeSup ? sp.cx + sp.bw / 2 : afterText ? sp.cx - sp.bw / 2 : sp.cx;
         return sp.body ? (
           <text
             key={i}
-            x={sp.cx}
+            x={ax}
             y={sp.cy}
-            textAnchor="middle"
+            textAnchor={anchor}
             dominantBaseline="central"
             fontSize={sp.fontSize}
             fontWeight={weight}

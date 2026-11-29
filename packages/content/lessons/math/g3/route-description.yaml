@@ -61,9 +61,9 @@ objects:
   - id: n
     type: direction
     mode: compass
-    radius: 28
+    radius: 56
     showPointer: false
-    at: [705, 105]
+    at: [710, 120]
 
 steps:
   - title: 上学的路

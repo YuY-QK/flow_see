@@ -41,11 +41,11 @@ objects:
   - id: tray
     type: shape
     shape: rect
-    width: 260
+    width: 330
     height: 110
     fill: false
     color: line
-    at: [620, 150]
+    at: [600, 150]
   - id: eq
     type: text
     text: '10 − {p} = [{back}](blank)（元）'

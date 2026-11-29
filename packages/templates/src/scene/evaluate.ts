@@ -442,14 +442,22 @@ function apply(world: World, a: SceneAction, p: number, current: boolean, startW
                 const layout = moneyLayout(parent.props);
                 const slot = layout.slots.find((s) => s.index === subIdx);
                 if (slot) {
-                  const itemW = slot.box.w;
-                  const itemH = slot.box.h;
-                  const cols = Math.max(1, Math.floor(binBox.w / (itemW + 10)));
-                  const padX = (binBox.w - cols * (itemW + 10)) / 2;
-                  const c = idxInBin % cols;
-                  const r = Math.floor(idxInBin / cols);
-                  const targetX = binBox.x + Math.max(10, padX) + c * (itemW + 10);
-                  const targetY = binBox.y + 12 + r * (itemH + 10);
+                  // 按放进来的先后从左往右排，每张用它自己的实际宽度累加（纸币和硬币混放也不重叠），一行放不下就换行
+                  let targetX = binBox.x + 10;
+                  let targetY = binBox.y + 12;
+                  let rowH = 0;
+                  for (let k = 0; k <= idxInBin; k++) {
+                    const s2 = layout.slots.find((x) => x.index === binMovedList[k]);
+                    if (!s2) continue;
+                    if (targetX + s2.box.w > binBox.x + binBox.w - 4 && targetX > binBox.x + 10) {
+                      targetX = binBox.x + 10;
+                      targetY += rowH + 10;
+                      rowH = 0;
+                    }
+                    if (k === idxInBin) break;
+                    targetX += s2.box.w + 10;
+                    rowH = Math.max(rowH, s2.box.h);
+                  }
                   const startX = slot.box.x;
                   const startY = slot.box.y;
                   const curX = startX + (targetX - startX) * e;

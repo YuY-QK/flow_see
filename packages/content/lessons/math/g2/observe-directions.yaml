@@ -79,8 +79,8 @@ objects:
       - { asset: car-view-top, value: 3 }
     layout: row
     size: 90
-    gap: 10
-    at: [455, 305]
+    gap: 30
+    at: [235, 335]
     hidden: true
 
 steps:
@@ -112,6 +112,9 @@ steps:
       - hide: { target: vB, together: true }
       - hide: { target: vL, together: true }
       - hide: { target: vR, together: true }
+      - hide: { target: kF, together: true }
+      - hide: { target: kB, together: true }
+      - hide: { target: kR, together: true }
       - show: opts
       - ask: true
       - highlight: opts.2
