@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: 24-hour
+title: 24 时计时法
+summary: 一天 24 小时，下午几时就是“几 + 12”时
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [24时计时法, 普通计时法, 时间]
+cover: { text: 下午3时=15时 }
+related: [elapsed-time, clock-basics]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  h: 3
+
+explore:
+  - { param: h, control: slider, label: 下午几时, min: 1, max: 11 }
+
+objects:
+  - id: clk
+    type: clock
+    time: 0
+    hour24: true
+    radius: 130
+    at: [180, 210]
+  - id: day
+    type: numberline
+    from: 0
+    to: 24
+    step: 1
+    labelEvery: 2
+    length: 420
+    layers:
+      - { labels: integer, step: 12 }
+    pointer: 0
+    at: [340, 320]
+  - id: ans
+    type: text
+    text: '下午 {h} 时 = [{h + 12}](blank) 时'
+    size: 34
+    at: [560, 120]
+
+steps:
+  - title: 一天两圈
+    say: 一天里，时针在钟面上走两圈，共 24 小时。
+    do:
+      - set: { target: clk, time: 1440, duration: 6s, ease: linear }
+      - set: { target: day, pointer: 24, duration: 6s, ease: linear, together: true }
+  - title: 第一圈
+    say: 从半夜 0 时到中午 12 时，是第一圈。
+    do:
+      - set: { target: clk, time: 720, duration: 1.5s, ease: linear }
+      - set: { target: day, pointer: 12, duration: 1.5s, ease: linear, together: true }
+  - title: 第二圈
+    say: 中午以后的第二圈，接着记作 13 时、14 时……24 时。
+    do:
+      - highlight: clk
+  - title: 下午 {h} 时
+    say: 下午 {h} 时，就是 {h} + 12 = {h + 12} 时。
+    do:
+      - set: { target: clk, time: '{(h + 12) * 60}', duration: 1.5s, ease: linear }
+      - set: { target: day, pointer: '{h + 12}', duration: 1.5s, ease: linear, together: true }
+      - ask: true
+      - set: { target: ans, text: '下午 {h} 时 = {h + 12} 时' }
+    try:
+      task: 下午 {h} 时用 24 时计时法是几时？
+      choose:
+        answer: '{h + 12}'
+        options: ['{h}', '{h + 12}', '{h + 10}']
+
+keyPoints:
+  - 24 时计时法一天从 0 时到 24 时
+  - 下午和晚上的时刻，用“几时 + 12”表示

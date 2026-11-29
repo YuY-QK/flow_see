@@ -180,9 +180,9 @@
 - 元信息：summary：1 吨 = 1000 千克，称很重的东西用吨；tags [吨, 千克, 质量单位, 换算]；cover “1t=1000kg”；related [gram-kilogram]
 - 舞台：800 × 400；无参数
 - 零件：
-  - `bags` = item-set，items `[{ repeat: 10, asset: rice-bag, label: '100 千克' }]`，layout grid，cols 5，size 70，at [60, 60]
-  - `truck` = image asset truck，width 220，height 130，at [620, 160]
-  - `eq` = text，`'1 吨 = [1000](blank) 千克'`，size 40，at [400, 360]
+  - `bags` = item-set，items `[{ repeat: 10, asset: rice-bag, label: '100 千克' }]`，layout grid，cols 5，size 64，gap 28，at [50, 55]
+  - `truck` = image asset truck，width 220，height 130，at [640, 155]
+  - `eq` = text，`'1 吨 = [1000](blank) 千克'`，size 40，at [400, 355]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -195,11 +195,11 @@
 ### `elapsed-time` 秒的认识与经过时间
 - 位置：三上 · `time-2` · 3.3 · clock、numberline（time）、F2（hm）
 - 元信息：summary：先算到整时，再加剩下的分；tags [经过时间, 时间计算, 秒]；cover “8:30→9:15”；related [hour-minute-second, 24-hour]；recommended
-- 舞台：800 × 420；params `s: 510`、`e: 555`（分钟，8:30、9:15）；derived `h1: ceil(s / 60) * 60`、`d1: h1 - s`、`d2: e - h1`、`d: e - s`；explore s 滑块“开始” 420–700（步长 5），e 滑块“结束” `s + 10`–`s + 115`（步长 5）（检查：e 必须跨过整点——用 `min: '{ceil(s / 60) * 60 + 5}'` 保证）
+- 舞台：800 × 420；params `s: 510`、`e: 555`（分钟，8:30、9:15）；derived `h1: floor(s / 60) * 60 + 60`、`d1: h1 - s`、`d2: e - h1`、`d: e - s`；explore s 滑块“开始” 420–700（步长 5），e 滑块“结束” `floor(s / 60) * 60 + 65`–`floor(s / 60) * 60 + 120`（步长 5）
 - 零件：
-  - `clk` = clock，time `{s}`，radius 120，at [180, 200]
-  - `line` = numberline，from `{floor(s / 60) * 60}`，to `{floor(s / 60) * 60 + 120}`，step 5，labelEvery 6，labels time，length 480，pointer `{s}`，at [300, 330]
-  - `eq` = text，`'{d1} + {d2} = [{d}](blank) 分'`，size 36，at [560, 160]
+  - `clk` = clock，time `{s}`，radius 115，at [170, 190]
+  - `line` = numberline，from `{floor(s / 60) * 60}`，to `{floor(s / 60) * 60 + 120}`，step 5，labelEvery 6，labels time，length 460，pointer `{s}`，at [300, 340]
+  - `eq` = text，`'{d1} + {d2} = [{d}](blank) 分'`，size 34，at [540, 130]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -412,8 +412,8 @@
 - 元信息：summary：一年 12 个月，大月 31 天，小月 30 天，2 月特殊；tags [年月日, 大月, 小月, 日历]；cover “大月小月”；related [leap-year, elapsed-days]；recommended
 - 舞台：800 × 450；params `y: 2026`
 - 零件：
-  - `cal` = calendar，year `{y}`，month all，show 0，at [70, 50]
-  - `fist` = image asset fist-months（拳头记忆法示意图），width 220，height 160，at [620, 300]，hidden
+  - `cal` = calendar，year `{y}`，month all，show 0，at [70, 45]
+  - `fist` = image asset fist-months（拳头记忆法示意图），width 220，height 160，at [620, 290]，hidden
   - `q` = text，`'大月有 [7](blank) 个'`，size 30，at [620, 120]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
@@ -431,13 +431,13 @@
 ### `leap-year` 平年和闰年
 - 位置：三下 · `ymd` · 3.3 · calendar、numberline
 - 元信息：summary：公历年份是 4 的倍数一般是闰年，整百年份要是 400 的倍数；tags [闰年, 平年, 2月29日]；cover “2月29日”；related [year-month-day]；recommended
-- 舞台：800 × 420；params `y: 2024`；derived `leap: (y % 4 == 0 && y % 100 != 0) || y % 400 == 0`；explore y 滑块“年份” 1900–2100
+- 舞台：800 × 450；params `y: 2024`；derived `leap: (y % 4 == 0 && y % 100 != 0) || y % 400 == 0`；explore y 滑块“年份” 1900–2100
 - 零件：
-  - `orbit` = text，`'地球绕太阳一圈 ≈ 365 天 5 时 48 分 46 秒'`，size 26，at [400, 50]
-  - `years` = numberline，from 2021，to 2025，step 1，labelEvery 1，length 600，at [100, 160]
-  - `acc` = text，`'每年多约 6 小时 × 4 = 约 1 天'`，size 26，at [400, 230]，hidden
-  - `feb` = calendar，year `{y}`，month 2，cell 36，at [80, 270]
-  - `ans` = text，`'{y} 年是 [{sel(leap, '闰年', '平年')}](blank)'`，size 32，at [580, 330]
+  - `orbit` = text，`'地球绕太阳一圈 ≈ 365 天 5 时 48 分 46 秒'`，size 24，at [430, 56]
+  - `years` = numberline，from 2021，to 2025，step 1，labelEvery 1，length 560，at [120, 132]
+  - `acc` = text，`'每年多约 6 小时 × 4 = 约 1 天'`，size 24，at [400, 198]，hidden
+  - `feb` = calendar，year `{y}`，month 2，cell 32，at [90, 232]
+  - `ans` = text，`'{y} 年是 [{sel(leap, '闰年', '平年')}](blank)'`，size 32，at [560, 330]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -455,7 +455,7 @@
 - 舞台：800 × 420；params `h: 3`；explore h 滑块“下午几时” 1–11
 - 零件：
   - `clk` = clock，time 0，hour24 true，radius 130，at [180, 210]
-  - `day` = numberline，from 0，to 24，step 1，labelEvery 2，length 480，layers [{ labels: integer, step: 12 }]（第二行只标 0、12、24），pointer 0，at [300, 340]
+  - `day` = numberline，from 0，to 24，step 1，labelEvery 2，length 420，layers [{ labels: integer, step: 12 }]（第二行只标 0、12、24），pointer 0，at [340, 320]
   - `ans` = text，`'下午 {h} 时 = [{h + 12}](blank) 时'`，size 34，at [560, 120]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
@@ -472,8 +472,8 @@
 - 元信息：summary：数经过的天数，跨月要看上个月有几天；tags [经过天数, 日历, 年月日]；cover “5.28→6.3”；related [year-month-day]
 - 舞台：800 × 420；无参数（5 月 28 日到 6 月 3 日，首尾都算是 7 天）
 - 零件：
-  - `may` = calendar，year 2026，month 5，marks [[5, 28], [5, 29], [5, 30], [5, 31]]，cell 40，at [40, 40]
-  - `jun` = calendar，year 2026，month 6，marks [[6, 1], [6, 2], [6, 3]]，cell 40，at [420, 40]
+  - `may` = calendar，year 2026，month 5，marks [[5, 28], [5, 29], [5, 30], [5, 31]]，cell 40，at [60, 40]
+  - `jun` = calendar，year 2026，month 6，marks [[6, 1], [6, 2], [6, 3]]，cell 40，at [440, 40]
   - `eq` = text，`'4 + 3 = [7](blank)（天）'`，size 34，at [400, 380]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
@@ -492,8 +492,8 @@
 - 零件：
   - `coins` = money，items [0.1 ×10]（写 10 个 0.1），layout row，size 0.9，show `{k}`，at [40, 60]
   - `bar` = fraction-bar，parts 10，take `{k}`，width 500，height 44，at [300, 170]
-  - `r` = ruler，from 0，to 10，unit dm，length 500，at [50, 230]
-  - `eq` = text，`'{k} 角 = [{k}/10](frac) 元 = [0.{k}](blank) 元'`，size 34，at [400, 360]
+  - `r` = ruler，from 0，to 10，unit dm，length 500，minor 1，at [50, 235]
+  - `eq` = text，`'{k} 角 = [{k}/10](frac) 元 = [0.{k}](blank) 元'`，size 34，at [400, 365]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -509,15 +509,15 @@
 - 元信息：summary：元和元加、角和角加，就是小数点对齐；tags [小数加法, 小数减法, 小数点对齐]；cover “2.5+3.8”；related [decimal-intro, decimal-add-sub]
 - 舞台：800 × 420；params `a: 2.5`、`b: 3.8`；presets `{2.5, 3.8}`、`{4.6, 1.2}`、`{0.7, 3.5}`
 - 零件：
-  - `calc` = column-calc，a `{a}`，b `{b}`，op +，decimals [1, 1]，show 0，at [300, 200]
-  - `say` = text，`'{a} 元 + {b} 元 = [{a + b}](blank) 元'`，size 34，at [560, 360]
+  - `calc` = column-calc，a `{a}`，b `{b}`，op +，decimals [1, 1]，show 0，at [300, 190]
+  - `say` = text，`'{a} 元 + {b} 元 = [{a + b}](blank) 元'`，size 34，at [460, 360]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 买两样 | 一支笔 {a} 元，一个本子 {b} 元，一共多少元？ | 高亮 say | — |
 | 2 | 对齐 | 元对着元，角对着角，就是小数点对齐。 | 高亮 calc | — |
 | 3 | 先算角 | 先算十分位（角）。 | ‖ calc.show → 1 | choose 答案 {digit(a + b, -1)}（min 0，max 9）“十分位写几？”；提示：满十向个位进 1。 |
-| 4 | 再算元 | 再算个位（元），点上小数点。 | calc.show → 3 ‖ say.text → `'{a} 元 + {b} 元 = {a + b} 元'` | choose 答案 {a + b}（选项 `{a + b}`、`{(a + b) * 10}`、`{a + b + 1}`） |
+| 4 | 再算元 | 再算个位（元），点上小数点。 | ‖ calc.show → 3 ＋ say.text → `'{a} 元 + {b} 元 = {a + b} 元'` | choose 答案 {a + b}（选项 `{a + b}`、`{(a + b) * 10}`、`{a + b + 1}`）“{a} + {b} 等于多少？” |
 
 - 要点：小数加减，小数点要对齐；从低位算起，满十进一
 

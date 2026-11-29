@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: decimal-add-sub-1
+title: 简单小数加减
+summary: 元和元加、角和角加，就是小数点对齐
+status: published
+reviewedAt: '2026-11-28'
+duration: 1分钟
+tags: [小数加法, 小数减法, 小数点对齐]
+cover: { text: 2.5+3.8 }
+related: [decimal-intro, decimal-add-sub]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  a: 2.5
+  b: 3.8
+
+presets:
+  - { label: '2.5 + 3.8', params: { a: 2.5, b: 3.8 } }
+  - { label: '4.6 + 1.2', params: { a: 4.6, b: 1.2 } }
+  - { label: '0.7 + 3.5', params: { a: 0.7, b: 3.5 } }
+
+objects:
+  - id: calc
+    type: column-calc
+    a: '{a}'
+    b: '{b}'
+    op: +
+    decimals: [1, 1]
+    show: 0
+    at: [300, 190]
+  - id: say
+    type: text
+    text: '{a} 元 + {b} 元 = [{a + b}](blank) 元'
+    size: 34
+    at: [460, 360]
+
+steps:
+  - title: 买两样
+    say: 一支笔 {a} 元，一个本子 {b} 元，一共多少元？
+    do:
+      - highlight: say
+  - title: 对齐
+    say: 元对着元，角对着角，就是小数点对齐。
+    do:
+      - highlight: calc
+  - title: 先算角
+    say: 先算十分位（角）。
+    do:
+      - ask: true
+      - set: { target: calc, show: 1 }
+    try:
+      task: 十分位写几？
+      choose:
+        answer: '{digit(a + b, -1)}'
+        min: 0
+        max: 9
+      hints:
+        - 满十向个位进 1。
+  - title: 再算元
+    say: 再算个位（元），点上小数点。
+    do:
+      - ask: true
+      - set: { target: calc, show: 3 }
+      - set: { target: say, text: '{a} 元 + {b} 元 = {a + b} 元', together: true }
+    try:
+      task: '{a} + {b} 等于多少？'
+      choose:
+        answer: '{a + b}'
+        options: ['{a + b}', '{(a + b) * 10}', '{a + b + 1}']
+
+keyPoints:
+  - 小数加减，小数点要对齐
+  - 从低位算起，满十进一

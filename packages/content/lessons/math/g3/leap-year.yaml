@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: leap-year
+title: 平年和闰年
+summary: 公历年份是 4 的倍数一般是闰年，整百年份要是 400 的倍数
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [闰年, 平年, 2月29日]
+cover: { text: 2月29日 }
+related: [year-month-day]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  y: 2024
+derived:
+  leap: (y % 4 == 0 && y % 100 != 0) || y % 400 == 0
+
+explore:
+  - { param: y, control: slider, label: 年份, min: 1900, max: 2100 }
+
+objects:
+  - id: orbit
+    type: text
+    text: 地球绕太阳一圈 ≈ 365 天 5 时 48 分 46 秒
+    size: 24
+    at: [430, 56]
+  - id: years
+    type: numberline
+    from: 2021
+    to: 2025
+    step: 1
+    labelEvery: 1
+    length: 560
+    at: [120, 132]
+  - id: acc
+    type: text
+    text: 每年多约 6 小时 × 4 = 约 1 天
+    size: 24
+    at: [400, 198]
+    hidden: true
+  - id: feb
+    type: calendar
+    year: '{y}'
+    month: 2
+    cell: 32
+    at: [90, 232]
+  - id: ans
+    type: text
+    text: "{y} 年是 [{sel(leap, '闰年', '平年')}](blank)"
+    size: 32
+    at: [560, 330]
+
+steps:
+  - title: 一年的时间
+    say: 地球绕太阳一圈，大约是 365 天又将近 6 小时。
+    do:
+      - highlight: orbit
+  - title: 攒出一天
+    say: 每年多出将近 6 小时，4 年攒起来差不多一天。
+    do:
+      - repeat: 4
+        do:
+          - hop: { target: years, from: '{2020 + i}', to: '{2021 + i}' }
+      - show: acc
+  - title: 2 月 29 日
+    say: 多出的一天加在 2 月，这一年有 366 天，叫闰年。
+    do:
+      - highlight: feb
+  - title: 怎么判断
+    say: 年份是 4 的倍数一般是闰年；整百的年份要是 400 的倍数才是闰年。
+    do:
+      - highlight: ans
+  - title: 判断一下
+    say: "{y} 年是{sel(leap, '闰年', '平年')}。"
+    do:
+      - ask: true
+      - set: { target: ans, text: "{y} 年是 {sel(leap, '闰年', '平年')}" }
+    try:
+      task: '{y} 年是平年还是闰年？'
+      choose:
+        answer: "{sel(leap, '闰年', '平年')}"
+        options: [闰年, 平年]
+      hints:
+        - "{sel(y % 100 == 0, '整百的年份看能不能被 400 整除。', '看能不能被 4 整除。')}"
+
+keyPoints:
+  - 平年 365 天，2 月 28 天；闰年 366 天，2 月 29 天
+  - 公历年份是 4 的倍数的一般是闰年
+  - 整百年份必须是 400 的倍数才是闰年

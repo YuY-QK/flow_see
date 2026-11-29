@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: ton
+title: 吨与千克的换算
+summary: 1 吨 = 1000 千克，称很重的东西用吨
+status: published
+reviewedAt: '2026-11-28'
+duration: 1分钟
+tags: [吨, 千克, 质量单位, 换算]
+cover: { text: 1t=1000kg }
+related: [gram-kilogram]
+
+template: scene
+stage: { width: 800, height: 400 }
+
+objects:
+  - id: bags
+    type: item-set
+    items:
+      - { repeat: 10, asset: rice-bag, label: '100 千克' }
+    layout: grid
+    cols: 5
+    size: 64
+    gap: 28
+    at: [50, 55]
+  - id: truck
+    type: image
+    asset: truck
+    width: 220
+    height: 130
+    at: [640, 155]
+  - id: eq
+    type: text
+    text: '1 吨 = [1000](blank) 千克'
+    size: 40
+    at: [400, 355]
+
+steps:
+  - title: 一袋大米
+    say: 一大袋大米重 100 千克。
+    do:
+      - highlight: bags.1
+  - title: 十袋
+    say: 10 袋是 1000 千克，就是 1 吨。
+    do:
+      - highlight: bags
+      - ask: true
+      - set: { target: eq, text: '1 吨 = 1000 千克' }
+    try:
+      task: 10 袋 100 千克的大米重多少千克？
+      choose:
+        answer: 1000
+        options: [100, 1000, 10000]
+  - title: 用吨的地方
+    say: 称货车、轮船上很重的东西，常用吨作单位。
+    do:
+      - highlight: truck
+
+keyPoints:
+  - 1 吨 = 1000 千克
+  - 计量很重的物品，常用吨作单位

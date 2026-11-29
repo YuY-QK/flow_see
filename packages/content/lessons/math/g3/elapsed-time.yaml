@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: elapsed-time
+title: 秒的认识与经过时间
+summary: 先算到整时，再加剩下的分
+status: published
+reviewedAt: '2026-11-28'
+duration: 2分钟
+tags: [经过时间, 时间计算, 秒]
+cover: { text: '8:30→9:15' }
+related: [hour-minute-second, 24-hour]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  s: 510
+  e: 555
+derived:
+  h1: floor(s / 60) * 60 + 60
+  d1: h1 - s
+  d2: e - h1
+  d: e - s
+
+explore:
+  - { param: s, control: slider, label: 开始, min: 420, max: 700, step: 5 }
+  - { param: e, control: slider, label: 结束, min: '{floor(s / 60) * 60 + 65}', max: '{floor(s / 60) * 60 + 120}', step: 5 }
+
+objects:
+  - id: clk
+    type: clock
+    time: '{s}'
+    radius: 115
+    at: [170, 190]
+  - id: line
+    type: numberline
+    from: '{floor(s / 60) * 60}'
+    to: '{floor(s / 60) * 60 + 120}'
+    step: 5
+    labelEvery: 6
+    labels: time
+    length: 460
+    pointer: '{s}'
+    at: [300, 340]
+  - id: eq
+    type: text
+    text: '{d1} + {d2} = [{d}](blank) 分'
+    size: 34
+    at: [540, 130]
+
+steps:
+  - title: 从几点到几点
+    say: 从 {time(s)} 到 {time(e)}，经过多长时间？
+    do:
+      - highlight: clk
+      - highlight: line
+  - title: 先到整时
+    say: 先走到整时 {time(h1)}，经过 {d1} 分。
+    do:
+      - set: { target: clk, time: '{h1}', duration: 2s, ease: linear }
+      - hop: { target: line, from: '{s}', to: '{h1}', label: '{d1} 分', together: true }
+  - title: 再走一段
+    say: 再到 {time(e)}，又经过 {d2} 分。
+    do:
+      - set: { target: clk, time: '{e}', duration: 2s, ease: linear }
+      - hop: { target: line, from: '{h1}', to: '{e}', label: '{d2} 分', together: true }
+  - title: 合起来
+    say: 合起来是 {d} 分。
+    do:
+      - ask: true
+      - set: { target: eq, text: '{d1} + {d2} = {d} 分' }
+    try:
+      task: 一共经过多少分？
+      choose:
+        answer: '{d}'
+        min: 10
+        max: 120
+      hints:
+        - '{d1} + {d2}。'
+
+keyPoints:
+  - 计算经过的时间，可以先算到整时，再加上剩下的部分
+  - 也可以用结束时刻减开始时刻

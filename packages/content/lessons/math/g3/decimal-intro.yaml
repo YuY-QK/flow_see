@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+id: decimal-intro
+title: 一位小数的意义、读写
+summary: 十分之几可以写成零点几
+status: published
+reviewedAt: '2026-11-28'
+duration: 1分钟
+tags: [小数, 一位小数, 十分之几, 小数点]
+cover: { text: '0.3' }
+related: [fraction-intro, decimal-meaning, money-intro]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  k: 3
+
+explore:
+  - { param: k, control: slider, label: 几角, min: 1, max: 9 }
+
+objects:
+  - id: coins
+    type: money
+    items: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+    layout: row
+    size: 0.9
+    show: '{k}'
+    at: [40, 60]
+  - id: bar
+    type: fraction-bar
+    parts: 10
+    take: '{k}'
+    width: 500
+    height: 44
+    at: [300, 170]
+  - id: r
+    type: ruler
+    from: 0
+    to: 10
+    unit: dm
+    length: 500
+    minor: 1
+    at: [50, 235]
+  - id: eq
+    type: text
+    text: '{k} 角 = [{k}/10](frac) 元 = [0.{k}](blank) 元'
+    size: 34
+    at: [400, 365]
+
+steps:
+  - title: 1 元分 10 份
+    say: 1 元 = 10 角，1 角是 1 元的十分之一。
+    do:
+      - set: { target: coins, show: 10, duration: 1.5s }
+      - set: { target: coins, show: '{k}', duration: 0.8s }
+  - title: 几角是几元
+    say: '{k} 角是十分之 {k} 元。'
+    do:
+      - highlight: bar
+  - title: 写成小数
+    say: 十分之 {k} 元，也可以写成 0.{k} 元，读作零点{cn(k)}。
+    do:
+      - ask: true
+      - set: { target: eq, text: '{k} 角 = [{k}/10](frac) 元 = 0.{k} 元' }
+    try:
+      task: '{k} 角是多少元？'
+      choose:
+        answer: '0.{k}'
+        options: ['0.{k}', '{k}.0', '0.0{k}']
+  - title: 尺子上的小数
+    say: 1 米分成 10 份，1 份是 1 分米，也就是 0.1 米。
+    do:
+      - highlight: r
+
+keyPoints:
+  - 十分之几可以写成一位小数
+  - '0.{k} 读作零点{cn(k)}'
+  - '{k} 角 = 0.{k} 元'

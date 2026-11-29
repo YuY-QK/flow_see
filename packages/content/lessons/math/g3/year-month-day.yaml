@@ -1,10 +1,9 @@
-# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
-# 年、月、日：一年 12 个月，大月 31 天，小月 30 天，2 月特殊。
-# 样板知识点（status: draft，任务卡 B11）
+# yaml-language-server: $schema=../../../schemas/lesson.schema.json
 id: year-month-day
-title: 年、月、日
+title: 年、月、日（大月、小月）
 summary: 一年 12 个月，大月 31 天，小月 30 天，2 月特殊
-status: draft
+status: published
+reviewedAt: '2026-11-28'
 duration: 2分钟
 tags: [年月日, 大月, 小月, 日历]
 cover: { step: 2, text: 大月小月 }
@@ -26,7 +25,14 @@ objects:
     year: '{y}'
     month: all
     show: 0
-    at: [70, 50]
+    at: [70, 45]
+  - id: fist
+    type: image
+    asset: fist-months
+    width: 220
+    height: 160
+    at: [620, 290]
+    hidden: true
   - id: q
     type: text
     text: '大月有 [7](blank) 个'
@@ -57,6 +63,33 @@ steps:
           - cal.month.6
           - cal.month.9
           - cal.month.11
+  - title: 2 月
+    say: "2 月特殊，{y} 年 2 月有 {sel(isLeap, '29', '28')} 天。"
+    do:
+      - highlight: cal.month.2
+  - title: 拳头记
+    say: 用拳头记：凸起的是大月，凹下的是小月。
+    do:
+      - show: fist
+  - title: 点一点
+    say: 一共有 7 个大月。
+    do:
+      - ask: true
+      - set: { target: q, text: '大月有 7 个' }
+    try:
+      task: 点出所有的大月。
+      tap:
+        answer:
+          - cal.month.1
+          - cal.month.3
+          - cal.month.5
+          - cal.month.7
+          - cal.month.8
+          - cal.month.10
+          - cal.month.12
+        among: ['cal.month.*']
+      hints:
+        - 31 天的就是大月。
 
 keyPoints:
   - 一年有 12 个月

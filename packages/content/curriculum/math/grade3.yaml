@@ -39,13 +39,13 @@ units:
     term: 1
     domain: number
     lessons:
-      - { id: ton, title: 吨与千克的换算 }
+      - ton
   - id: time-2
     title: 时间的计算
     term: 1
     domain: number
     lessons:
-      - { id: elapsed-time, title: 秒的认识与经过时间 }
+      - elapsed-time
   - id: lines-angles-1
     title: 线与角
     term: 1
@@ -88,17 +88,17 @@ units:
     term: 2
     domain: number
     lessons:
-      - { id: year-month-day, title: 年、月、日（大月、小月） }
-      - { id: leap-year, title: 平年和闰年 }
-      - { id: 24-hour, title: 24 时计时法 }
-      - { id: elapsed-days, title: 经过的天数、计算年龄 }
+      - year-month-day
+      - leap-year
+      - 24-hour
+      - elapsed-days
   - id: decimal-intro
     title: 小数的初步认识
     term: 2
     domain: number
     lessons:
-      - { id: decimal-intro, title: 一位小数的意义、读写 }
-      - { id: decimal-add-sub-1, title: 简单小数加减 }
+      - decimal-intro
+      - decimal-add-sub-1
   - id: directions-8
     title: 位置与方向（一）
     term: 2
