@@ -3,7 +3,8 @@
 id: route-description
 title: 描述简单路线
 summary: 说清楚从哪里出发、向哪个方向走、走多远、到哪里
-status: draft
+status: published
+reviewedAt: '2026-11-29'
 duration: 2分钟
 tags: [路线, 方向, 位置]
 cover: { text: 路线图 }
@@ -17,60 +18,52 @@ objects:
     type: coordinate-grid
     cols: 12
     rows: 8
-    cell: 50
+    cell: 48
     origin: top-left
     color: line
-    at: [100, 30]
+    at: [40, 30]
   - id: home
     type: image
     asset: home
-    width: 60
-    height: 60
-    at: [150, 380]
+    width: 56
+    height: 56
+    at: [88, 366]
   - id: shop
     type: image
     asset: shop
-    width: 60
-    height: 60
-    at: [350, 380]
+    width: 56
+    height: 56
+    at: [280, 366]
   - id: park
     type: image
     asset: park
-    width: 60
-    height: 60
-    at: [350, 180]
+    width: 56
+    height: 56
+    at: [280, 174]
   - id: school
     type: image
     asset: school
-    width: 60
-    height: 60
-    at: [650, 180]
-  - id: route1
-    type: line
-    from: [150, 380]
-    to: [350, 380]
+    width: 56
+    height: 56
+    at: [568, 174]
+  - id: route
+    type: path
+    points: [[88, 366], [280, 366], [280, 174], [568, 174]]
+    draw: 0
     width: 6
-    color: accent
-    hidden: true
-  - id: route2
-    type: line
-    from: [350, 380]
-    to: [350, 180]
-    width: 6
-    color: accent
-    hidden: true
+    lengths: ['200 米', '200 米', '300 米']
   - id: kid
     type: image
     asset: kid-walk
-    width: 40
-    height: 40
-    at: [150, 380]
+    width: 38
+    height: 38
+    at: [88, 366]
   - id: n
-    type: label
-    text: 'N ↑'
-    size: 24
-    at: [740, 70]
-    color: ink
+    type: direction
+    mode: compass
+    radius: 28
+    showPointer: false
+    at: [705, 105]
 
 steps:
   - title: 上学的路
@@ -82,16 +75,14 @@ steps:
   - title: 第一段
     say: 从家向东走 200 米到商店。
     do:
-      - show: route1
-      - move: { target: kid, to: [350, 380], duration: 1s }
-      - highlight: shop
+      - follow: { target: kid, path: [[88, 366], [280, 366]] }
+      - set: { target: route, draw: 0.29, together: true, duration: 1.2s }
   - title: 第二段
-    say: 到了商店，小明接下来该往哪个方向走去公园？
+    say: 再向北走 200 米到公园。
     do:
-      - show: route2
-      - move: { target: kid, to: [350, 180], duration: 1s }
-      - highlight: park
       - ask: true
+      - follow: { target: kid, path: [[280, 366], [280, 174]] }
+      - set: { target: route, draw: 0.57, together: true, duration: 1.2s }
     try:
       task: 从商店到公园，向哪个方向走？
       choose:
@@ -99,6 +90,15 @@ steps:
         options: [东, 南, 西, 北]
       hints:
         - 地图上往上是北。
+  - title: 第三段
+    say: 最后向东走 300 米到学校。
+    do:
+      - follow: { target: kid, path: [[280, 174], [568, 174]] }
+      - set: { target: route, draw: 1, together: true, duration: 1.8s }
+  - title: 回家
+    say: 放学回家，方向都反过来：先向西，再向南，再向西。
+    do:
+      - highlight: route
 
 keyPoints:
   - 描述路线要说清：从哪里出发，向什么方向走，走多远，到达哪里

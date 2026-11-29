@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: parallelogram-trapezoid
+title: 平行四边形、梯形的特征
+summary: 平行四边形两组对边分别平行，容易变形；梯形只有一组对边平行
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [平行四边形, 梯形, 四边形, 对边平行]
+cover: { text: ▱ ⏢ }
+related: [parallel-perpendicular, parallelogram-height, parallelogram-area]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: frame
+    type: polygon
+    points: [[100, 120], [340, 120], [340, 260], [100, 260]]
+    fill: false
+    color: blue
+  - id: trap
+    type: polygon
+    points: [[460, 260], [700, 260], [640, 120], [520, 120]]
+    color: orange
+    hidden: true
+  - id: shapes
+    type: item-set
+    items:
+      - { asset: para-a, tags: { kind: para } }
+      - { asset: para-b, tags: { kind: para } }
+      - { asset: trap-a, tags: { kind: trap } }
+      - { asset: trap-b, tags: { kind: trap } }
+      - { asset: rect, tags: { kind: para } }
+      - { asset: quad, tags: { kind: none } }
+    layout: row
+    size: 64
+    gap: 14
+    at: [160, 110]
+    hidden: true
+  - id: b1
+    type: shape
+    shape: rect
+    width: 250
+    height: 110
+    fill: false
+    color: blue
+    at: [150, 330]
+    hidden: true
+  - id: b2
+    type: shape
+    shape: rect
+    width: 190
+    height: 110
+    fill: false
+    color: orange
+    at: [415, 330]
+    hidden: true
+  - id: b3
+    type: shape
+    shape: rect
+    width: 170
+    height: 110
+    fill: false
+    color: gray
+    at: [645, 330]
+    hidden: true
+  - id: bl1
+    type: label
+    text: 平行四边形
+    at: [150, 252]
+    hidden: true
+  - id: bl2
+    type: label
+    text: 梯形
+    at: [415, 252]
+    hidden: true
+  - id: bl3
+    type: label
+    text: 都不是
+    at: [645, 252]
+    hidden: true
+
+steps:
+  - title: 拉一拉
+    say: 长方形框架拉一拉，变成平行四边形。
+    do:
+      - set: { target: frame, points: [[140, 120], [380, 120], [340, 260], [100, 260]], duration: 1.5s }
+  - title: 对边平行
+    say: 平行四边形两组对边分别平行，而且相等。
+    do:
+      - highlight: frame.e1
+      - highlight: { target: frame.e3, together: true }
+      - highlight: frame.e2
+      - highlight: { target: frame.e4, together: true }
+  - title: 容易变形
+    say: 平行四边形容易变形，伸缩门就用了这个特点。
+    do:
+      - set: { target: frame, points: [[180, 120], [420, 120], [340, 260], [100, 260]], duration: 1s }
+      - set: { target: frame, points: [[140, 120], [380, 120], [340, 260], [100, 260]], duration: 0.8s }
+  - title: 梯形
+    say: 只有一组对边平行的四边形是梯形。
+    do:
+      - show: trap
+      - highlight: trap.e1
+      - highlight: { target: trap.e3, together: true }
+  - title: 分一分
+    say: 把这些图形分到对应的类里。
+    do:
+      - hide: [frame, trap]
+      - show: shapes
+      - show: { target: [b1, b2, b3, bl1, bl2, bl3], together: true }
+      - ask: true
+      - move: { target: shapes.1, to: b1 }
+      - move: { target: shapes.2, to: b1 }
+      - move: { target: shapes.3, to: b2 }
+      - move: { target: shapes.4, to: b2 }
+      - move: { target: shapes.5, to: b1 }
+      - move: { target: shapes.6, to: b3 }
+    try:
+      task: 把图形分一分。
+      sort:
+        from: shapes
+        by: kind
+        bins:
+          para: b1
+          trap: b2
+          none: b3
+      hints:
+        - 数一数有几组对边平行。
+
+keyPoints:
+  - 两组对边分别平行的四边形叫平行四边形
+  - 只有一组对边平行的四边形叫梯形
+  - 平行四边形容易变形

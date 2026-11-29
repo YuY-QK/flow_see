@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/lesson.schema.json
 # 用量角器量角：中心对顶点，0 刻度线对一条边，看另一条边；从 0 起的那一圈读数。
-# 样板知识点（status: draft，任务卡 B15）
 id: protractor-use
 title: 用量角器量角
 summary: 中心对顶点，0 刻度线对一条边，看另一条边；从 0 起的那一圈读数
-status: draft
-duration: 1.5分钟
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
 tags: [量角器, 量角, 度数, 内圈, 外圈]
 cover: { text: 量角器 }
 related: [angle-measure-1, draw-angle]
@@ -28,16 +28,16 @@ explore:
 objects:
   - id: prot
     type: protractor
-    radius: 200
+    radius: 190
     rotate: 30
-    at: [500, 300]
+    at: [500, 290]
   - id: ang
     type: angle
     from: 0
     size: '{g}'
-    length: 260
+    length: 250
     arc: false
-    at: [300, 330]
+    at: [300, 350]
   - id: ans
     type: text
     text: '这个角是 [{g}](blank)°'
@@ -52,7 +52,7 @@ steps:
   - title: 中心对顶点
     say: 量角器的中心对准角的顶点。
     do:
-      - move: { target: prot, to: [300, 330] }
+      - move: { target: prot, to: [300, 350] }
   - title: 0 刻度线对边
     say: 转一转，让 0 刻度线和角的一条边重合。
     do:
@@ -73,7 +73,7 @@ steps:
     do:
       - set: { target: prot, highlight: outer }
   - title: 读数
-    say: 另一条边对着 {g}，这个角是 {g} 度。
+    say: '另一条边对着 {g}，这个角是 {g} 度。'
     do:
       - ask: true
       - set: { target: ans, text: '这个角是 {g}°' }
@@ -81,7 +81,7 @@ steps:
       task: 这个角是多少度？
       choose:
         answer: '{g}'
-        options: ['{g}', '{180 - g}', '{g + 10}']
+        options: ['{g}', '{g == 90 ? 80 : 180 - g}', '{g == 85 ? 75 : g + 10}']
       hints:
         - 从 0 开始的那一圈读。
 

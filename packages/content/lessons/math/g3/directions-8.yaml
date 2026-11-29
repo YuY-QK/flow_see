@@ -1,9 +1,10 @@
-# yaml-language-server: $schema=../../../schemas/lesson.schema.json
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
 id: directions-8
 title: 东、南、西、北与八个方向
 summary: 面向太阳升起的方向是东；地图上上北下南、左西右东
-status: draft
-duration: 1分钟
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
 tags: [方向, 东南西北, 东北, 西南, 地图]
 cover: { text: N }
 related: [route-description, clock-direction, direction-distance]
@@ -22,31 +23,32 @@ objects:
   - id: rose
     type: direction
     mode: compass
-    radius: 120
+    radius: 115
     pointer: 0
-    at: [220, 230]
+    at: [210, 230]
   - id: map
     type: direction
     mode: compass
-    radius: 150
+    radius: 105
     showPointer: false
-    at: [580, 230]
+    labels: { N: '', NE: '', E: '', SE: '', S: '', SW: '', W: '', NW: '' }
+    at: [585, 225]
     targets:
-      - { bearing: 0, distance: 150, asset: library, label: 图书馆 }
-      - { bearing: 45, distance: 150, asset: park, label: 公园 }
-      - { bearing: 90, distance: 150, asset: shop, label: 商店 }
-      - { bearing: 135, distance: 150, asset: hospital, label: 医院 }
-      - { bearing: 180, distance: 150, asset: school, label: 学校 }
-      - { bearing: 225, distance: 150, asset: zoo, label: 动物园 }
-      - { bearing: 270, distance: 150, asset: cinema, label: 电影院 }
-      - { bearing: 315, distance: 150, asset: museum, label: 博物馆 }
+      - { bearing: 0, distance: 135, asset: library, label: 图书馆 }
+      - { bearing: 45, distance: 135, asset: park, label: 公园 }
+      - { bearing: 90, distance: 135, asset: shop, label: 商店 }
+      - { bearing: 135, distance: 135, asset: hospital, label: 医院 }
+      - { bearing: 180, distance: 135, asset: school, label: 学校 }
+      - { bearing: 225, distance: 135, asset: zoo, label: 动物园 }
+      - { bearing: 270, distance: 135, asset: cinema, label: 电影院 }
+      - { bearing: 315, distance: 135, asset: museum, label: 博物馆 }
     hidden: true
   - id: sun
     type: image
     asset: sun
     width: 60
     height: 60
-    at: [445, 230]
+    at: [460, 230]
 
 steps:
   - title: 太阳升起的地方
@@ -62,6 +64,43 @@ steps:
     say: 地图上通常是上北、下南、左西、右东。
     do:
       - set: { target: rose, pointer: 0, duration: 1s }
+  - title: 中间的方向
+    say: 东和北中间是东北，还有西北、东南、西南。
+    do:
+      - highlight: rose.dir.NE
+      - highlight: rose.dir.NW
+      - highlight: rose.dir.SE
+      - highlight: rose.dir.SW
+  - title: 找一找
+    say: "在中心的{sel(t == 2, '东北', '西南')}方向是{sel(t == 2, '公园', '动物园')}。"
+    do:
+      - hide: sun
+      - show: map
+      - ask: true
+      - highlight: 'map.target.{t}'
+    try:
+      task: "点出在中心{sel(t == 2, '东北', '西南')}方向的地方。"
+      tap:
+        answer: 'map.target.{t}'
+        among: ['map.target.*']
+      hints:
+        - "先找到{sel(t == 2, '东和北', '西和南')}，再看它们中间。"
+  - title: 转一转
+    say: 把指针转到西南。
+    do:
+      - hide: map
+      - ask: true
+      - set: { target: rose, pointer: 225, duration: 1s }
+    try:
+      task: 把指针转到西南方向。
+      turn:
+        target: rose
+        prop: pointer
+        answer: 225
+        tolerance: 0
+        step: 45
+      hints:
+        - 西南在西和南的中间。
 
 keyPoints:
   - 早晨面向太阳，前东后西、左北右南

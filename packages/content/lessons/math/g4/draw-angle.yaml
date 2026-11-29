@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: draw-angle
+title: 画角与角的分类
+summary: 射线绕端点旋转，依次成锐角、直角、钝角、平角、周角
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [角的分类, 锐角, 直角, 钝角, 平角, 周角, 画角]
+cover: { text: 180° }
+related: [protractor-use, angle-intro]
+
+template: scene
+stage: { width: 800, height: 420 }
+
+params:
+  g: 65
+explore:
+  - { param: g, control: slider, label: 要画的角, min: 10, max: 170, step: 5 }
+
+objects:
+  - id: ang
+    type: angle
+    from: 0
+    size: 10
+    length: 135
+    arc: true
+    label: true
+    kindLabel: true
+    at: [400, 175]
+  - id: tbl
+    type: table
+    rows:
+      - [锐角, 直角, 钝角, 平角, 周角]
+      - ['< 90°', '= 90°', '90°–180°', '= 180°', '= 360°']
+    colWidth: 120
+    rowHeight: 40
+    size: 20
+    at: [100, 325]
+
+steps:
+  - title: 转起来
+    say: 一条射线绕着端点转。
+    do:
+      - set: { target: ang, size: 60, duration: 1.5s, ease: linear }
+  - title: 直角
+    say: 转到 90 度是直角，比它小的是锐角。
+    do:
+      - set: { target: ang, size: 90, duration: 1s, ease: linear }
+  - title: 钝角和平角
+    say: 大于 90 度小于 180 度是钝角；180 度成直线，是平角。
+    do:
+      - set: { target: ang, size: 135, duration: 1s, ease: linear }
+      - set: { target: ang, size: 180, duration: 1s, ease: linear }
+  - title: 周角
+    say: 转满一圈是 360 度，叫周角。
+    do:
+      - set: { target: ang, size: 360, duration: 2s, ease: linear }
+  - title: 画一个角
+    say: '画一个 {g} 度的角。'
+    do:
+      - set: { target: ang, size: 0, duration: 0.4s }
+      - ask: true
+      - set: { target: ang, size: '{g}', duration: 0.8s }
+    try:
+      task: '拖动这条边，画一个 {g}° 的角。'
+      turn:
+        target: ang
+        prop: size
+        answer: '{g}'
+        tolerance: 0
+        step: 5
+      hints:
+        - 拖动圆点，注意上面的度数显示。
+
+keyPoints:
+  - 锐角小于 90°，直角等于 90°，钝角大于 90° 小于 180°
+  - 平角等于 180°，周角等于 360°
+  - 1 周角 = 2 平角 = 4 直角

@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: observe-directions
+title: 从不同方向观察物体
+summary: 从不同方向看，看到的样子不一样
+status: published
+reviewedAt: '2026-11-29'
+duration: 1.5分钟
+tags: [观察物体, 前面, 侧面, 上面]
+cover: { text: 看一看 }
+related: [observe-cubes]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: car
+    type: image
+    asset: car-top
+    width: 140
+    height: 90
+    at: [400, 225]
+  - id: kF
+    type: image
+    asset: kid-front
+    width: 56
+    height: 56
+    at: [400, 325]
+  - id: kB
+    type: image
+    asset: kid-back
+    width: 56
+    height: 56
+    at: [400, 125]
+  - id: kL
+    type: image
+    asset: kid-left
+    width: 56
+    height: 56
+    at: [240, 225]
+  - id: kR
+    type: image
+    asset: kid-right
+    width: 56
+    height: 56
+    at: [560, 225]
+  - id: vF
+    type: image
+    asset: car-view-front
+    width: 100
+    height: 70
+    at: [400, 400]
+    hidden: true
+  - id: vB
+    type: image
+    asset: car-view-back
+    width: 100
+    height: 70
+    at: [400, 50]
+    hidden: true
+  - id: vL
+    type: image
+    asset: car-view-left
+    width: 100
+    height: 70
+    at: [110, 225]
+    hidden: true
+  - id: vR
+    type: image
+    asset: car-view-right
+    width: 100
+    height: 70
+    at: [690, 225]
+    hidden: true
+  - id: opts
+    type: item-set
+    items:
+      - { asset: car-view-front, value: 1 }
+      - { asset: car-view-left, value: 2 }
+      - { asset: car-view-top, value: 3 }
+    layout: row
+    size: 90
+    gap: 10
+    at: [455, 305]
+    hidden: true
+
+steps:
+  - title: 围着看
+    say: 四个小朋友，从四个方向看一辆小汽车。
+    do:
+      - highlight: kF
+      - highlight: kB
+      - highlight: kL
+      - highlight: kR
+  - title: 前面看
+    say: 从前面看，看到车头。
+    do:
+      - show: vF
+      - highlight: vF
+  - title: 侧面看
+    say: 从左边看、从右边看，看到的是车的侧面，方向相反。
+    do:
+      - show: vL
+      - show: vR
+  - title: 后面看
+    say: 从后面看，看到车尾。
+    do:
+      - show: vB
+  - title: 选一选
+    say: 从左边看到的是这一张。
+    do:
+      - hide: vF
+      - hide: { target: vB, together: true }
+      - hide: { target: vL, together: true }
+      - hide: { target: vR, together: true }
+      - show: opts
+      - ask: true
+      - highlight: opts.2
+    try:
+      task: 哪一张是从左边看到的？
+      tap:
+        answer: opts.2
+        among: ['opts.*']
+      hints:
+        - 车头朝哪边？
+
+keyPoints:
+  - 从不同的方向观察同一个物体，看到的样子可能不同
+  - 从左边和右边看，看到的样子左右相反

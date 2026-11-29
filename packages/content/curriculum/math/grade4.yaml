@@ -37,27 +37,27 @@ units:
     lessons:
       - add-laws
       - mult-laws
-      - { id: distributive-law, title: 乘法分配律 }
+      - distributive-law
       - simplify-calc
   - id: angle-measure
     title: 角的度量
     term: 1
     domain: geometry
     lessons:
-      - { id: protractor-use, title: 用量角器量角 }
-      - { id: draw-angle, title: 画角与角的分类 }
+      - protractor-use
+      - draw-angle
   - id: parallel-perpendicular
     title: 平行与垂直
     term: 1
     domain: geometry
     lessons:
-      - { id: parallel-perpendicular, title: 平行与垂直 }
+      - parallel-perpendicular
   - id: quadrilaterals
     title: 平行四边形和梯形
     term: 1
     domain: geometry
     lessons:
-      - { id: parallelogram-trapezoid, title: 平行四边形、梯形的特征 }
+      - parallelogram-trapezoid
   - id: observe-2
     title: 观察物体（二）
     term: 1
@@ -122,15 +122,15 @@ units:
     term: 2
     domain: geometry
     lessons:
-      - { id: triangle-classify, title: 三角形的分类与稳定性 }
-      - { id: triangle-angle-sum, title: 三角形的内角和 }
-      - { id: triangle-sides, title: 三角形的三边关系 }
+      - triangle-classify
+      - triangle-angle-sum
+      - triangle-sides
   - id: quadrilaterals-2
     title: 平行四边形和梯形（二）
     term: 2
     domain: geometry
     lessons:
-      - { id: parallelogram-height, title: 底和高、图形之间的关系 }
+      - parallelogram-height
   - id: observe-3
     title: 观察物体（三）
     term: 2

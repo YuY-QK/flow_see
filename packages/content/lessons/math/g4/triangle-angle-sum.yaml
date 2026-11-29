@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: triangle-angle-sum
+title: 三角形的内角和
+summary: 三个角撕下来拼成一个平角，内角和是 180°
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [三角形内角和, 180度, 平角]
+cover: { text: 180° }
+related: [triangle-classify, draw-angle]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  A: 50
+  B: 70
+derived:
+  C: 180 - A - B
+  cx: 'A == 50 ? 287 : (A == 60 ? 240 : 402)'
+  cy: 'A == 50 ? 150 : (A == 60 ? 142 : 114)'
+presets:
+  - { label: '50°、70°', params: { A: 50, B: 70 } }
+  - { label: '60°、60°', params: { A: 60, B: 60 } }
+  - { label: '40°、100°', params: { A: 40, B: 100 } }
+
+objects:
+  - id: tri
+    type: polygon
+    points: [[120, 350], [360, 350], ['{cx}', '{cy}']]
+    fill: false
+    color: ink
+  - id: wA
+    type: angle
+    from: 0
+    size: '{A}'
+    length: 55
+    arc: true
+    label: true
+    color: red
+    arcColor: red
+    at: [120, 350]
+  - id: wB
+    type: angle
+    from: '{180 - B}'
+    size: '{B}'
+    length: 55
+    arc: true
+    label: true
+    color: green
+    arcColor: green
+    at: [360, 350]
+  - id: wC
+    type: angle
+    from: '{180 + A}'
+    size: '{C}'
+    length: 55
+    arc: true
+    label: false
+    color: blue
+    arcColor: blue
+    at: ['{cx}', '{cy}']
+  - id: line
+    type: line
+    from: [440, 180]
+    to: [720, 180]
+    color: line
+    hidden: true
+  - id: sum
+    type: text
+    text: '{A}° + {B}° + [{C}](blank)° = [180](blank)°'
+    size: 30
+    at: [580, 320]
+
+steps:
+  - title: 三个角
+    say: 三角形有三个内角。
+    do:
+      - highlight: wA
+      - highlight: wB
+      - highlight: wC
+  - title: 撕下来
+    say: 把三个角撕下来。
+    do:
+      - move: { target: wA, by: [0, -50] }
+      - move: { target: wB, by: [0, -50], together: true }
+      - move: { target: wC, by: [0, -40], together: true }
+  - title: 拼在一起
+    say: 顶点对在一起，三个角拼成了一条直线——平角。
+    do:
+      - show: line
+      - set: { target: wA, at: [580, 180], from: 0 }
+      - set: { target: wB, at: [580, 180], from: '{A}', together: true }
+      - set: { target: wC, at: [580, 180], from: '{A + B}', together: true }
+  - title: 180 度
+    say: 平角是 180°，所以三角形三个内角的和是 180°。
+    do:
+      - ask: true
+      - set: { target: sum, text: '{A}° + {B}° + [{C}](blank)° = 180°' }
+    try:
+      task: 三个角加起来是多少度？
+      choose:
+        answer: 180
+        options: [90, 180, 360]
+      hints:
+        - 拼成了一个平角。
+  - title: 求第三个角
+    say: '180° 减去 {A}° 和 {B}°，第三个角是 {C}°。'
+    do:
+      - ask: true
+      - set: { target: sum, text: '{A}° + {B}° + {C}° = 180°' }
+      - set: { target: wC, label: true, together: true }
+    try:
+      task: 第三个角是多少度？
+      choose:
+        answer: '{C}'
+        min: 10
+        max: 120
+      hints:
+        - 用 180° 减去另外两个角。
+
+keyPoints:
+  - 三角形的内角和是 180°
+  - 已知两个角，可以求出第三个角

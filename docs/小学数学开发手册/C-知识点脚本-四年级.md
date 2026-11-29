@@ -171,20 +171,20 @@
 ### `distributive-law` 乘法分配律
 - 位置：四上 · `operation-laws` · 3.4 · grid、polygon、T4
 - 元信息：summary：两块宽一样的长方形拼起来，a × c + b × c = (a + b) × c；tags [乘法分配律, 运算定律, 面积模型]；cover “(a+b)×c”；related [mult-laws, simplify-calc]；recommended
-- 舞台：800 × 450；params `a: 6`、`b: 4`、`c: 5`（1 = 30 像素）；explore a 滑块 2–7，b 滑块 2–6，c 滑块 2–6
+- 舞台：800 × 420；params `a: 6`、`b: 4`、`c: 5`（1 = 26 像素）；explore a 滑块 2–7，b 滑块 2–6，c 滑块 2–6
 - 零件：
-  - `g1` = grid，rows `{c}`，cols `{a}`，cell 30，filled `{a * c}`，color blue，at [60, 80]
-  - `g2` = grid，rows `{c}`，cols `{b}`，cell 30，filled `{b * c}`，color orange，at [`{120 + a * 30}`, 80]
-  - `e1` = text，`'[{a}](blue) × {c} + [{b}](orange) × {c} = {a * c + b * c}'`，size 30，at [560, 90]
-  - `e2` = text，`'([{a}](blue) + [{b}](orange)) × {c} = [{(a + b) * c}](blank)'`，size 30，at [560, 160]，hidden
-  - `law` = text，`'(a + b) × c = a × c + b × c'`，size 28，color accent，at [400, 400]，hidden
+  - `g1` = grid，rows `{c}`，cols `{a}`，cell 26，filled `{a * c}`，color blue，at [50, 70]
+  - `g2` = grid，rows `{c}`，cols `{b}`，cell 26，filled `{b * c}`，color orange，at [`{90 + a * 26}`, 70]
+  - `e1` = text，`'[{a}](blue) × {c} + [{b}](orange) × {c} = {a * c + b * c}'`，size 28，at [615, 110]
+  - `e2` = text，`'([{a}](blue) + [{b}](orange)) × {c} = [{(a + b) * c}](blank)'`，size 28，at [615, 175]，hidden
+  - `law` = text，`'(a + b) × c = a × c + b × c'`，size 28，color accent，at [400, 350]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 两块方格 | 两块方格，宽都是 {c}，长分别是 {a} 和 {b}。 | 高亮 g1；高亮 g2 | — |
 | 2 | 分开算 | 分开算面积：{a} × {c} + {b} × {c} = {a * c + b * c}。 | 高亮 e1 | — |
-| 3 | 拼起来 | 把两块拼成一块。 | ‖ g2 移到 [`{60 + a * 30}`, 80] | place g2 到 [`{60 + a * 30 + b * 15}`, `{80 + c * 15}`]（showGoal）“把橙色方格拼到蓝色旁边。”；提示：对齐，不留缝。 |
-| 4 | 合起来算 | 拼成长 {a + b}、宽 {c} 的长方形：({a} + {b}) × {c}。 | 显示 e2 ‖ e2.text → `'([{a}](blue) + [{b}](orange)) × {c} = {(a + b) * c}'` | choose 答案 {(a + b) * c}（min 4，max 100） |
+| 3 | 拼起来 | 把两块拼成一块。 | ‖ g2 `move by: [-40, 0]` | place g2 到 [`{50 + a * 26 + b * 13}`, `{70 + c * 13}`]（showGoal）“把橙色方格拼到蓝色旁边。”；提示：对齐，不留缝。 |
+| 4 | 合起来算 | 拼成长 {a + b}、宽 {c} 的长方形：({a} + {b}) × {c}。 | e1.text 先将结果改为空白遮住；显示 e2 ‖ e1、e2 显示结果 | choose 答案 {(a + b) * c}（min 4，max 100） |
 | 5 | 分配律 | 两种算法结果一样，这叫乘法分配律。 | 显示 law | — |
 
 - 说明：place 的 `to` 是 g2 包围盒中心（grid 的 at 是左上角，所以中心 = 左上角 + 半个宽高）。
@@ -213,17 +213,17 @@
 - 元信息：summary：中心对顶点，0 刻度线对一条边，看另一条边；从 0 起的那一圈读数；tags [量角器, 量角, 度数, 内圈, 外圈]；cover “量角器”；related [angle-measure-1, draw-angle]；recommended
 - 舞台：800 × 450；params `g: 65`；explore g 滑块“角的度数” 10–170（步长 5）
 - 零件：
-  - `ang` = angle，from 0，size `{g}`，length 260，arc false，at [300, 360]
-  - `prot` = protractor，radius 200，rotate 30，at [500, 300]（一开始没对准）
+  - `ang` = angle，from 0，size `{g}`，length 250，arc false，at [300, 350]
+  - `prot` = protractor，radius 190，rotate 30，at [500, 290]（一开始没对准）
   - `ans` = text，`'这个角是 [{g}](blank)°'`，size 34，at [620, 80]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 要量的角 | 用量角器量这个角。 | 高亮 ang | — |
-| 2 | 中心对顶点 | 量角器的中心对准角的顶点。 | prot 移到 [300, 360] | — |
+| 2 | 中心对顶点 | 量角器的中心对准角的顶点。 | prot 移到 [300, 350] | — |
 | 3 | 0 刻度线对边 | 转一转，让 0 刻度线和角的一条边重合。 | ‖ prot.rotate → 0 | turn prot.rotate 到 0（容差 2，步长 1）“转动量角器，让 0 刻度线和下面的边对齐。”；提示：底边那条直线要和角的边重合。 |
 | 4 | 选哪一圈 | 这条边对着外圈的 0，所以读外圈。 | prot.highlight → outer | — |
-| 5 | 读数 | 另一条边对着 {g}，这个角是 {g} 度。 | ‖ ans.text → `'这个角是 {g}°'` | choose 答案 {g}（选项 {g}、{180 - g}、{g + 10}）“这个角是多少度？”；提示：从 0 开始的那一圈读。 |
+| 5 | 读数 | 另一条边对着 {g}，这个角是 {g} 度。 | ‖ ans.text → `'这个角是 {g}°'` | choose 答案 {g}（选项避重：`g`、`180 - g`（90 时改 80）、`g + 10`（85 时改 g + 15））“这个角是多少度？”；提示：从 0 开始的那一圈读。 |
 
 - 要点：量角时，量角器的中心和角的顶点重合，0 刻度线和角的一条边重合；角的另一条边对着几，这个角就是几度；从哪一圈的 0 开始，就读哪一圈
 
@@ -232,14 +232,14 @@
 - 元信息：summary：射线绕端点旋转，依次成锐角、直角、钝角、平角、周角；tags [角的分类, 锐角, 直角, 钝角, 平角, 周角, 画角]；cover “180°”；related [protractor-use, angle-intro]
 - 舞台：800 × 420；params `g: 65`；explore g 滑块“要画的角” 10–170（步长 5）
 - 零件：
-  - `ang` = angle，from 0，size 10，length 200，arc true，label true，kindLabel true，at [400, 260]
-  - `tbl` = table，rows [[锐角, 直角, 钝角, 平角, 周角], ['< 90°', '= 90°', '90°–180°', '= 180°', '= 360°']]，colWidth 120，size 20，at [100, 340]
+  - `ang` = angle，from 0，size 10，length 135，arc true，label true，kindLabel true，at [400, 175]
+  - `tbl` = table，rows [[锐角, 直角, 钝角, 平角, 周角], ['< 90°', '= 90°', '90°–180°', '= 180°', '= 360°']]，colWidth 120，size 20，at [100, 325]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 转起来 | 一条射线绕着端点转。 | ang.size → 60（1.5s，linear） | — |
 | 2 | 直角 | 转到 90 度是直角，比它小的是锐角。 | ang.size → 90（1s，linear） | — |
-| 3 | 钝角和平角 | 再转，大于 90 度小于 180 度是钝角；转到 180 度，两条边成一条直线，是平角。 | ang.size → 135（1s，linear）；ang.size → 180（1s，linear） | — |
+| 3 | 钝角和平角 | 大于 90 度小于 180 度是钝角；180 度成直线，是平角。 | ang.size → 135（1s，linear）；ang.size → 180（1s，linear） | — |
 | 4 | 周角 | 转满一圈是 360 度，叫周角。 | ang.size → 360（2s，linear） | — |
 | 5 | 画一个角 | 画一个 {g} 度的角。 | ang.size → 0 ‖ ang.size → {g} | turn ang.size 到 {g}（容差 0，步长 5）“拖动这条边，画一个 {g}° 的角。” |
 
@@ -250,16 +250,16 @@
 - 元信息：summary：同一平面内不相交的两条直线互相平行；相交成直角时互相垂直；tags [平行, 垂直, 垂线, 距离]；cover “∥ ⊥”；related [line-ray-segment, parallelogram-trapezoid]；recommended
 - 舞台：800 × 450；无参数
 - 零件：
-  - `l1` = line，from [120, 140]，to [680, 140]，ends [open, open]，extend 1，width 4
-  - `l2` = line，from [120, 260]，to [680, 230]，ends [open, open]，extend 1，width 4，color orange（一开始稍斜，会相交）
-  - `ang` = angle，from 0，size 60，length 160，arc true，label true，at [400, 380]，hidden（用来转出垂直）
-  - `pt` = shape circle，radius 6，color accent，at [600, 60]，hidden；`perp` = line，from [600, 60]，to [600, 140]，dashed，hidden；`slant` = line，from [600, 60]，to [480, 140]，dashed，color dim，hidden
+  - `l1` = line，from [200, 140]，to [600, 140]，ends [open, open]，extend 0.84，width 4
+  - `l2` = line，from [200, 260]，to [600, 230]，ends [open, open]，extend 0.84，width 4，color orange（一开始稍斜，会相交；extend 0.84 使高亮框留在舞台内）
+  - `ang` = angle，from 0，size 60，length 160，arc true，label true，at [360, 360]，hidden（用来转出垂直）
+  - `pt` = shape circle，radius 6，color accent，at [560, 60]，hidden；`perp` = line，from [560, 60]，to [560, 140]，dashed，color green，hidden；`slant` = line，from [560, 60]，to [440, 140]，dashed，color dim，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 两条直线 | 两条直线，延长后会相交吗？ | 高亮 l1；高亮 l2 | — |
 | 2 | 会相交 | 稍微斜一点，延长后就会相交。 | 高亮 l2 | — |
-| 3 | 平行 | 摆正了，怎么延长都不相交，它们互相平行。 | l2.to → [680, 260] | — |
+| 3 | 平行 | 摆正了，怎么延长都不相交，它们互相平行。 | l2.to → [600, 260] | — |
 | 4 | 垂直 | 两条直线相交成直角，就互相垂直。 | 隐藏 l2；显示 ang ‖ ang.size → 90 | turn ang.size 到 90（容差 0，步长 5）“把这个角转成直角，两条线就互相垂直。” |
 | 5 | 垂线段最短 | 从直线外一点到直线，垂线段最短，它的长度叫点到直线的距离。 | 隐藏 ang；显示 pt；显示 slant；显示 perp；高亮 perp | — |
 
@@ -272,8 +272,8 @@
 - 零件：
   - `frame` = polygon，points [[100, 120], [340, 120], [340, 260], [100, 260]]，fill false，color blue（长方形框架）
   - `trap` = polygon，points [[460, 260], [700, 260], [640, 120], [520, 120]]，color orange，hidden
-  - `shapes` = item-set，items [{ shape: square（平行四边形用素材：asset para-a）, tags: { kind: para } }……] —— 本知识点的分类物品用 6 个素材图形：para-a、para-b、trap-a、trap-b、rect、kite（菱形用作平行四边形的一种：rhombus），tags.kind 分别 para / para / trap / trap / para / none；asset 为对应名称的 SVG 素材，layout row，size 80，at [60, 300]，hidden
-  - `b1` = shape rect 220 × 110 fill false，at [140, 400]，hidden；`b2` 同 at [400, 400]；`b3` 同 at [660, 400]；`bl` = 三个 label（平行四边形 / 梯形 / 都不是）在筐上方，hidden
+  - `shapes` = item-set，items：para-a、para-b、trap-a、trap-b、rect、quad，tags.kind 分别 para / para / trap / trap / para / none，layout row，size 64，gap 14，at [160, 110]，hidden
+  - `b1` = shape rect 250 × 110 fill false，at [150, 330]，hidden；`b2` 190 × 110 at [415, 330]；`b3` 170 × 110 at [645, 330]；`bl1/bl2/bl3` = 三个 label（平行四边形 / 梯形 / 都不是）在 at [150 / 415 / 645, 252]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -542,41 +542,41 @@
 - 元信息：summary：三角形具有稳定性；按角分锐角、直角、钝角三角形，按边分等腰、等边三角形；tags [三角形分类, 稳定性, 锐角三角形, 直角三角形, 钝角三角形, 等腰三角形, 等边三角形]；cover “△分类”；related [triangle-angle-sum, triangle-sides]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `tri` = polygon，points [[100, 220], [260, 220], [180, 90]]，fill false，color blue
-  - `quad` = polygon，points [[320, 220], [480, 220], [480, 90], [320, 90]]，fill false，color orange
-  - `items` = item-set，items：6 个三角形素材 tri-acute-a、tri-acute-b、tri-right-a、tri-right-b、tri-obtuse-a、tri-obtuse-b，tags.angle 依次 acute、acute、right、right、obtuse、obtuse，layout row，size 80，at [60, 260]，hidden
-  - `b1`、`b2`、`b3` = shape rect 220 × 100 fill false，at [140 / 400 / 660, 400]，hidden；三个 label（锐角三角形 / 直角三角形 / 钝角三角形）在筐上方，hidden
+  - `tri` = polygon，points [[100, 240], [260, 240], [180, 110]]，fill false，color blue
+  - `quad` = polygon，points [[320, 240], [480, 240], [480, 110], [320, 110]]，fill false，color orange
+  - `items` = item-set，items：6 个三角形素材 tri-acute-a、tri-acute-b、tri-right-a、tri-right-b、tri-obtuse-a、tri-obtuse-b，tags.angle 依次 acute、acute、right、right、obtuse、obtuse，layout row，size 80，gap 16，at [110, 110]，hidden
+  - `b1`、`b2`、`b3` = shape rect 220 × 110 fill false，at [140 / 400 / 660, 335]，hidden；三个 label `bl1/bl2/bl3`（锐角三角形 / 直角三角形 / 钝角三角形）在 at [140 / 400 / 660, 255]，hidden
+  - `iso` = polygon [[180, 300], [320, 300], [250, 150]]，sideLabels ['', '5', '5']，hidden；`equi` = polygon [[480, 300], [620, 300], [550, 179]]，sideLabels ['4', '4', '4']，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
-| 1 | 拉一拉 | 三根木条钉成三角形，拉不动；四边形一拉就变形。 | tri 移到 by [6, 0]；tri 移到 by [−6, 0]；quad.points → [[320, 220], [480, 220], [520, 90], [360, 90]] | — |
+| 1 | 拉一拉 | 三根木条钉成三角形，拉不动；四边形一拉就变形。 | tri 移到 by [6, 0]；tri 移到 by [−6, 0]；quad.points → [[320, 240], [480, 240], [520, 110], [360, 110]] | — |
 | 2 | 稳定性 | 三角形具有稳定性，自行车架、屋顶都用三角形。 | 高亮 tri | — |
-| 3 | 按角分 | 按角分：三个角都是锐角、有一个直角、有一个钝角。 | 隐藏 tri ＋ 隐藏 quad；显示 items；显示 b1 ＋ b2 ＋ b3 ＋ 三个 label | — |
-| 4 | 分一分 | 把三角形分到对应的类里。 | ‖ （标准做法）按 angle 移到 b1 / b2 / b3 | sort items 按 angle 到 { acute: b1, right: b2, obtuse: b3 }“按角把三角形分一分。”；提示：看最大的那个角。 |
-| 5 | 按边分 | 按边分：两条边相等是等腰三角形，三条边都相等是等边三角形。 | — | — |
+| 3 | 按边分 | 按边分：两条边相等是等腰三角形，三条边都相等是等边三角形。 | 隐藏 tri ＋ 隐藏 quad；显示 iso ＋ equi | — |
+| 4 | 按角分 | 按角分：三个角都是锐角、有一个直角、有一个钝角。 | 隐藏 iso ＋ equi；显示 items；显示 b1 ＋ b2 ＋ b3 ＋ 三个 label | — |
+| 5 | 分一分 | 把三角形分到对应的类里。 | ‖ （标准做法）按 angle 移到 b1 / b2 / b3 | sort items 按 angle 到 { acute: b1, right: b2, obtuse: b3 }“按角把三角形分一分。”；提示：看最大的那个角。 |
 
-- 第 5 步画面：在舞台右上显示两个三角形：`iso` = polygon [[560, 160], [700, 160], [630, 50]]，sideLabels ['', '5', '5']；`equi` = polygon [[600, 330], [720, 330], [660, 226]]，sideLabels ['4', '4', '4']；都在“零件”里设为 hidden，第 5 步显示。
+- 说明：将“按边分”置于“按角分 + 分一分”之前，避免 `sort` 产生的已分类图标残留在最后一步舞台上。
 - 要点：三角形具有稳定性；三角形按角分为锐角三角形、直角三角形、钝角三角形；两条边相等的是等腰三角形，三条边都相等的是等边三角形
 
 ### `triangle-angle-sum` 三角形的内角和
 - 位置：四下 · `triangles` · 3.4 · polygon、E4、angle
 - 元信息：summary：三个角撕下来拼成一个平角，内角和是 180°；tags [三角形内角和, 180度, 平角]；cover “180°”；related [triangle-classify, draw-angle]；recommended
-- 舞台：800 × 450；params `A: 50`、`B: 70`；derived `C: 180 - A - B`；presets：`{A: 50, B: 70}`、`{A: 60, B: 60}`、`{A: 40, B: 100}`（顶点坐标要用三角函数算，算式不支持，所以用 presets 并写死坐标）
+- 舞台：800 × 450；params `A: 50`、`B: 70`；derived `C: 180 - A - B`、`cx`、`cy`；presets：`{A: 50, B: 70}`、`{A: 60, B: 60}`、`{A: 40, B: 100}`（按底边 240、左顶点 [120, 350]、右顶点 [360, 350] 算出第三顶点 `[cx, cy]`）
 - 零件：
-  - `tri` = polygon，points [[150, 330], [450, 330], C]，C 的坐标见下方说明（每个 preset 一组，写死）
-  - `wA`、`wB`、`wC` = angle，画在三个顶点处的小扇形角（size = 该角度，length 50，arc true），颜色 red / green / blue；`from` 和 `at` 按顶点和边的方向写死
-  - `line` = line，from [300, 120]，to [700, 120]，hidden（拼平角用的直线）
-  - `sum` = text，`'{A}° + {B}° + {C}° = [180](blank)°'`，size 32，at [400, 400]
+  - `tri` = polygon，points [[120, 350], [360, 350], [`{cx}`, `{cy}`]]，fill false，color ink
+  - `wA`、`wB`、`wC` = angle，length 55，arc true，颜色 red / green / blue（其中 `wC.label: false`，第 5 步作答前不提前露答案）
+  - `line` = line，from [440, 180]，to [720, 180]，hidden（拼平角用的直线）
+  - `sum` = text，`'{A}° + {B}° + [{C}](blank)° = [180](blank)°'`，size 30，at [580, 320]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 三个角 | 三角形有三个内角。 | 高亮 wA；wB；wC | — |
-| 2 | 撕下来 | 把三个角撕下来。 | wA 移到 by [0, −60] ＋ wB 移到 by [0, −60] ＋ wC 移到 by [0, −40] | — |
-| 3 | 拼在一起 | 顶点对在一起，三个角拼成了一条直线——平角。 | 显示 line；wA 移到 [500, 120]；wB 移到 [500, 120]（绕顶点转到 A 的旁边）；wC 移到 [500, 120]（转到 B 的旁边） | — |
-| 4 | 180 度 | 平角是 180°，所以三角形三个内角的和是 180°。 | ‖ sum.text → `'{A}° + {B}° + {C}° = 180°'` | choose 答案 180（选项 90 180 360）“三个角加起来是多少度？” |
-| 5 | 求第三个角 | 已知两个角是 {A}° 和 {B}°，第三个角是 180 − {A} − {B} = {C}°。 | ‖ — | choose 答案 {C}（min 10，max 120）“第三个角是多少度？” |
+| 2 | 撕下来 | 把三个角撕下来。 | wA 移到 by [0, −50] ＋ wB 移到 by [0, −50] ＋ wC 移到 by [0, −40] | — |
+| 3 | 拼在一起 | 顶点对在一起，三个角拼成了一条直线——平角。 | 显示 line；wA、wB、wC 移至 [580, 180]，from 分别设 0、`{A}`、`{A + B}` | — |
+| 4 | 180 度 | 平角是 180°，所以三角形三个内角的和是 180°。 | ‖ sum.text → `'{A}° + {B}° + [{C}](blank)° = 180°'` | choose 答案 180（选项 90 180 360）“三个角加起来是多少度？” |
+| 5 | 求第三个角 | 180° 减去 {A}° 和 {B}°，第三个角是 {C}°。 | ‖ sum.text → `'{A}° + {B}° + {C}° = 180°'` ＋ `wC.label: true` | choose 答案 {C}（min 10，max 120）“第三个角是多少度？” |
 
-- 顶点坐标：A(150,330)、B(450,330)，C = A + 300 × (sin B·cos A, −sin B·sin A) / sin(A + B)（写配置时用这个式子算好，四舍五入到整数写进 `points`；角 `wC` 的 `from` 和 `size` 同样算好写死）。第 3 步三个扇形角拼成平角：wA 的 `from` 设为 0、wB 设为 A、wC 设为 A + B，顶点都移到 [500, 120]（用 `set` 改 `at` 和 `from`）。
 - 要点：三角形的内角和是 180°；已知两个角，可以求出第三个角
 
 ### `triangle-sides` 三角形的三边关系
@@ -585,20 +585,20 @@
 - 舞台：800 × 450；params `a: 5`、`b: 4`、`c: 8`（1 = 40 像素）；presets：`{5, 4, 8}`（能）、`{3, 4, 8}`（不能）、`{4, 4, 8}`（刚好塌成一条线，不能）
 - 零件：
   - `base` = line，from [100, 360]，to [`{100 + c * 40}`, 360]，ends [point, point]，width 6，color blue
-  - `sa` = line，from [100, 360]，to [`{100 + a * 40}`, 360]，ends [point, point]，width 6，color orange（左端固定在底边左端，绕 [100, 360] 转）
-  - `sb` = line，from [`{100 + c * 40}`, 360]，to [`{100 + c * 40 - b * 40}`, 360]，ends [point, point]，width 6，color green（绕右端转）
-  - `arcA` = arc，radius `{a * 40}`，start 270，end 360，dashed，arrow false，at [100, 360]，hidden；`arcB` = arc，radius `{b * 40}`，start 0，end 90，dashed，arrow false，at [`{100 + c * 40}`, 360]，hidden
-  - `res` = text，`'{a} + {b} [>](blank) {c}'`，size 34，at [600, 100]
+  - `sa` = line，from [100, 260]，to [`{100 + a * 40}`, 260]，ends [point, point]，width 6，color orange
+  - `sb` = line，from [100, 310]，to [`{100 + b * 40}`, 310]，ends [point, point]，width 6，color green
+  - `arcA` = arc，radius `{a * 40}`，start 0，end 90，dashed，arrow false，at [100, 360]，hidden；`arcB` = arc，radius `{b * 40}`，start 270，end 360，dashed，arrow false，at [`{100 + c * 40}`, 360]，hidden
+  - `res` = text，`'{a} + {b} [?](blank) {c}'`，size 34，at [600, 100]
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 三根小棒 | 三根小棒长 {a}、{b}、{c}，能围成三角形吗？ | 高亮 base；sa；sb | — |
-| 2 | 立起来 | 两根短的绕着两端转上去。 | 显示 arcA ＋ 显示 arcB；sa 绕 [100, 360] 转 −60 ＋ sb 绕 [`{100 + c * 40}`, 360] 转 60 | — |
-| 3 | 碰不碰得上 | {sel(a + b > c, '两根碰上了，能围成三角形。', sel(a + b == c, '刚好碰上，却塌成了一条线，围不成。', '够不着，围不成。'))} | ‖ — | choose 答案 `{sel(a + b > c, '能', '不能')}`（选项 能 不能）“能围成三角形吗？”；提示：两根短的加起来，比长的那根长吗？ |
+| 2 | 立起来 | 两根短的绕着两端转上去。 | 显示 arcA ＋ 显示 arcB；set `sa`/`sb` 起点分别到 [100, 360] / [`{100 + c * 40}`, 360]、终点到立起 60° 位置 | — |
+| 3 | 碰不碰得上 | {sel(a + b > c, '两根碰上了，能围成三角形。', sel(a + b == c, '刚好碰上，却塌成了一条线，围不成。', '够不着，围不成。'))} | ‖ `a + b > c` 时落到交点 `[283, 278]`，否则落回底边位置 | choose 答案 `{sel(a + b > c, '能', '不能')}`（选项 能 不能）“能围成三角形吗？”；提示：两根短的加起来，比长的那根长吗？ |
 | 4 | 比一比 | 两根短的加起来{sel(a + b > c, '大于', sel(a + b == c, '等于', '小于'))}最长的那根。 | ‖ res.text → `'{a} + {b} {sel(a + b > c, '>', sel(a + b == c, '=', '<'))} {c}'` | choose 答案 `{sel(a + b > c, '>', sel(a + b == c, '=', '<'))}`（选项 > = <） |
 | 5 | 规律 | 三角形任意两边之和大于第三边。 | 高亮 res | — |
 
-- 说明：第 2 步的转角用固定的 60°，只是示意“转上去”；画面上两根是否碰上由第 3 步讲解说明。能围成的那组（5、4、8），在第 3 步 `‖` 之后把 sa、sb 的终点 set 到真实的三角形顶点（由余弦定理算出，写配置时算好写死），形成三角形；不能的两组不动。
+- 说明：`line` 零件不支持按 `around` 旋转，第 2–3 步改用 `set from/to` 显式对齐端点与交点（余弦定理算出 `{5, 4, 8}` 交点 `[283, 278]`），`arcA` 0–90°、`arcB` 270–360° 与向上摆动路径一致。
 - 要点：三角形任意两边的和大于第三边；判断三根小棒能否围成三角形，看两根较短的和是否大于最长的
 
 ### `parallelogram-height` 底和高、图形之间的关系
@@ -606,10 +606,10 @@
 - 元信息：summary：从一边上的点向对边作垂线，这条垂线段是高；正方形、长方形都是特殊的平行四边形；tags [平行四边形的高, 梯形的高, 底, 四边形关系]；cover “高”；related [parallelogram-trapezoid, parallelogram-area]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `pg` = polygon，points [[140, 300], [420, 300], [500, 120], [220, 120]]，color blue，sideLabels ['底', '', '', '']
-  - `hs` = 三条虚线高：`h1` = line，from [260, 120]，to [260, 300]，dashed，hidden；`h2` = line，from [330, 120]，to [330, 300]，dashed，hidden；`h3` = line，from [400, 120]，to [400, 300]，dashed，hidden
-  - 包含关系图（三个嵌套的框）：`r1` = shape rect 300 × 200 fill false，at [640, 300]，label “平行四边形”；`r2` = shape rect 220 × 130，at [640, 320]，“长方形”；`r3` = shape rect 120 × 70，at [640, 340]，“正方形”（三个 label 分别写在框的左上角内侧），都 hidden
-  - `cand` = 用 tap 的三个选项：h2（真正的高）、`slant` = line，from [330, 120]，to [300, 300]，dashed，color dim，hidden；`side` = 平行四边形的左边 pg.e4
+  - `pg` = polygon，points [[80, 300], [340, 300], [420, 120], [160, 120]]，color blue，sideLabels ['底', '', '', '']
+  - `hs` = 三条虚线高：`h1` = line，from [160, 120]，to [160, 300]，dashed，hidden；`h2` = line，from [260, 120]，to [260, 300]，dashed，hidden；`h3` = line，from [330, 120]，to [330, 300]，dashed，hidden
+  - 包含关系图（三个嵌套的框，在右侧 x=610 避开 `pg`）：`r1` = shape rect 300 × 200 fill false，at [610, 225]，label “平行四边形”；`r2` = shape rect 220 × 130，at [610, 245]，“长方形”；`r3` = shape rect 120 × 70，at [610, 265]，“正方形”，都 hidden
+  - `slant` = line，from [370, 120]，to [320, 300]，dashed，color dim，hidden（与 h2 分离，清晰对比）
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|

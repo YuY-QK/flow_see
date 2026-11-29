@@ -43,7 +43,7 @@ units:
     term: 1
     domain: geometry
     lessons:
-      - { id: compare-height-length, title: 比高矮、比长短 }
+      - compare-height-length
       - compare-size-weight
   - id: solids-intro
     title: 认识立体图形
@@ -98,7 +98,7 @@ units:
     domain: geometry
     lessons:
       - shapes-2d-intro
-      - { id: shapes-compose, title: 图形的拼组 }
+      - shapes-compose
   - id: classify-2
     title: 分类与整理
     term: 2

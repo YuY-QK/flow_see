@@ -168,19 +168,19 @@
 - 元信息：summary：角有一个顶点两条边，大小和边长无关；比直角小是锐角，大是钝角；tags [角, 直角, 锐角, 钝角, 顶点]；cover “∠”；related [line-ray-segment, protractor-use]；recommended
 - 舞台：800 × 420；params `g: 60`；explore g 滑块“角的大小” 30–150（步长 15）
 - 零件：
-  - `ang` = angle，from 0，size `{g}`，length 160，arc true，at [200, 300]
-  - `name` = label，`'角'`，at [200, 340]
-  - `tri` = image asset set-square（三角尺），width 140，height 140，at [560, 220]，hidden
-  - `right` = angle，from 0，size 90，length 140，kindLabel true，at [500, 330]，hidden
+  - `ang` = angle，from 0，size `{g}`，length 140，arc true，at [240, 300]
+  - `name` = label，`'角'`，at [240, 340]
+  - `tri` = image asset set-square（三角尺），width 130，height 130，at [585, 115]，hidden
+  - `right` = angle，from 0，size 90，length 130，kindLabel true，at [520, 330]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 认识角 | 角有一个顶点，两条边。 | 高亮 ang.vertex；高亮 ang.side1 ＋ 高亮 ang.side2 | — |
 | 2 | 张口变大 | 两条边张得越开，角越大。 | ang.size → 120（1s）；ang.size → {g}（1s） | — |
-| 3 | 边长不影响 | 把边画长，角的大小不变。 | ang.length → 240（1s）；高亮 ang | — |
+| 3 | 边长不影响 | 把边画长，角的大小不变。 | ang.length → 210（1s）；高亮 ang | — |
 | 4 | 直角 | 三角尺上有一个直角。 | 显示 tri；显示 right | — |
 | 5 | 开到直角 | 把角开到直角。 | ‖ ang.size → 90 | turn ang.size 到 90（容差 0，步长 15）“拖动角的一条边，把它变成直角。”；提示：和三角尺的直角一样大。 |
-| 6 | 锐角和钝角 | 比直角小的是锐角，比直角大的是钝角。 | ang.size → 45；ang.kindLabel → true；ang.size → 135 | — |
+| 6 | 锐角和钝角 | 比直角小的是锐角，比直角大的是钝角。 | ‖ ang.size → 45；ang.kindLabel → true；ang.size → 135 | choose 答案 钝角（选项 锐角 直角 钝角）“把角转成钝角后看一看，比直角大的是什么角？” |
 
 - 要点：角有一个顶点和两条边；角的大小和边张开的大小有关，和边的长短无关；比直角小的是锐角，比直角大的是钝角
 
@@ -196,13 +196,13 @@
   - `sq` = polygon，points [[220, 200], [280, 140], [340, 200], [280, 260]]，color blue
   - `small2` = polygon，points [[160, 260], [220, 200], [280, 260]]，color purple
   - `para` = polygon，points [[100, 320], [160, 260], [280, 260], [220, 320]]，color pink
-  - `goal` = polygon，points [[520, 140], [640, 140], [640, 260], [520, 260]]，dashed，fill false，hidden（拼正方形的目标）
+  - `goal` = polygon，points [[580, 140], [640, 200], [580, 260], [520, 200]]，dashed，fill false，hidden（与两个小三角形面积一致的斜放正方形目标）
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 七块板 | 一个正方形分成七块，就是七巧板。 | 依次高亮 big1、big2、mid、small1、sq、small2、para | — |
-| 2 | 拆开 | 把它们拆开看看：5 个三角形、1 个正方形、1 个平行四边形。 | big1.points → 各自外移 40 像素（每块 set points，同时进行） | — |
-| 3 | 两个小三角形 | 两个小三角形，能拼成一个正方形。 | 显示 goal；small1.points → [[520, 140], [640, 140], [640, 260]] ‖ small2.points → [[520, 140], [640, 260], [520, 260]] | place small2 到 goal 的左下半（to = [560, 220]，转 −45，showGoal）“把紫色小三角形拼进来，拼成正方形。”；提示：转一转，斜边贴着斜边。 |
+| 2 | 拆开 | 拆开看看：5 个三角形、1 个正方形、1 个平行四边形。 | big1.points → 各自外移 40 像素（每块 set points，同时进行） | — |
+| 3 | 两个小三角形 | 两个小三角形，能拼成一个正方形。 | 显示 goal；small1.points → [[580, 140], [580, 260], [520, 200]] ‖ small2.points → [[580, 140], [640, 200], [580, 260]] | place small2 到 [610, 200]（转 90，showGoal）“把紫色小三角形拼进来，拼成正方形。”；提示：转一转，斜边贴着斜边。 |
 | 4 | 小的拼出大的 | 两个小三角形也能拼成中三角形那么大。 | 高亮 mid | — |
 | 5 | 拼回去 | 七块拼回去，又是一个大正方形。 | 隐藏 goal；七块 points 都回到“零件”里的初始坐标（同时） | — |
 
@@ -214,10 +214,10 @@
 - 元信息：summary：从不同方向看，看到的样子不一样；tags [观察物体, 前面, 侧面, 上面]；cover “看一看”；related [observe-cubes]
 - 舞台：800 × 450；无参数
 - 零件：
-  - `car` = image asset car-top（玩具车俯视图），width 140，height 90，at [400, 225]
-  - 四个小朋友：`kF` asset kid-front at [400, 360]；`kB` asset kid-back at [400, 90]；`kL` asset kid-left at [200, 225]；`kR` asset kid-right at [600, 225]（各 width 60）
-  - 四张“看到的样子”：`vF` asset car-view-front at [400, 410]；`vB` car-view-back at [400, 40]；`vL` car-view-left at [90, 225]；`vR` car-view-right at [710, 225]（各 width 120，hidden）
-  - `opts` = item-set，items [{ asset: car-view-front, value: 1 }, { asset: car-view-left, value: 2 }, { asset: car-view-top, value: 3 }]，row，size 100，at [560, 330]，hidden
+  - `car` = image asset car-top（玩具车俯视图），width 80，height 80，at [400, 225]
+  - 四个小朋友：`kF` asset kid-front at [400, 325]；`kB` asset kid-back at [400, 110]；`kL` asset kid-left at [290, 225]；`kR` asset kid-right at [510, 225]（各 width 76）
+  - 四张“看到的样子”：`vF` asset car-view-front at [400, 405]；`vB` car-view-back at [400, 45]；`vL` car-view-left at [170, 225]；`vR` car-view-right at [630, 225]（各 width 96，hidden）
+  - `opts` = item-set，items [{ asset: car-view-front, value: 1 }, { asset: car-view-left, value: 2 }, { asset: car-view-top, value: 3 }]，row，size 90，gap 10，at [455, 305]，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
@@ -431,12 +431,12 @@
 - 零件：
   - `rect` = polygon，points [[100, 100], [`{100 + l * 40}`, 100], [`{100 + l * 40}`, `{100 + w * 40}`], [100, `{100 + w * 40}`]]，color blue，sideLabels [`'{l}'`, `'{w}'`, `'{l}'`, `'{w}'`]
   - `copy` = polygon，同 rect 的 points，color orange，opacity 0.6，hidden
-  - `sq` = polygon，points [[560, 100], [720, 100], [720, 260], [560, 260]]，color green，sideLabels ['4', '4', '4', '4']，hidden
+  - `sq` = polygon，points [[540, 100], [700, 100], [700, 260], [540, 260]]，color green，sideLabels ['4', '4', '4', '4']，hidden
 
 | # | 标题 | 讲解 | 画面 | 动手做 |
 |---|---|---|---|---|
 | 1 | 长方形 | 这是一个长方形。 | 高亮 rect | — |
-| 2 | 上下对折 | 上下对折，上下两条边完全重合，相等。 | 显示 copy；copy 沿 [[80, `{100 + w * 20}`], [600, `{100 + w * 20}`]] 翻折 | — |
+| 2 | 上下对折 | 上下对折，上下两条边完全重合，相等。 | 显示 copy；copy 沿 [[80, `{100 + w * 20}`], [460, `{100 + w * 20}`]] 翻折 | — |
 | 3 | 左右对折 | 左右对折，左右两条边也相等。 | copy 沿 [[`{100 + l * 20}`, 60], [`{100 + l * 20}`, 400]] 翻折；隐藏 copy | — |
 | 4 | 对边相等 | 长方形对边相等。点出和上面这条边一样长的边。 | 高亮 rect.e1 ‖ 高亮 rect.e3 | tap 答案 rect.e3（可点 rect.e2、rect.e3、rect.e4）“点出和上边一样长的边。” |
 | 5 | 四个直角 | 四个角都是直角。 | rect.rightAngles → [1, 2, 3, 4] | — |

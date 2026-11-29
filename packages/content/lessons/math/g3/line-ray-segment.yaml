@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: line-ray-segment
+title: 直线、射线、线段
+summary: 线段有两个端点，射线一端无限长，直线两端都无限长
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [直线, 射线, 线段, 端点]
+cover: { text: —• }
+related: [angle-intro, parallel-perpendicular]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 420 }
+
+objects:
+  - id: seg
+    type: line
+    from: [260, 110]
+    to: [540, 110]
+    ends: [point, point]
+    width: 4
+  - id: ray
+    type: line
+    from: [260, 210]
+    to: [520, 210]
+    ends: [point, open]
+    extend: 0
+    width: 4
+    hidden: true
+  - id: full
+    type: line
+    from: [260, 310]
+    to: [540, 310]
+    ends: [open, open]
+    extend: 0
+    width: 4
+    hidden: true
+  - id: n1
+    type: label
+    text: 线段
+    at: [400, 72]
+    hidden: true
+  - id: n2
+    type: label
+    text: 射线
+    at: [400, 162]
+    hidden: true
+  - id: n3
+    type: label
+    text: 直线
+    at: [400, 272]
+    hidden: true
+  - id: pt
+    type: shape
+    shape: circle
+    radius: 6
+    color: accent
+    at: [400, 220]
+    hidden: true
+  - id: fan1
+    type: line
+    from: [240, 220]
+    to: [560, 220]
+    ends: [open, open]
+    hidden: true
+  - id: fan2
+    type: line
+    from: [261, 300]
+    to: [539, 140]
+    ends: [open, open]
+    hidden: true
+  - id: fan3
+    type: line
+    from: [320, 359]
+    to: [480, 81]
+    ends: [open, open]
+    hidden: true
+  - id: fan4
+    type: line
+    from: [400, 380]
+    to: [400, 60]
+    ends: [open, open]
+    hidden: true
+  - id: fan5
+    type: line
+    from: [480, 359]
+    to: [320, 81]
+    ends: [open, open]
+    hidden: true
+  - id: fan6
+    type: line
+    from: [539, 300]
+    to: [261, 140]
+    ends: [open, open]
+    hidden: true
+
+steps:
+  - title: 线段
+    say: 线段是直直的，有两个端点，能量出长度。
+    do:
+      - highlight: seg
+      - show: n1
+  - title: 射线
+    say: 把线段的一端无限延长，就是射线，只有一个端点。
+    do:
+      - show: ray
+      - set: { target: ray, extend: 0.88, duration: 1.5s }
+      - show: n2
+  - title: 直线
+    say: 两端都无限延长，就是直线，没有端点。
+    do:
+      - show: full
+      - set: { target: full, extend: 0.88, duration: 1.5s }
+      - show: n3
+  - title: 认一认
+    say: 射线有一个端点，向一边无限延长。
+    do:
+      - hide: [n1, n2, n3]
+      - ask: true
+      - highlight: ray
+      - show: n2
+    try:
+      task: 点出射线。
+      tap:
+        answer: ray
+        among: [seg, ray, full]
+      hints:
+        - 只有一个端点的。
+  - title: 过一点、过两点
+    say: 过一点能画无数条直线；过两点只能画一条。
+    do:
+      - hide: [seg, ray, full, n2]
+      - show: pt
+      - show: { target: fan1, duration: 0.3s }
+      - show: { target: fan2, duration: 0.3s }
+      - show: { target: fan3, duration: 0.3s }
+      - show: { target: fan4, duration: 0.3s }
+      - show: { target: fan5, duration: 0.3s }
+      - show: { target: fan6, duration: 0.3s }
+
+keyPoints:
+  - 线段有两个端点，有长度
+  - 射线有一个端点，可以向一端无限延长
+  - 直线没有端点，可以向两端无限延长
+  - 过两点只能画一条直线

@@ -4,7 +4,8 @@
 id: perimeter-meaning
 title: 周长的含义
 summary: 沿着图形的边线围一周的长度，就是周长
-status: draft
+status: published
+reviewedAt: '2026-11-29'
 duration: 2分钟
 tags: [周长, 一周, 边线]
 cover: { step: 1, text: 一周 }

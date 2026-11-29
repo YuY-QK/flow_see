@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: parallelogram-height
+title: 底和高、图形之间的关系
+summary: 从一边上的点向对边作垂线，这条垂线段是高；正方形、长方形都是特殊的平行四边形
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [平行四边形的高, 梯形的高, 底, 四边形关系]
+cover: { text: 高 }
+related: [parallelogram-trapezoid, parallelogram-area]
+
+template: scene
+stage: { width: 800, height: 450 }
+
+objects:
+  - id: pg
+    type: polygon
+    points: [[80, 300], [340, 300], [420, 120], [160, 120]]
+    color: blue
+    sideLabels: ['底', '', '', '']
+  - id: h1
+    type: line
+    from: [160, 120]
+    to: [160, 300]
+    dashed: true
+    color: accent
+    hidden: true
+  - id: h2
+    type: line
+    from: [260, 120]
+    to: [260, 300]
+    dashed: true
+    color: accent
+    hidden: true
+  - id: h3
+    type: line
+    from: [330, 120]
+    to: [330, 300]
+    dashed: true
+    color: accent
+    hidden: true
+  - id: slant
+    type: line
+    from: [370, 120]
+    to: [320, 300]
+    dashed: true
+    color: dim
+    hidden: true
+  - id: r1
+    type: shape
+    shape: rect
+    width: 300
+    height: 200
+    fill: false
+    color: blue
+    at: [610, 225]
+    hidden: true
+  - id: r2
+    type: shape
+    shape: rect
+    width: 220
+    height: 130
+    fill: false
+    color: orange
+    at: [610, 245]
+    hidden: true
+  - id: r3
+    type: shape
+    shape: rect
+    width: 120
+    height: 70
+    fill: false
+    color: green
+    at: [610, 265]
+    hidden: true
+  - id: l1
+    type: label
+    text: 平行四边形
+    size: 20
+    at: [610, 148]
+    hidden: true
+  - id: l2
+    type: label
+    text: 长方形
+    size: 20
+    at: [610, 200]
+    hidden: true
+  - id: l3
+    type: label
+    text: 正方形
+    size: 20
+    at: [610, 265]
+    hidden: true
+
+steps:
+  - title: 作高
+    say: 从上边一点向底作垂线，这条垂线段是平行四边形的高。
+    do:
+      - show: h1
+      - set: { target: pg, heights: [{ from: 4, to: 1 }] }
+  - title: 无数条高
+    say: 上边上的每一点都能作高，平行四边形有无数条高，它们一样长。
+    do:
+      - show: h2
+      - show: h3
+  - title: 认一认
+    say: 高一定和底垂直。
+    do:
+      - hide: [h1, h3]
+      - set: { target: pg, heights: [], together: true }
+      - show: slant
+      - ask: true
+      - highlight: h2
+    try:
+      task: 哪一条是这条底上的高？
+      tap:
+        answer: h2
+        among: [h2, slant, pg.e4]
+      hints:
+        - 和底成直角的那条。
+  - title: 图形的关系
+    say: 正方形是特殊的长方形，长方形是特殊的平行四边形。
+    do:
+      - show: [r1, l1]
+      - show: [r2, l2]
+      - show: [r3, l3]
+
+keyPoints:
+  - 从平行四边形一条边上的一点到对边引一条垂线，这点和垂足之间的线段叫平行四边形的高，垂足所在的边叫底
+  - 平行四边形有无数条高
+  - 长方形、正方形是特殊的平行四边形

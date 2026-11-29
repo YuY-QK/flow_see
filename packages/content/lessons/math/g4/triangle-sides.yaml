@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../../../../schemas/lesson.schema.json
+id: triangle-sides
+title: 三角形的三边关系
+summary: 任意两边之和大于第三边，才能围成三角形
+status: published
+reviewedAt: '2026-11-29'
+duration: 2分钟
+tags: [三角形三边关系, 两边之和, 围三角形]
+cover: { text: a+b>c }
+related: [triangle-classify]
+recommended: true
+
+template: scene
+stage: { width: 800, height: 450 }
+
+params:
+  a: 5
+  b: 4
+  c: 8
+presets:
+  - { label: '5、4、8（能）', params: { a: 5, b: 4, c: 8 } }
+  - { label: '3、4、8（不能）', params: { a: 3, b: 4, c: 8 } }
+  - { label: '4、4、8（刚好相等）', params: { a: 4, b: 4, c: 8 } }
+
+objects:
+  - id: base
+    type: line
+    from: [100, 360]
+    to: ['{100 + c * 40}', 360]
+    ends: [point, point]
+    width: 6
+    color: blue
+  - id: sa
+    type: line
+    from: [100, 260]
+    to: ['{100 + a * 40}', 260]
+    ends: [point, point]
+    width: 6
+    color: orange
+  - id: sb
+    type: line
+    from: [100, 310]
+    to: ['{100 + b * 40}', 310]
+    ends: [point, point]
+    width: 6
+    color: green
+  - id: arcA
+    type: arc
+    radius: '{a * 40}'
+    start: 0
+    end: 90
+    dashed: true
+    arrow: false
+    at: [100, 360]
+    hidden: true
+  - id: arcB
+    type: arc
+    radius: '{b * 40}'
+    start: 270
+    end: 360
+    dashed: true
+    arrow: false
+    at: ['{100 + c * 40}', 360]
+    hidden: true
+  - id: res
+    type: text
+    text: '{a} + {b} [?](blank) {c}'
+    size: 34
+    at: [600, 100]
+
+steps:
+  - title: 三根小棒
+    say: '三根小棒长 {a}、{b}、{c}，能围成三角形吗？'
+    do:
+      - highlight: base
+      - highlight: sa
+      - highlight: sb
+  - title: 立起来
+    say: 两根短的绕着两端转上去。
+    do:
+      - show: arcA
+      - show: { target: arcB, together: true }
+      - set: { target: sa, from: [100, 360], to: ['{100 + a * 20}', '{360 - round(a * 34.64)}'], duration: 0.8s }
+      - set: { target: sb, from: ['{100 + c * 40}', 360], to: ['{100 + c * 40 - b * 20}', '{360 - round(b * 34.64)}'], together: true, duration: 0.8s }
+  - title: 碰不碰得上
+    say: "{sel(a + b > c, '两根碰上了，能围成三角形。', sel(a + b == c, '刚好碰上，却塌成了一条线，围不成。', '够不着，围不成。'))}"
+    do:
+      - ask: true
+      - set: { target: sa, to: ['{a + b > c ? 283 : (100 + a * 40)}', '{a + b > c ? 278 : 360}'], duration: 0.8s }
+      - set: { target: sb, to: ['{a + b > c ? 283 : (100 + c * 40 - b * 40)}', '{a + b > c ? 278 : 360}'], together: true, duration: 0.8s }
+    try:
+      task: 能围成三角形吗？
+      choose:
+        answer: "{sel(a + b > c, '能', '不能')}"
+        options: [能, 不能]
+      hints:
+        - 两根短的加起来，比长的那根长吗？
+  - title: 比一比
+    say: "两根短的加起来{sel(a + b > c, '大于', sel(a + b == c, '等于', '小于'))}最长的那根。"
+    do:
+      - ask: true
+      - set: { target: res, text: "{a} + {b} {sel(a + b > c, '>', sel(a + b == c, '=', '<'))} {c}" }
+    try:
+      task: 选择正确的符号。
+      choose:
+        answer: "{sel(a + b > c, '>', sel(a + b == c, '=', '<'))}"
+        options: ['>', '=', '<']
+      hints:
+        - '算一算 {a} + {b} = {a + b}，和 {c} 比一比。'
+  - title: 规律
+    say: 三角形任意两边之和大于第三边。
+    do:
+      - highlight: res
+
+keyPoints:
+  - 三角形任意两边的和大于第三边
+  - 判断三根小棒能否围成三角形，看两根较短的和是否大于最长的
